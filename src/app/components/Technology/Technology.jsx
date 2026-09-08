@@ -8,14 +8,14 @@ const NAVY = "#0F274A";
 const GREY = "#6B7280";
 
 const ACCOUNTING_LOGOS = [
-  { name: "QuickBooks", src: "/images/logooUK/QuickBooks_Training.png" },
+  { name: "QuickBooks", src: "/images/logooUK/ " },
   { name: "Xero", src: "/images/logooUK/Xero.png" },
   { name: "Sage", src: "/images/logooUK/Sage.jpg" },
   { name: "Wave", src: "/images/logooUK/Wave_id.jpeg" },
   { name: "FreeAgent", src: "/images/logooUK/FreeAgent.png" },
   { name: "MYOB", src: "/images/logooUK/MYOB.jpeg" },
   { name: "FreshBooks", src: "/images/logooUK/freshbook2.jfif" },
-  { name: "KashFlow", src: "/images/logooUK/IRIS_KashFlow.jpeg" },
+  { name: "KashFlow", src: "/images/logooUK/iriskashflow-removebg-preview.png" },
   { name: "Zoho Books", src: "/images/logooUK/SVG_Brand_zoho_corporation.webp" },
   { name: "Reckon", src: "/images/logooUK/Reckon.png" },
   { name: "QuickFile", src: "/images/logooUK/QuickFile.png" },
@@ -24,7 +24,7 @@ const ACCOUNTING_LOGOS = [
 
 const PAYROLL_LOGOS = [
   { name: "Gusto", src: "/images/logooUK/Gusto.png" },
-  { name: "Paycor", src: "/images/logooUK/paycor.jpeg" },
+  { name: "Paycor", src: "/images/logooUK/paychor-removebg-preview.png" },
   { name: "BrightPay", src: "/images/logooUK/brightpay.jpeg" },
   { name: "Moorepay", src: "/images/logooUK/Moorepay.jpeg" },
   { name: "Moneysoft", src: "/images/logooUK/Moneysoft_Australial.jpeg" },
