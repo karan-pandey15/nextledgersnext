@@ -14,6 +14,20 @@ export const POPUP_REGIONS = [
     description: "Accounting solutions for US businesses",
   },
   {
+    code: "CA",
+    displayCode: "CA",
+    name: "Canada",
+    flag: "https://flagcdn.com/ca.svg",
+    description: "Expert accounting for Canadian businesses",
+  },
+  {
+    code: "AE",
+    displayCode: "AE",
+    name: "United Arab Emirates",
+    flag: "https://flagcdn.com/ae.svg",
+    description: "Accounting solutions for UAE businesses",
+  },
+  {
     code: "IE",
     displayCode: "IE",
     name: "Ireland",
@@ -28,13 +42,6 @@ export const POPUP_REGIONS = [
     description: "Supporting businesses across Australia",
   },
   {
-    code: "CA",
-    displayCode: "CA",
-    name: "Canada",
-    flag: "https://flagcdn.com/ca.svg",
-    description: "Expert accounting for Canadian businesses",
-  },
-  {
     code: "NZ",
     displayCode: "NZ",
     name: "New Zealand",
@@ -47,13 +54,6 @@ export const POPUP_REGIONS = [
     name: "Netherlands",
     flag: "https://flagcdn.com/nl.svg",
     description: "Dedicated support for Dutch businesses",
-  },
-  {
-    code: "AE",
-    displayCode: "AE",
-    name: "United Arab Emirates",
-    flag: "https://flagcdn.com/ae.svg",
-    description: "Accounting solutions for UAE businesses",
   },
   {
     code: "SG",

@@ -278,7 +278,7 @@ export default function AboutPage() {
       <section className="relative w-full overflow-hidden bg-white py-8 sm:py-9 lg:py-10">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="px-5 sm:px-8 lg:px-10">
-            <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2 lg:gap-10 xl:gap-12">
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-10 xl:gap-12">
               <div className="relative z-10 flex w-full flex-col">
                 <h2
                   className="text-[22px] font-bold leading-[1.2] tracking-[-0.01em] sm:text-[26px] lg:text-[28px]"
@@ -349,15 +349,15 @@ export default function AboutPage() {
                 </div>
               </div>
 
-              {/* Image slots — reserved empty frames */}
-              <div className="grid grid-cols-1 gap-4 self-stretch sm:grid-cols-2 sm:gap-5 lg:grid-cols-1">
-                <div
-                  className="relative min-h-[220px] overflow-hidden rounded-[20px] bg-[#0B1C33] shadow-[0_12px_40px_rgba(15,39,74,0.08)] sm:min-h-[240px] sm:rounded-[24px] lg:min-h-[260px]"
-                  aria-hidden="true"
-                />
-                <div
-                  className="relative min-h-[220px] overflow-hidden rounded-[20px] border border-[#E8E8E8] bg-white shadow-[0_12px_40px_rgba(15,39,74,0.06)] sm:min-h-[240px] sm:rounded-[24px] lg:min-h-[260px]"
-                  aria-hidden="true"
+              {/* Image on the right side */}
+              <div className="relative min-h-[300px] w-full sm:min-h-[380px] lg:min-h-[420px]">
+                <Image
+                  src="/images/about-secondimage.jpeg"
+                  alt="Next Ledgers team approach"
+                  fill
+                  className="select-none object-cover object-center rounded-[16px] shadow-[0_8px_30px_rgba(0,0,0,0.12)]"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  priority
                 />
               </div>
             </div>
@@ -369,8 +369,9 @@ export default function AboutPage() {
       <section className="relative w-full overflow-hidden bg-white pt-0 pb-0">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="bg-[#FFF7F0] px-5 py-8 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
-            <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-2 lg:gap-10 xl:gap-12">
-              <div className="relative z-10 flex w-full flex-col">
+            <div className="space-y-6">
+              {/* Title */}
+              <div className="relative z-10">
                 <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
                   <DottedWorldMap />
                 </div>
@@ -379,19 +380,18 @@ export default function AboutPage() {
                   className="text-[26px] font-bold leading-[1.15] tracking-[-0.01em] sm:text-[32px] lg:text-[36px]"
                   style={{ color: ORANGE }}
                 >
-                  Founder Story
+                  <strong>Founder Story</strong>
                 </h2>
+              </div>
 
+              {/* Content and Image Grid */}
+              <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2 lg:gap-10 xl:gap-12">
                 <div
-                  className="mt-3 max-w-[540px] flex-1 space-y-2.5 text-[13px] leading-6 sm:mt-4 sm:space-y-3 sm:text-[14px] sm:leading-7"
+                  className="flex w-full flex-col space-y-2.5 text-[13px] leading-6 sm:space-y-3 sm:text-[14px] sm:leading-7"
                   style={{ color: GREY }}
                 >
                   <p>
-                    Next Ledgers was founded in 2024, but our journey began over a
-                    decade ago. It is a team of highly qualified, talented, and
-                    experienced professionals who came together with one shared
-                    vision: to redefine what international accounting support should
-                    feel like for firms in the US and Canada.
+                    <em>Next Ledgers was founded in 2024, but the experience behind it began more than a decade ago.</em>
                   </p>
                   <p>
                     Our founder,{" "}
@@ -399,35 +399,59 @@ export default function AboutPage() {
                       Durgesh Pandey
                     </strong>
                     , is a qualified ACCA professional with a Master&apos;s degree in
-                    Accounting and Tax. With over 10 years of hands-on experience in
-                    accounting, auditing, and tax consulting across North America,
-                    Durgesh has built a solid reputation for helping small and growing
-                    CPA practices scale.
+                    Accounting and Tax and over 10 years of hands-on experience in
+                    accounting, auditing, and tax consulting across North America.
                   </p>
                   <p>
-                    Before starting{" "}
+                    Throughout his career, Durgesh worked closely with businesses and CPA firms and saw firsthand what makes outsourced accounting work and what causes it to fail. The biggest gaps were rarely just about technical skills. They were about{" "}
+                    <strong className="font-semibold text-[#1A1A1A]">
+                      ownership, communication, consistency, and having a team you could genuinely rely on
+                    </strong>{" "}
+                    which helped him built a solid reputation for helping small and growing CPA practices scale.
+                  </p>
+                  <p>
+                    That experience shaped the idea behind{" "}
                     <strong className="font-semibold text-[#1A1A1A]">
                       Next Ledgers
                     </strong>
-                    , Durgesh partnered with a leading outsourcing firm, where he
-                    helped 50+ CPA firms across the US and Canada transform their
-                    operations — from automating workflows to acquiring entire CPA
-                    practices.
+                    : to build an accounting and tax partner that firms globally could trust — and not just simply another offshore team completing tasks in the background.
                   </p>
+                </div>
+
+                <div className="relative min-h-[320px] w-full overflow-hidden rounded-[20px] bg-[#0B1C33] shadow-[0_12px_40px_rgba(15,39,74,0.08)] sm:min-h-[360px] sm:rounded-[24px] lg:min-h-[400px]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/durgesh-cutout.png"
+                    alt="Durgesh Pandey — Founder of NextLedgers"
+                    className="absolute inset-0 h-full w-full object-contain object-center"
+                    style={{
+                      aspectRatio: '3/4',
+                      objectPosition: 'center center'
+                    }}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = "/images/durgesh.png";
+                    }}
+                  />
                 </div>
               </div>
 
-              <div className="relative min-h-[280px] w-full self-stretch overflow-hidden rounded-[20px] bg-[#0B1C33] shadow-[0_12px_40px_rgba(15,39,74,0.08)] [transform:translateZ(0)] [-webkit-mask-image:-webkit-radial-gradient(#fff,#000)] sm:min-h-[320px] sm:rounded-[24px] lg:min-h-0 lg:h-full">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/durgesh-cutout.png"
-                  alt="Durgesh Pandey — Founder of NextLedgers"
-                  className="absolute inset-0 h-full w-full object-contain object-center"
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = "/images/durgesh.png";
-                  }}
-                />
+              {/* Full Width Bottom Text */}
+              <div
+                className="border-t border-[#F0E0D2] pt-5 text-[13px] leading-6 sm:pt-6 sm:text-[14px] sm:leading-7"
+                style={{ color: GREY }}
+              >
+                <p className="max-w-none">
+                  Before starting{" "}
+                  <strong className="font-semibold text-[#1A1A1A]">
+                    Next Ledgers
+                  </strong>
+                  , Durgesh partnered with a leading outsourcing firm, and{" "}
+                  <strong className="font-semibold text-[#1A1A1A]">
+                    helped 70+ CPA and business management firms
+                  </strong>{" "}
+                  across the US and Canada transform their operations — from automating workflows to acquiring entire CPA practices.
+                </p>
               </div>
             </div>
           </div>

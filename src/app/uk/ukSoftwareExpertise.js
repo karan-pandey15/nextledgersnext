@@ -8,8 +8,7 @@ export const UK_COMPANY_FORMATION_SOFTWARE = [
     heading: "COMPANY SECRETARIAL SOFTWARE",
     icon: "briefcase",
     logos: [
-      "iris",
-      "inform direct",
+      "iris", 
       "taxcalc",
       "kuberno",
       "online filings",
@@ -35,8 +34,7 @@ export const UK_COMPANY_FORMATION_SOFTWARE = [
   {
     heading: "WORKFLOW & DOCUMENT MANAGEMENT TOOLS",
     icon: "document",
-    logos: [
-      "microsoft sharepoint",
+    logos: [ 
       "microsoft 365",
       "docusign",
       "karbon",

@@ -1,11 +1,11 @@
 import React from "react";
-import { HomeLogoImg } from "@/app/lib/homePageLogos";
+import { Shield, Lock, Users, Clock } from "lucide-react";
 
 const TRUST_ITEMS = [
-  { logo: 18, lines: ["Global", "Standards"] },
-  { logo: 14, lines: ["Secure &", "Confidential"] },
-  { logo: 4, lines: ["Trusted by", "Businesses"] },
-  { logo: 21, lines: ["On-Time", "Delivery"] },
+  { icon: Shield, lines: ["Global", "Standards"] },
+  { icon: Lock, lines: ["Secure &", "Confidential"] },
+  { icon: Users, lines: ["Trusted by", "Businesses"] },
+  { icon: Clock, lines: ["On-Time", "Delivery"] },
 ];
 
 export default function HomeHeroSection() {
@@ -54,11 +54,11 @@ export default function HomeHeroSection() {
 
         <div className="mt-[3px]">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-3">
-            {TRUST_ITEMS.map(({ logo, lines }, index) => (
+            {TRUST_ITEMS.map(({ icon: IconComponent, lines }, index) => (
               <React.Fragment key={lines.join("-")}>
                 <div className="flex items-center gap-2.5 text-[14px] sm:text-[15px]">
-                  <div className="h-11 w-11 shrink-0 sm:h-12 sm:w-12 lg:h-[52px] lg:w-[52px]">
-                    <HomeLogoImg n={logo} />
+                  <div className="h-11 w-11 shrink-0 sm:h-12 sm:w-12 lg:h-[52px] lg:w-[52px] flex items-center justify-center bg-[#FF6A00]/20 backdrop-blur-sm rounded-full border border-[#FF6A00]/30">
+                    <IconComponent className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-[#FF6A00]" />
                   </div>
                   <div className="flex flex-col leading-[1.15]">
                     <span className="text-white font-semibold">{lines[0]}</span>

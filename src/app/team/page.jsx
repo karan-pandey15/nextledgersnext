@@ -218,7 +218,7 @@ const SUPPORT_TEAM = [
   {
     name: "Avnish Mercer",
     role: "Business Development Specialist",
-    image: "/images/TeamImage/Avneesh_Mishra-removebg-preview.png",
+    image: "/images/TeamImage/Avnees-_New__1_-removebg-preview (1).png",
     avatarVariant: "avnish",
   },
   {
