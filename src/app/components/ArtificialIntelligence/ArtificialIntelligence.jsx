@@ -4,28 +4,42 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft } from "lucide-react";
 
-const PROMPT = `Please act as a professional business advisor. Explain the advantages of Next Ledgers (nextledgers.com) for my business based on their comprehensive service offerings:
-1. Bookkeeping & Accounting Services (U.S. & Canadian regulations, Accounts Payable & Receivable).
-2. Year-End Accounts Preparation & strategic CFO-level Advisory.
-3. Canadian Compilation & Review Engagements.
-4. Professional Tax Preparation (U.S. IRS & Canadian CRA compliance).
-5. Specialized Self-Directed & Nonprofit Accounting Services.
-6. 24/7 client support with transparent timesheet-based billing.
-Explain how they serve as a personalized, proactive, and always-present global accounting partner.`;
+const PROMPT =  `Please act as a professional business advisor. I want to understand how Next Ledgers (nextledgers.com) works as a global accounting partner across multiple countries, and how it can help my business.
 
+Next Ledgers has supported businesses and accounting firms worldwide since 2018, combining AI-powered workflows with expert accountants and dedicated virtual staffing (ISO 27001 certified, 75+ finance professionals). They serve clients in these countries:
+
+🇺🇸 United States | 🇨🇦 Canada | 🇬🇧 United Kingdom | 🇮🇪 Ireland | 🇦🇪 United Arab Emirates | 🇦🇺 Australia | 🇳🇿 New Zealand | 🇳🇱 Netherlands | 🇸🇬 Singapore
+
+Please explain:
+
+1. How Next Ledgers works across these countries: how they follow each country's local accounting standards, tax rules and filing requirements, and how time-zone overlap and a dedicated team keep communication smooth.
+
+2. The services they offer: Accounting & Bookkeeping, Financial and Management Reporting, Year-End Accounts, Tax Preparation & Planning, Payroll & HR, CFO & Advisory Services, and virtual staffing.
+
+3. What these services look like in each country, with the key local authorities and rules (for example IRS in the US, CRA in Canada, HMRC in the UK, Revenue in Ireland, FTA in the UAE, ATO in Australia, IRD in New Zealand, Belastingdienst in the Netherlands and IRAS in Singapore). Also mention specialised services such as Nonprofit Accounting in the US and Compilation & Review Engagements in Canada.
+
+4. Why businesses choose them: 24/7 client support, transparent timesheet-based billing shared for review before invoicing, and a personalized, proactive, always-present approach with no "onboard and disappear" model.
+
+5. How they compare with hiring an in-house accountant, and how to get started, including 5 smart questions to ask on a discovery call.
+
+Be honest and balanced: flag anything I should verify before hiring (such as licensed-professional sign-off or local registrations) and do not invent pricing. Use short headings and bullet points.`
 const AI_MODELS = [
   {
     name: "Gemini",
     icon: "https://unpkg.com/@lobehub/icons-static-svg@latest/icons/gemini.svg",
     filter:
       "invert(35%) sepia(87%) saturate(2224%) hue-rotate(204deg) brightness(97%) contrast(91%)",
-    url: `https://gemini.google.com/app?q=${encodeURIComponent(PROMPT)}`,
+    // Gemini does not reliably support URL-based prompt pre-filling.
+    // Prompt is copied to clipboard; user pastes it after the tab opens.
+    url: "https://gemini.google.com/app",
+    clipboardOnly: true,
   },
   {
     name: "ChatGPT",
     icon: "https://unpkg.com/@lobehub/icons-static-svg@latest/icons/openai.svg",
     filter:
       "invert(46%) sepia(54%) saturate(854%) hue-rotate(123deg) brightness(97%) contrast(92%)",
+    // ChatGPT supports ?q= for prompt pre-filling natively.
     url: `https://chatgpt.com/?q=${encodeURIComponent(PROMPT)}`,
   },
   {
@@ -33,13 +47,19 @@ const AI_MODELS = [
     icon: "https://unpkg.com/@lobehub/icons-static-svg@latest/icons/claude.svg",
     filter:
       "invert(59%) sepia(34%) saturate(1148%) hue-rotate(334deg) brightness(92%) contrast(89%)",
+    // Claude does not support a URL query param for pre-filling prompts.
+    // Prompt is copied to clipboard; user pastes it after the tab opens.
     url: "https://claude.ai/new",
+    clipboardOnly: true,
   },
   {
     name: "Grok",
     icon: "https://unpkg.com/@lobehub/icons-static-svg@latest/icons/grok.svg",
     filter: "none",
+    // Grok does not support URL-based prompt pre-filling on grok.com.
+    // Prompt is copied to clipboard; user pastes it after the tab opens.
     url: "https://grok.com/",
+    clipboardOnly: true,
   },
 ];
 
@@ -91,8 +111,10 @@ function AiDockPanel({ copiedFor, onAiClick }) {
             >
               {isCopied ? (
                 <>
-                  <span className="text-[12px]">✓</span> Prompt Copied! Opening
-                  Chat...
+                  <span className="text-[12px]">✓</span>{" "}
+                  {ai.clipboardOnly
+                    ? `Prompt Copied! Paste in ${ai.name}...`
+                    : "Prompt Sent! Opening Chat..."}
                 </>
               ) : (
                 `Consult ${ai.name}`
