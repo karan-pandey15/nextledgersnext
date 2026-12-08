@@ -18,9 +18,9 @@ export const metadata = {
   description:
     "Providing modern accounting & tax solutions through the perfect blend of AI-powered efficiency and personalised client attention so they are efficient, accurate, and ahead of a changing market. We serve globally to firms and direct businesses services like accounting, bookkeeping, taxation, payroll, advisory and virtual staffing solutions.",
   icons: {
-    icon: [{ url: "/favicon.ico", type: "image/x-icon" }],
-    shortcut: "/favicon.ico",
-    apple: "/images/favicon.ico",
+    icon: [{ url: "/nextledgersico.ico", type: "image/x-icon" }],
+    shortcut: "/nextledgersico.ico",
+    apple: "/images/nextledgersico.ico",
   },
 };
 
