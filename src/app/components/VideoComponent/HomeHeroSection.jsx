@@ -1,11 +1,11 @@
 import React from "react";
-import { Shield, Lock, Users, Clock } from "lucide-react";
+import { ShieldCheck, LockKeyhole, UsersRound, TimerReset } from "lucide-react";
 
 const TRUST_ITEMS = [
-  { icon: Shield, lines: ["Global", "Standards"] },
-  { icon: Lock, lines: ["Secure &", "Confidential"] },
-  { icon: Users, lines: ["Trusted by", "Businesses"] },
-  { icon: Clock, lines: ["On-Time", "Delivery"] },
+  { icon: ShieldCheck, lines: ["Global", "Standards"] },
+  { icon: LockKeyhole, lines: ["Secure &", "Confidential"] },
+  { icon: UsersRound, lines: ["Trusted by", "Businesses"] },
+  { icon: TimerReset, lines: ["On-Time", "Delivery"] },
 ];
 
 export default function HomeHeroSection() {

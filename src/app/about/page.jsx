@@ -11,16 +11,17 @@ import NexaLedAi from "../components/ChatBot/NexaLedAi";
 import ContactUsCTA from "../components/HomeTrust/ContactUsCTA";
 import { HomeLogoImg } from "@/app/lib/homePageLogos";
 import { BRAND_ORANGE } from "@/app/lib/brandColors";
+import { ShieldCheck, LockKeyhole, UsersRound, TimerReset } from "lucide-react";
 
 const ORANGE = BRAND_ORANGE;
 const NAVY = "#0F274A";
 const GREY = "#6B7280";
 
 const TRUST_ITEMS = [
-  { logo: 18, lines: ["Global", "Standards"] },
-  { logo: 14, lines: ["Secure &", "Confidential"] },
-  { logo: 4, lines: ["Trusted by", "Businesses"] },
-  { logo: 21, lines: ["On-Time", "Delivery"] },
+  { icon: ShieldCheck, lines: ["Global", "Standards"] },
+  { icon: LockKeyhole, lines: ["Secure &", "Confidential"] },
+  { icon: UsersRound, lines: ["Trusted by", "Businesses"] },
+  { icon: TimerReset, lines: ["On-Time", "Delivery"] },
 ];
 
 const WHY_STARTED = [
@@ -162,11 +163,11 @@ export default function AboutPage() {
             transition={{ delay: 0.2, duration: 0.45, ease: "easeOut" }}
           >
             <div className="flex flex-wrap items-center gap-x-2 gap-y-3">
-              {TRUST_ITEMS.map(({ logo, lines }, index) => (
+              {TRUST_ITEMS.map(({ icon: IconComponent, lines }, index) => (
                 <React.Fragment key={lines.join("-")}>
                   <div className="flex items-center gap-2.5 text-[14px] sm:text-[15px]">
-                    <div className="h-11 w-11 shrink-0 sm:h-12 sm:w-12 lg:h-[52px] lg:w-[52px]">
-                      <HomeLogoImg n={logo} />
+                    <div className="h-11 w-11 shrink-0 sm:h-12 sm:w-12 lg:h-[52px] lg:w-[52px] flex items-center justify-center bg-[#FF6A00]/20 backdrop-blur-sm rounded-full border border-[#FF6A00]/30">
+                      <IconComponent className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-[#FF6A00]" />
                     </div>
                     <div className="flex flex-col leading-[1.15]">
                       <span className="font-semibold text-white">{lines[0]}</span>
