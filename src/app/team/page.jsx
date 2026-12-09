@@ -81,7 +81,7 @@ const GLOBAL_LEADERSHIP = [
       "Working closely with organisations across diverse industries, Praveen focuses on delivering dependable accounting solutions, supporting regulatory compliance, and ensuring financial information is both accurate and decision-ready. His collaborative approach and attention to detail help clients confidently navigate complex accounting and tax requirements. As a member of the Global Partners team, Praveen plays a key role in maintaining Next Ledgers’ commitment to quality, integrity, and exceptional client service. He believes trusted financial reporting and proactive advisory support enable businesses to make informed decisions and achieve sustainable growth.",
     ],
     highlights: [
-      { value: "140+", label: "Projects Delivered", icon: "briefcase" },
+      { value: "2600+", label: "Projects Delivered", icon: "briefcase" },
       { value: "Audit", label: "Excellence", icon: "file" },
       { value: "Tax", label: "Compliance", icon: "gavel" },
       { value: "Regulatory", label: "Assurance", icon: "shield" },
@@ -100,7 +100,7 @@ const GLOBAL_LEADERSHIP = [
       "As a member of the Global Partners team, Ankita plays a key role in upholding Next Ledgers’ commitment to quality, integrity, and exceptional client service. She believes proactive tax guidance and disciplined compliance practices help businesses grow with confidence.",
     ],
     highlights: [
-      { value: "130+", label: "Projects Delivered", icon: "briefcase" },
+      { value: "1130+", label: "Projects Delivered", icon: "briefcase" },
       { value: "Tax", label: "Planning", icon: "building" },
       { value: "Regulatory", label: "Compliance", icon: "globe" },
       { value: "Risk", label: "Management", icon: "shield" },
@@ -127,8 +127,8 @@ const GLOBAL_LEADERSHIP = [
       "Committed to quality, transparency, and continuous improvement, Shivam believes every client engagement should create measurable business value. His focus is on building trusted partnerships that enable businesses and accounting firms to scale confidently while maintaining the highest standards of accuracy, confidentiality, and service excellence.",
     ],
     highlights: [
-      { value: "125+", label: "Projects Delivered", icon: "briefcase" },
-      { value: "55+", label: "Businesses Supported", icon: "building" },
+      { value: "1500+", label: "Projects Delivered", icon: "briefcase" },
+      { value: "75+", label: "Businesses Supported", icon: "building" },
       { value: "7+", label: "Countries Served", icon: "globe" },
       { value: "100%", label: "Confidentiality & Data Security", icon: "shield" },
     ],
@@ -149,7 +149,7 @@ const GLOBAL_LEADERSHIP = [
       "As a member of the Global Partners team, Parwinder plays a key role in delivering scalable accounting solutions, building trusted client relationships, and upholding Next Ledgers’ commitment to quality, professionalism, and confidential service delivery.",
     ],
     highlights: [
-      { value: "110+", label: "Projects Delivered", icon: "briefcase" },
+      { value: "2450+", label: "Projects Delivered", icon: "briefcase" },
       { value: "Financial", label: "Reporting", icon: "chart" },
       { value: "Process", label: "Improvement", icon: "gear" },
       { value: "Trusted Client", label: "Relationships", icon: "handshake" },
@@ -170,9 +170,9 @@ const GLOBAL_LEADERSHIP = [
       "As a member of the Global Partners team, Akash contributes to Next Ledgers' commitment to delivering scalable accounting solutions, fostering trusted client relationships, and maintaining the highest standards of professionalism, confidentiality, and service excellence.",
     ],
     highlights: [
-      { value: "115+", label: "Projects Delivered", icon: "briefcase" },
+      { value: "2100+", label: "Projects Delivered", icon: "briefcase" },
       { value: "Financial", label: "Reporting", icon: "building" },
-      { value: "6+", label: "Countries Served", icon: "globe" },
+      { value: "2+", label: "Countries Served", icon: "globe" },
       { value: "100%", label: "Quality & Compliance", icon: "shield" },
     ],
   },
