@@ -160,21 +160,6 @@ function IconTeam({ className = "w-6 h-6" }) {
   );
 }
 
-function IconClock({ className = "w-6 h-6" }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <circle cx="12" cy="12" r="8.5" stroke="currentColor" strokeWidth="1.6" />
-      <path
-        d="M12 7.2v5.2l3.6 2.1"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 function IconStar({ className = "w-6 h-6" }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
@@ -220,17 +205,6 @@ function IconPin({ className = "w-4 h-4" }) {
         strokeLinejoin="round"
       />
       <circle cx="12" cy="10.5" r="2.2" stroke="currentColor" strokeWidth="1.7" />
-    </svg>
-  );
-}
-
-function IconHeadset({ className = "w-4 h-4" }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <path d="M4.5 13.5V12a7.5 7.5 0 0 1 15 0v1.5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-      <rect x="3.2" y="12.5" width="3.6" height="5.2" rx="1.2" stroke="currentColor" strokeWidth="1.6" />
-      <rect x="17.2" y="12.5" width="3.6" height="5.2" rx="1.2" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M17.5 17.8v.7a2.5 2.5 0 0 1-2.5 2.5H12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }
@@ -502,7 +476,13 @@ export default function Footer({ region, variant }) {
                 </span>
                 info@nextledgers.com
               </a>
-              <div className="flex items-start gap-2 text-[12px] sm:text-[13px] leading-[1.4] text-white/70">
+              <a
+                href="https://maps.app.goo.gl/6EPoQD7XiyV7mmpv7?g_st=ac"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Next Ledgers HQ in Google Maps"
+                className="flex items-start gap-2 text-[12px] sm:text-[13px] leading-[1.4] text-white/70 cursor-pointer transition-colors hover:text-[#FF6A00]"
+              >
                 <span className="text-[#FF6A00] mt-0.5 shrink-0">
                   <IconPin className="w-3.5 h-3.5" />
                 </span>
@@ -513,7 +493,7 @@ export default function Footer({ region, variant }) {
                   <br />
                   New Delhi, India 110064.
                 </span>
-              </div>
+              </a>
             </div>
           </div>
 
@@ -589,7 +569,7 @@ export default function Footer({ region, variant }) {
                     className="text-[#FF6A00] shrink-0 inline-flex items-center justify-center rounded-full border-[1.5px] border-[#FF6A00]"
                     style={{ width: 30, height: 30 }}
                   >
-                    <IconHeadset className="w-6 h-6" />
+                    <HomeLogoImg n={16} alt="" className="h-6 w-6 object-contain" />
                   </span>
                   <p className="text-[10px] sm:text-[11px] leading-[1.35] text-white/85">
                     Working in your time zone to support your business
@@ -600,7 +580,7 @@ export default function Footer({ region, variant }) {
                     className="text-[#FF6A00] shrink-0 inline-flex items-center justify-center rounded-full border-[1.5px] border-[#FF6A00]"
                     style={{ width: 30, height: 30 }}
                   >
-                    <IconClock className="w-6 h-6" />
+                    <HomeLogoImg n={21} alt="" className="h-6 w-6 object-contain" />
                   </span>
                   <p className="text-[10px] sm:text-[11px] leading-[1.35] text-white/85">
                     {copy.overlapText}

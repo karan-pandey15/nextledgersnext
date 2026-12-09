@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { POPUP_REGIONS } from "./regionData";
 import { BRAND_ORANGE } from "@/app/lib/brandColors";
+import { HomeLogoImg } from "@/app/lib/homePageLogos";
 
 const ORANGE = BRAND_ORANGE;
 const NAVY = "#0F274A";
@@ -18,26 +19,6 @@ const PANEL_TRANSITION = {
   duration: 0.55,
   ease: [0.22, 1, 0.36, 1],
 };
-
-function ShieldCheckIcon({ className = "w-5 h-5" }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M12 3.2 5.5 6v5.4c0 4.2 2.9 8.1 6.5 9.1 3.6-1 6.5-4.9 6.5-9.1V6L12 3.2Z"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinejoin="round"
-      />
-      <path
-        d="m9.1 12 2 2 3.9-4"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
 
 /** Soft dotted world map + pins — matches the screenshot backdrop */
 function PopupWorldMap() {
@@ -275,7 +256,7 @@ export default function RegionPopup({
 
               <div className="relative z-10 mt-5 flex items-start gap-3 rounded-[12px] border border-[#FF6A00]/20 bg-[#FFF7F0] px-3.5 py-3 sm:mt-6 sm:items-center sm:gap-3.5 sm:px-5 sm:py-3.5">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#FF6A00]/35 bg-white/70 text-[#FF6A00] sm:h-10 sm:w-10">
-                  <ShieldCheckIcon className="h-5 w-5" />
+                  <HomeLogoImg n={18} alt="" className="h-8 w-8 object-contain" />
                 </div>
                 <div className="min-w-0">
                   <p

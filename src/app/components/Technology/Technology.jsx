@@ -8,7 +8,7 @@ const NAVY = "#0F274A";
 const GREY = "#6B7280";
 
 const ACCOUNTING_LOGOS = [
-  { name: "QuickBooks", src: "/images/logooUK/quickbooks-removebg-preview.png" },
+  { name: "QuickBooks", src: "/images/logooUK/QBOLogo.png" },
   { name: "Xero", src: "/images/logooUK/Xero.png" },
   { name: "Wave", src: "/images/logooUK/Wave_id.jpeg" },
   { name: "FreeAgent", src: "/images/logooUK/FreeAgent.png" },
@@ -269,6 +269,11 @@ export default function Technology() {
                   src={logo.src}
                   alt={logo.name}
                   className="h-9 max-w-[130px] object-contain"
+                  style={
+                    logo.name === "QuickBooks"
+                      ? { transform: "scale(2.0)" }
+                      : undefined
+                  }
                 />
               </div>
             ))}
@@ -316,6 +321,11 @@ export default function Technology() {
                           src={logo.src}
                           alt={logo.name}
                           className="hex-image max-w-[75%] max-h-[75%] object-contain pointer-events-none"
+                          style={
+                            logo.name === "QuickBooks"
+                              ? { transform: "scale(2.0)" }
+                              : undefined
+                          }
                         />
                         <span className="hex-text pointer-events-none">
                           {logo.name}

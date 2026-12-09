@@ -110,7 +110,7 @@ const GLOBAL_LEADERSHIP = [
     name: "Shivam Baranwal",
     /** Shown only in the detail modal, not on the main team card */
     modalName: "Shivam Baranwal ACCA",
-    credentials: "ACCA Member | B.Com",
+    credentials: "ACCA Member | B.Com with ACCA Qualified",
     role: "Accounting & Tax Partner",
     companyRole: "Accounting & Tax Partner",
     designationLines: ["Accounting & Tax Partner", "UK, Middle East & APAC"],
@@ -140,6 +140,7 @@ const GLOBAL_LEADERSHIP = [
     companyRole: "Accounting & Tax Partner",
     designationLines: ["Accounting & Tax Partner", "North America"],
     image: "/images/TeamImage/Parwinder_Singh-removebg-preview.png",
+    avatarVariant: "parwinder",
     email: "Parwinder.singh@nextledgers.com",
     linkedin: "linkedin.com/in/parwinder-singh-a915001b5",
     bio: [
@@ -477,6 +478,10 @@ function getAvatarImageClass(variant, isCutout) {
   // Shivam only — source photo sits right; center face without scaling (avoids bottom cut)
   if (variant === "shivam") {
     return "h-full w-full object-cover object-[70%_48%]";
+  }
+  // Parwinder — zoom the full-body cutout to match the neighboring portrait crops
+  if (variant === "parwinder") {
+    return "h-full w-full object-cover object-[50%_27%] scale-[1.3] origin-top";
   }
   // Praveen only — mild zoom so full head + crossed arms fit inside the circle
   if (variant === "praveen") {

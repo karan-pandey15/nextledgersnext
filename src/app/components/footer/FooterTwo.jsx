@@ -139,7 +139,13 @@ export default function FooterTwo() {
                                 info@nextledgers.com
                             </a>
 
-                            <div className="flex items-start gap-3 text-xs font-semibold text-white/70 leading-normal">
+                            <a
+                                href="https://maps.app.goo.gl/6EPoQD7XiyV7mmpv7?g_st=ac"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="Open Next Ledgers HQ in Google Maps"
+                                className="flex items-start gap-3 text-xs font-semibold text-white/70 leading-normal cursor-pointer transition-colors hover:text-[#FF6A00]"
+                            >
                                 <div className="w-7 h-7 rounded-full bg-white/5 flex items-center justify-center text-[#FF6A00] mt-0.5 flex-shrink-0">
                                     <MapPin className="w-3 h-3" />
                                 </div>
@@ -151,7 +157,7 @@ export default function FooterTwo() {
                                     <br />
                                     New Delhi, India 110064
                                 </div>
-                            </div>
+                            </a>
                         </div>
                     </div>
 
