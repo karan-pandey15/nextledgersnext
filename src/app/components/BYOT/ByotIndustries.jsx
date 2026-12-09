@@ -1,7 +1,8 @@
 "use client";
 
-import { Check, Globe2 } from "lucide-react";
+import { Check } from "lucide-react";
 import { BRAND_ORANGE } from "@/app/lib/brandColors";
+import { HomeLogoImg } from "@/app/lib/homePageLogos";
 import IndustriesWeSupportGrid from "@/app/components/ServiceMainPageContent/IndustriesWeSupportGrid";
 
 const ORANGE = BRAND_ORANGE;
@@ -14,7 +15,11 @@ export default function ByotIndustries() {
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
         <div className="rounded-[20px] bg-white px-5 py-8 shadow-[0_8px_28px_rgba(15,39,74,0.06)] sm:px-8 sm:py-10">
           <div className="mb-8 flex items-center gap-3">
-            <Globe2 className="h-7 w-7 sm:h-8 sm:w-8" style={{ color: ORANGE }} strokeWidth={1.75} />
+            <HomeLogoImg
+              n={26}
+              alt=""
+              className="h-7 w-7 shrink-0 object-contain sm:h-8 sm:w-8"
+            />
             <div>
               <h2
                 className="text-[20px] font-extrabold leading-tight sm:text-[24px] lg:text-[26px]"

@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { HomeLogoImg } from "@/app/lib/homePageLogos";
 import {
   POPUP_REGIONS,
   REGION_ROUTES,
@@ -501,20 +502,7 @@ export default function RegionSelect({
                 isDark ? "text-white/80" : "text-[#6B7280]"
               }`}
             >
-              <svg
-                className="h-3.5 w-3.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="9" />
-                <path
-                  d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"
-                  strokeLinecap="round"
-                />
-              </svg>
+              <HomeLogoImg n={26} alt="" className="h-3.5 w-3.5 object-contain" />
             </span>
 
             <span

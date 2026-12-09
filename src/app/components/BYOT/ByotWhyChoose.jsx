@@ -11,7 +11,7 @@ const REASONS = [
   {
     title: "Experienced Professionals",
     desc: "Professionals with years of experience in global accounting & finance.",
-    logo: 19,
+    logoSrc: "/images/homepagelogo/Experiencedicon.png",
   },
   {
     title: "Global Standards",
@@ -54,15 +54,27 @@ export default function ByotWhyChoose() {
           </h2>
 
           <div className="mt-9 grid grid-cols-1 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 xl:gap-y-0">
-            {REASONS.map(({ title, desc, logo }, index) => (
+            {REASONS.map(({ title, desc, logo, logoSrc }, index) => (
               <div
                 key={title}
                 className={`flex flex-col items-center px-4 text-center ${
                   index > 0 ? "xl:border-l xl:border-[#EEEEEE]" : ""
                 }`}
               >
-                <span className="mb-4 flex h-16 w-16 items-center justify-center">
-                  <HomeLogoImg n={logo} />
+                <span
+                  className={`mb-4 flex h-16 w-16 items-center justify-center ${
+                    logoSrc ? "overflow-hidden" : ""
+                  }`}
+                >
+                  {logoSrc ? (
+                    <HomeLogoImg
+                      src={logoSrc}
+                      alt=""
+                      className="h-[450%] w-[450%] max-w-none object-contain"
+                    />
+                  ) : (
+                    <HomeLogoImg n={logo} />
+                  )}
                 </span>
                 <h3
                   className="text-[13.5px] font-bold leading-snug sm:text-[14px]"

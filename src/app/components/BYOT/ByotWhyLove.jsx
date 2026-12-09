@@ -44,7 +44,7 @@ const BENEFITS = [
   {
     title: "High Quality",
     desc: "Experienced professionals with proven expertise.",
-    logo: 2,
+    logo: 4,
   },
   {
     title: "Fast Turnaround",

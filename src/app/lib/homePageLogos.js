@@ -67,11 +67,12 @@ export const NAV_ABOUT_LOGOS = {
 
 export function HomeLogoImg({
   n,
+  src,
   alt = "",
   className = "block h-full w-full object-contain",
 }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={homeLogoSrc(n)} alt={alt} className={className} />
+    <img src={src ?? homeLogoSrc(n)} alt={alt} className={className} />
   );
 }

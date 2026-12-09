@@ -194,6 +194,7 @@ const SENIOR_PROFESSIONALS = [
     name: "Nikhil Kushwaha",
     role: "Global AP & AR Specialist",
     image: "/images/TeamImage/Nikhil-removebg-preview.png",
+    avatarVariant: "nikhil",
   },
   {
     name: "Md. Almasud",
@@ -483,6 +484,10 @@ function getAvatarImageClass(variant, isCutout) {
   if (variant === "parwinder") {
     return "h-full w-full object-cover object-[50%_27%] scale-[1.3] origin-top";
   }
+  // Nikhil — top-align and zoom to match the neighboring team portraits
+  if (variant === "nikhil") {
+    return "h-full w-full object-contain object-top scale-[1.3] origin-top";
+  }
   // Praveen only — mild zoom so full head + crossed arms fit inside the circle
   if (variant === "praveen") {
     return "h-full w-full object-contain object-bottom scale-[1.05] origin-bottom";
@@ -493,7 +498,7 @@ function getAvatarImageClass(variant, isCutout) {
   }
   // Avnish / Richa — slightly eased crop; 5px top inset is applied on the box
   if (variant === "avnish") {
-    return "h-full w-full object-cover object-[50%_10%] scale-[1.45] origin-top";
+    return "h-full w-full object-cover object-[50%_10%] scale-[1.7] origin-top";
   }
   if (variant === "richa") {
     return "h-full w-full object-cover object-[50%_10%] scale-[1.42] origin-top";
