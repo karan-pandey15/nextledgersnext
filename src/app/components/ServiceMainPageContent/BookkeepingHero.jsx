@@ -48,10 +48,10 @@ export default function BookkeepingHero() {
 
                         {/* Stats bar overlapping the bottom of the image */}
                         <div className="absolute left-4 right-4 -bottom-8 sm:-bottom-9 bg-white rounded-xl shadow-lg px-3 sm:px-5 py-4 sm:py-5 grid grid-cols-4 gap-2">
-                            <Stat logo={4} value="500+" label="UK Accounting Firms Supported" />
+                            <Stat logo={4} value="45+" label="UK Accounting Firms Supported" />
                             <Stat logo={15} value="30+" label="Software Integrations" />
-                            <Stat logo={18} value="100%" label="HMRC Compliant Processes" />
-                            <Stat logo={16} value="Dedicated" label="Support Team" />
+                            <Stat logo={18} value="Compliance Focused" label="HMRC Processes" />
+                            <Stat logo={16} value="Dedicated" label="UK Accounting Support Team" />
                         </div>
                     </div>
                 </div>

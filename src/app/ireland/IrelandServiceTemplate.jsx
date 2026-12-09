@@ -299,18 +299,18 @@ export default function IrelandServiceTemplate({ data }) {
   const stats = data.stats || [
     {
       logo: 4,
-      value: "500+",
-      label: "IE Firms Supported",
+      value: "15+",
+      label: "Irish Businesses Supported",
     },
     {
       logo: 15,
-      value: "30+",
-      label: "Software Integrations",
+      value: "Cloud Enabled",
+      label: "Modern Accounting Solutions",
     },
     {
       logo: 18,
-      value: "100%",
-      label: "Revenue Compliant Processes",
+      value: "Compliance Focused",
+      label: "Irish Tax & VAT Processes",
     },
     {
       logo: 16,

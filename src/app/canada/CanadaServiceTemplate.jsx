@@ -172,9 +172,9 @@ export default function CanadaServiceTemplate({ data }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const badges = data.trustBadges || CANADA_TRUST_BADGES;
   const stats = data.stats || [
-    { logo: 4, value: "500+", label: "Canadian Firms Supported" },
-    { logo: 15, value: "30+", label: "Software Integrations" },
-    { logo: 18, value: "100%", label: "CRA Compliant Processes" },
+    { logo: 4, value: "35+", label: "Canadian Businesses Supported" },
+    { logo: 15, value: "Cloud Enabled", label: "Modern Accounting Solutions" },
+    { logo: 18, value: "Compliance Focused", label: "CRA Processes" },
     { logo: 16, value: "Dedicated", label: "Support Team" },
   ];
 

@@ -241,7 +241,7 @@ export default function UkBookkeeping() {
                             <div className="absolute bottom-0 left-4 right-4 grid grid-cols-4 gap-2 rounded-xl bg-white px-3 py-4 shadow-lg sm:px-5 sm:py-5">
                                 <Stat
                                     logo={4}
-                                    value="500+"
+                                    value="45+"
                                     label="UK Accounting Firms Supported"
                                 />
                                 <Stat
@@ -251,13 +251,13 @@ export default function UkBookkeeping() {
                                 />
                                 <Stat
                                     logo={18}
-                                    value="100%"
-                                    label="HMRC Compliant Processes"
+                                    value="Compliance Focused"
+                                    label="HMRC Processes"
                                 />
                                 <Stat
                                     logo={16}
                                     value="Dedicated"
-                                    label="Support Team"
+                                    label="UK Accounting Support Team"
                                 />
                             </div>
                         </div>

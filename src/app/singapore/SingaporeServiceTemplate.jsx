@@ -299,18 +299,18 @@ export default function SingaporeServiceTemplate({ data }) {
   const stats = data.stats || [
     {
       logo: 4,
-      value: "500+",
-      label: "SG Firms Supported",
+      value: "5+",
+      label: "Singapore Businesses Supported",
     },
     {
       logo: 15,
-      value: "30+",
-      label: "Software Integrations",
+      value: "Tech Enabled",
+      label: "Accounting Solutions",
     },
     {
       logo: 18,
-      value: "100%",
-      label: "IRAS Compliant Processes",
+      value: "Compliance Focused",
+      label: "IRAS Processes",
     },
     {
       logo: 16,

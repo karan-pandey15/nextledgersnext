@@ -579,7 +579,7 @@ export const UAE_CORPORATE_TAX = {
     "UAE Corporate Tax Expertise",
     "ACCA-Led Tax Professionals",
     "Accurate Tax Computations",
-    "Compliance-Focused Approach",
+    "Compliance Focused Approach",
     "Proactive Tax Support",
     "Ongoing Tax Advisory",
   ],

@@ -299,8 +299,8 @@ export default function NZServiceTemplate({ data }) {
   const stats = data.stats || [
     {
       logo: 4,
-      value: "500+",
-      label: "NZ Firms Supported",
+      value: "10+",
+      label: "NZ Businesses Supported",
     },
     {
       logo: 15,
@@ -309,8 +309,8 @@ export default function NZServiceTemplate({ data }) {
     },
     {
       logo: 18,
-      value: "100%",
-      label: "IRD Compliant Processes",
+      value: "Compliance Focused",
+      label: "IRD Processes",
     },
     {
       logo: 16,

@@ -570,18 +570,18 @@ export default function UsaAccountingCleanup() {
                             <div className="absolute bottom-0 left-4 right-4 grid grid-cols-2 gap-2 rounded-xl bg-white px-3 py-4 shadow-lg sm:grid-cols-4 sm:px-5 sm:py-5">
                                 <Stat
                                     logo={4}
-                                    value="500+"
-                                    label="US CPA Firms"
+                                    value="110+"
+                                    label="US Businesses Supported"
                                 />
                                 <Stat
                                     logo={15}
-                                    value="30+"
+                                    value="45+"
                                     label="Software Integrations"
                                 />
                                 <Stat
                                     logo={18}
-                                    value="100%"
-                                    label="IRS-Aligned"
+                                    value="Compliance Focused"
+                                    label="IRS Processes"
                                 />
                                 <Stat
                                     logo={16}

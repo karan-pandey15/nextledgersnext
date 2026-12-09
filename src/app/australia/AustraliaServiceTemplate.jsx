@@ -299,8 +299,8 @@ export default function AustraliaServiceTemplate({ data }) {
   const stats = data.stats || [
     {
       logo: 4,
-      value: "500+",
-      label: "AU Firms Supported",
+      value: "13+",
+      label: "Australian Businesses Supported",
     },
     {
       logo: 15,
@@ -309,8 +309,8 @@ export default function AustraliaServiceTemplate({ data }) {
     },
     {
       logo: 18,
-      value: "100%",
-      label: "ATO Compliant Processes",
+      value: "Compliance Focused",
+      label: "ATO Processes",
     },
     {
       logo: 16,

@@ -299,18 +299,18 @@ export default function UAEServiceTemplate({ data }) {
   const stats = data.stats || [
     {
       logo: 4,
-      value: "500+",
-      label: "AU Firms Supported",
+      value: "15+",
+      label: "UAE Businesses Supported",
     },
     {
       logo: 15,
-      value: "30+",
-      label: "Software Integrations",
+      value: "Integrated",
+      label: "Accounting & Finance Solutions",
     },
     {
       logo: 18,
-      value: "100%",
-      label: "FTA Compliant Processes",
+      value: "Compliance Focused",
+      label: "UAE VAT Processes",
     },
     {
       logo: 16,

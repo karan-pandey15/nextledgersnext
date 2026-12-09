@@ -299,18 +299,18 @@ export default function NLServiceTemplate({ data }) {
   const stats = data.stats || [
     {
       logo: 4,
-      value: "500+",
-      label: "NL Firms Supported",
+      value: "8+",
+      label: "Dutch Businesses Supported",
     },
     {
       logo: 15,
-      value: "30+",
-      label: "Software Integrations",
+      value: "Digital Enabled",
+      label: "Accounting Solutions",
     },
     {
       logo: 18,
-      value: "100%",
-      label: "Belastingdienst Compliant",
+      value: "Compliance Focused",
+      label: "Dutch VAT Processes",
     },
     {
       logo: 16,
