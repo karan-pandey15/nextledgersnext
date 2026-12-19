@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import RegionalNavbar from "../components/RegionalNavbar/RegionalNavbar";
 import Footer from "../components/footer/Footer";
 import ArtificialIntelligence from "../components/ArtificialIntelligence/ArtificialIntelligence";
@@ -96,11 +97,18 @@ export default function NewZealandPage() {
                     />
 
                     <span
-                      className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[18px] sm:h-11 sm:w-11 sm:text-[20px]"
+                      className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11"
                       style={{ background: "#FFF4EA" }}
                       aria-hidden="true"
                     >
-                      {service.icon}
+                      <Image
+                        src={service.iconSrc}
+                        alt=""
+                        width={36}
+                        height={36}
+                        sizes="36px"
+                        className="h-8 w-8 object-contain sm:h-9 sm:w-9"
+                      />
                     </span>
 
                     <div className="min-w-0 flex-1 text-left">

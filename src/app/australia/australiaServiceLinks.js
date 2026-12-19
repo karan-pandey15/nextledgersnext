@@ -1,3 +1,5 @@
+import { SERVICE_ICON_PATHS } from "@/app/lib/serviceIconPaths";
+
 /**
  * Canonical Australia service pages — display order matches site navigation.
  * Labels match the Australia service Word document titles (without the "Australia" prefix).
@@ -7,43 +9,43 @@ export const AUSTRALIA_SERVICE_LINKS = [
   {
     label: "BAS & GST Compliance Services",
     href: "/australia/AuGstBas",
-    icon: "🧾",
+    iconSrc: SERVICE_ICON_PATHS.taxCompliance,
     blurb: "GST, BAS lodgements & ATO compliance support",
   },
   {
     label: "Bookkeeping Services",
     href: "/australia/AuBookkeeping",
-    icon: "📒",
+    iconSrc: SERVICE_ICON_PATHS.bookkeeping,
     blurb: "Day-to-day bookkeeping, reconciliations & catch-up support",
   },
   {
     label: "Payroll Processing Services",
     href: "/australia/AuPayroll",
-    icon: "💰",
+    iconSrc: SERVICE_ICON_PATHS.payroll,
     blurb: "Payroll processing, STP & superannuation support",
   },
   {
     label: "Management Accounting & Virtual CFO Services",
     href: "/australia/AuManagementAccounts",
-    icon: "📊",
+    iconSrc: SERVICE_ICON_PATHS.virtualCfo,
     blurb: "Monthly packs, forecasting, KPIs & virtual CFO support",
   },
   {
     label: "Income Tax Services",
     href: "/australia/AuIncomeTax",
-    icon: "📄",
+    iconSrc: SERVICE_ICON_PATHS.taxCompliance,
     blurb: "Individual tax returns, CGT, rental income & tax planning",
   },
   {
     label: "Corporation Tax Services",
     href: "/australia/AuCorporateTax",
-    icon: "📋",
+    iconSrc: SERVICE_ICON_PATHS.taxCompliance,
     blurb: "Company tax returns, computations & ATO compliance",
   },
   {
     label: "Year-End Accounts & Financial Statement Preparation Services",
     href: "/australia/AuYearEndAccount",
-    icon: "📑",
+    iconSrc: SERVICE_ICON_PATHS.statutoryAccounts,
     blurb: "Year-end accounts, financial statements & audit working papers",
   },
 ];

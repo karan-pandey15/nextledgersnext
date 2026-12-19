@@ -1,35 +1,6 @@
 "use client";
 
 import UKNavbar from "@/app/components/UKNavbar/UKNavbar";
-import {
-    Calendar,
-    Play,
-    Phone,
-    Shield,
-    ShieldCheck,
-    Lock,
-    Clock,
-    Award,
-    UserCheck,
-    Users,
-    PuzzleIcon,
-    Headset,
-    BookOpen,
-    BadgeCheck,
-    ClipboardCheck,
-    LockKeyhole,
-    Network,
-    TrendingUp,
-    Building2,
-    Pencil,
-    FileText,
-    Sparkles,
-    Scale,
-    FolderCheck,
-    CalendarDays,
-    FileCheck2,
-} from "lucide-react";
-import { HomeLogoImg } from "@/app/lib/homePageLogos";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -45,6 +16,7 @@ import NexaLedAi from "@/app/components/ChatBot/NexaLedAi";
 import { BRAND_ORANGE } from "@/app/lib/brandColors";
 import { UK_COMPANY_FORMATION_INDUSTRIES } from "@/app/uk/ukIndustries";
 import { UK_COMPANY_FORMATION_SOFTWARE } from "@/app/uk/ukSoftwareExpertise";
+import { UK_COMPANY_FORMATION_ICON_PATHS as FORMATION_ICONS } from "@/app/uk/companyFormationIconPaths";
 
 const ORANGE = BRAND_ORANGE;
 const NAVY = "#0B1F3A";
@@ -53,59 +25,59 @@ const PAGE_CREAM = "#FFF9F5";
 const PILL_BG = "#FFF4EA";
 
 const trustBadges = [
-    { icon: ShieldCheck, label: "HMRC", sub: "Compliant" },
-    { icon: Shield, label: "ISO 27001", sub: "Certified" },
-    { icon: Lock, label: "GDPR", sub: "Compliant" },
-    { icon: Clock, label: "UK Time Zone", sub: "Overlap" },
-    { icon: Award, label: "9+ Years", sub: "Experience" },
-    { icon: UserCheck, label: "Dedicated", sub: "Account Manager" },
+    { label: "HMRC", sub: "Compliant" },
+    { label: "ISO 27001", sub: "Certified" },
+    { label: "GDPR", sub: "Compliant" },
+    { label: "UK Time Zone", sub: "Overlap" },
+    { label: "9+ Years", sub: "Experience" },
+    { label: "Dedicated", sub: "Account Manager" },
 ];
 
 const whyMattersItems = [
     {
-        icon: Building2,
+        iconSrc: FORMATION_ICONS.businessBuilding,
         title: "Establish their business correctly from day one",
         description:
             "Set up companies with the right structure, documentation, and registrations.",
     },
     {
-        icon: CalendarDays,
+        iconSrc: FORMATION_ICONS.filingDeadline,
         title: "Meet Companies House filing deadlines",
         description:
             "Stay on top of confirmation statements and statutory filing obligations.",
     },
     {
-        icon: Scale,
+        iconSrc: FORMATION_ICONS.statutoryCompliance,
         title: "Maintain statutory compliance",
         description:
             "Keep companies aligned with Companies House and corporate governance requirements.",
     },
     {
-        icon: FolderCheck,
+        iconSrc: FORMATION_ICONS.companyRecords,
         title: "Keep company records accurate and up to date",
         description:
             "Maintain registers, PSC records, and corporate documentation throughout the year.",
     },
     {
-        icon: ShieldCheck,
+        iconSrc: FORMATION_ICONS.regulatoryRisk,
         title: "Reduce regulatory risks",
         description:
             "Lower the chance of late filings, incorrect submissions, and compliance issues.",
     },
     {
-        icon: Award,
+        iconSrc: FORMATION_ICONS.corporateGovernance,
         title: "Improve corporate governance",
         description:
             "Support directors with clear minutes, resolutions, and statutory processes.",
     },
     {
-        icon: Users,
+        iconSrc: FORMATION_ICONS.stakeholderConfidence,
         title: "Enhance stakeholder confidence",
         description:
             "Demonstrate organised, professional corporate administration to clients and partners.",
     },
     {
-        icon: Clock,
+        iconSrc: FORMATION_ICONS.administrativeBurden,
         title: "Reduce administrative burden",
         description:
             "Free internal teams from repetitive formation and secretarial administration.",
@@ -181,18 +153,20 @@ const helpFirmsScale = [
 const softwareExpertiseLogodata = UK_COMPANY_FORMATION_SOFTWARE;
 
 const whyChooseCards = [
-    { title: "UK Company Formation Expertise", icon: Building2 },
-    { title: "Companies House Compliance Knowledge", icon: FileCheck2 },
-    { title: "ACCA-Led Professional Support", icon: UserCheck },
-    { title: "Statutory Filing & Reporting", icon: FileText },
-    { title: "Dedicated Company Secretarial Resources", icon: Headset },
-    { title: "Secure & Confidential Handling", icon: LockKeyhole },
+    { title: "UK Company Formation Expertise", iconSrc: FORMATION_ICONS.businessBuilding },
+    { title: "Companies House Compliance Knowledge", iconSrc: FORMATION_ICONS.companyHouseCompliance },
+    { title: "ACCA-Led Professional Support", iconSrc: FORMATION_ICONS.professionalCertification },
+    { title: "Statutory Filing & Reporting", iconSrc: FORMATION_ICONS.statutoryFiling },
+    { title: "Dedicated Company Secretarial Resources", iconSrc: FORMATION_ICONS.dedicatedResources },
+    { title: "Secure & Confidential Handling", iconSrc: FORMATION_ICONS.secureHandling },
 ];
 
-function Stat({ icon, logo, value, label }) {
+function Stat({ iconSrc, value, label }) {
     return (
         <div className="flex flex-col items-center gap-1.5 text-center">
-            <div className={logo != null ? "flex h-9 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10" : "flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6A00]/10 text-[#FF6A00] sm:h-10 sm:w-10"}>{logo != null ? <HomeLogoImg n={logo} alt="" /> : icon}</div>
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10">
+                <Image src={iconSrc} alt="" width={40} height={40} className="h-10 w-10 object-contain" />
+            </div>
             <div className="text-[15px] font-extrabold leading-none text-[#0B1F3A] sm:text-[17px]">
                 {value}
             </div>
@@ -263,7 +237,7 @@ function CheckPill({ text }) {
     );
 }
 
-function ServiceCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }) {
+function ServiceCard({ iconSrc, titleBefore, titleAccent, titleAfter, items }) {
     return (
         <div
             className="rounded-[16px] border border-[#F3E6D8] bg-white p-5 sm:p-6 lg:p-7"
@@ -272,9 +246,16 @@ function ServiceCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }
             <div className="mb-4 flex items-center gap-2.5">
                 <span
                     className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
-                    style={{ background: PILL_BG, color: ORANGE }}
+                    style={{ background: PILL_BG }}
                 >
-                    <Icon className="h-7 w-7" strokeWidth={1.8} />
+                    <Image
+                        src={iconSrc}
+                        alt=""
+                        width={40}
+                        height={40}
+                        sizes="40px"
+                        className="h-9 w-9 object-contain"
+                    />
                 </span>
                 <h3
                     className="text-[14px] font-bold leading-snug sm:text-[15px]"
@@ -294,7 +275,7 @@ function ServiceCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }
     );
 }
 
-function MatterCard({ icon: Icon, title, description }) {
+function MatterCard({ iconSrc, title, description }) {
     return (
         <div
             className="flex items-start gap-3 rounded-[12px] border bg-white px-3.5 py-3.5 transition-shadow duration-200 hover:shadow-[0_6px_16px_rgba(0,0,0,0.06)]"
@@ -305,9 +286,16 @@ function MatterCard({ icon: Icon, title, description }) {
         >
             <span
                 className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
-                style={{ background: PILL_BG, color: ORANGE }}
+                style={{ background: PILL_BG }}
             >
-                <Icon className="h-7 w-7" strokeWidth={1.75} />
+                <Image
+                    src={iconSrc}
+                    alt=""
+                    width={40}
+                    height={40}
+                    sizes="40px"
+                    className="h-9 w-9 object-contain"
+                />
             </span>
             <div className="min-w-0 flex-1 text-left">
                 <h4 className="text-[13px] font-bold leading-snug" style={{ color: NAVY }}>
@@ -376,11 +364,23 @@ export default function UKCompanyFormation() {
 
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
-                                <Calendar className="h-3.5 w-3.5 shrink-0" />
+                                <Image
+                                    src={FORMATION_ICONS.discoveryCall}
+                                    alt=""
+                                    width={16}
+                                    height={16}
+                                    className="h-4 w-4 shrink-0 object-contain"
+                                />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="#how-we-work" variant="ghost" size="sm">
-                                <Play className="h-3 w-3 shrink-0 fill-slate-700" />
+                                <Image
+                                    src={FORMATION_ICONS.howWeWork}
+                                    alt=""
+                                    width={16}
+                                    height={16}
+                                    className="h-4 w-4 shrink-0 object-contain"
+                                />
                                 How We Work
                             </CtaButton>
                         </div>
@@ -431,7 +431,13 @@ export default function UKCompanyFormation() {
                             </p>
 
                             <CtaButton href="/contact" variant="primary" size="md">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image
+                                    src={FORMATION_ICONS.introCall}
+                                    alt=""
+                                    width={18}
+                                    height={18}
+                                    className="h-[18px] w-[18px] shrink-0 object-contain"
+                                />
                                 Book a Discovery Call
                             </CtaButton>
                         </div>
@@ -450,22 +456,22 @@ export default function UKCompanyFormation() {
 
                             <div className="absolute bottom-[-2rem] left-4 right-4 grid grid-cols-4 gap-2 rounded-xl bg-white px-3 py-4 shadow-lg sm:bottom-[-2.25rem] sm:px-5 sm:py-5">
                                 <Stat
-                                    logo={4}
+                                    iconSrc={FORMATION_ICONS.firmSupport}
                                     value="45+"
                                     label="UK Accounting Firms Supported"
                                 />
                                 <Stat
-                                    logo={15}
+                                    iconSrc={FORMATION_ICONS.integrations}
                                     value="30+"
                                     label="Software Integrations"
                                 />
                                 <Stat
-                                    logo={18}
+                                    iconSrc={FORMATION_ICONS.hmrcProcesses}
                                     value="Compliance Focused"
                                     label="HMRC Processes"
                                 />
                                 <Stat
-                                    logo={16}
+                                    iconSrc={FORMATION_ICONS.supportTeam}
                                     value="Dedicated"
                                     label="UK Accounting Support Team"
                                 />
@@ -491,7 +497,13 @@ export default function UKCompanyFormation() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-sm"
                             style={{ background: ORANGE }}
                         >
-                            <Sparkles className="h-3 w-3" strokeWidth={2.5} />
+                            <Image
+                                src={FORMATION_ICONS.corporateGovernance}
+                                alt=""
+                                width={16}
+                                height={16}
+                                className="h-4 w-4 object-contain"
+                            />
                             Corporate Governance
                         </span>
 
@@ -554,7 +566,13 @@ export default function UKCompanyFormation() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-sm"
                             style={{ background: ORANGE }}
                         >
-                            <Pencil className="h-3 w-3" strokeWidth={2.5} />
+                            <Image
+                                src={FORMATION_ICONS.servicesDeliverables}
+                                alt=""
+                                width={16}
+                                height={16}
+                                className="h-4 w-4 object-contain"
+                            />
                             Full Services Deliverables
                         </span>
 
@@ -580,14 +598,14 @@ export default function UKCompanyFormation() {
 
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:gap-7">
                         <ServiceCard
-                            icon={Building2}
+                            iconSrc={FORMATION_ICONS.businessBuilding}
                             titleBefore="Our Company "
                             titleAccent="Formation"
                             titleAfter=" Services Include"
                             items={formationServices}
                         />
                         <ServiceCard
-                            icon={FileText}
+                            iconSrc={FORMATION_ICONS.companySecretarial}
                             titleBefore="Our Company "
                             titleAccent="Secretarial"
                             titleAfter=" Services Include"
@@ -630,14 +648,14 @@ export default function UKCompanyFormation() {
 
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:gap-7">
                         <ServiceCard
-                            icon={FileCheck2}
+                            iconSrc={FORMATION_ICONS.companyHouseCompliance}
                             titleBefore="Companies House "
                             titleAccent="Compliance"
                             titleAfter=" Support"
                             items={companiesHouseServices}
                         />
                         <ServiceCard
-                            icon={FolderCheck}
+                            iconSrc={FORMATION_ICONS.startupCompliance}
                             titleBefore="Business Start-Up & "
                             titleAccent="Corporate"
                             titleAfter=" Compliance Support"
@@ -662,7 +680,13 @@ export default function UKCompanyFormation() {
                                 color: ORANGE,
                             }}
                         >
-                            <Award className="h-3 w-3" strokeWidth={2.5} />
+                            <Image
+                                src={FORMATION_ICONS.practiceGrowth}
+                                alt=""
+                                width={16}
+                                height={16}
+                                className="h-4 w-4 object-contain"
+                            />
                             Practice Growth
                         </span>
 
@@ -685,14 +709,14 @@ export default function UKCompanyFormation() {
 
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:gap-7">
                         <ServiceCard
-                            icon={Award}
+                            iconSrc={FORMATION_ICONS.accuracy}
                             titleBefore="Capacity & "
                             titleAccent="Accuracy"
                             titleAfter=""
                             items={helpFirmsCapacity}
                         />
                         <ServiceCard
-                            icon={Users}
+                            iconSrc={FORMATION_ICONS.scaleAndGrow}
                             titleBefore="Scale & "
                             titleAccent="Grow"
                             titleAfter=""
@@ -761,6 +785,7 @@ export default function UKCompanyFormation() {
 
             {/* 9 — Why Choose */}
             <WhyChooseSplitSection
+                eyebrowIconSrc={FORMATION_ICONS.partnerAdvantages}
                 titleBefore="Why Choose "
                 titleAccent="NextLedgers"
                 titleAfter="?"
@@ -772,6 +797,15 @@ export default function UKCompanyFormation() {
 
             {/* 10 — Partner CTA */}
             <ServicePartnerCTA
+                eyebrowIconSrc={FORMATION_ICONS.professionalPartner}
+                calloutIconSrc={FORMATION_ICONS.dedicatedManager}
+                phoneIconSrc={FORMATION_ICONS.supportHeadset}
+                proposalIconSrc={FORMATION_ICONS.proposal}
+                trustIconSrcs={[
+                    FORMATION_ICONS.reviewReady,
+                    FORMATION_ICONS.secureTrust,
+                    FORMATION_ICONS.trustedFirms,
+                ]}
                 eyebrow="Company Secretarial Partner"
                 titleBefore="Your Company Formation &"
                 titleAccent="Company Secretarial"

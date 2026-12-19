@@ -12,6 +12,7 @@ export const GLOBAL_SERVICE_LINKS = [
     href: "/services/bookkeeping",
     icon: "book",
   },
+  
   {
     label: "Financial Reporting",
     href: "/services/financial-reporting",
@@ -35,6 +36,11 @@ export const GLOBAL_SERVICE_LINKS = [
   {
     label: "CFO & Advisory Services",
     href: "/services/cfo-advisory",
+    icon: "building",
+  },
+  {
+    label: "Business Setup & Consulting",
+    href: "/services/business-setup",
     icon: "building",
   },
 ];

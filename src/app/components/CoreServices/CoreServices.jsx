@@ -68,6 +68,7 @@ const SERVICES = [
     icon: coreIconSrc("CFO.png"),
     href: "/services/cfo-advisory",
   },
+  
 ];
 
 export default function CoreServices() {

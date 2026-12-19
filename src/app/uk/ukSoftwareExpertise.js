@@ -1,3 +1,5 @@
+import { UK_COMPANY_FORMATION_ICON_PATHS as FORMATION_ICONS } from "@/app/uk/companyFormationIconPaths";
+
 /**
  * UK Software Expertise — exact tool lists for each UK service page.
  * Keys must match LOGO_MAP in IcondisplayScreen.jsx (lowercase).
@@ -6,7 +8,7 @@
 export const UK_COMPANY_FORMATION_SOFTWARE = [
   {
     heading: "COMPANY SECRETARIAL SOFTWARE",
-    icon: "briefcase",
+    iconSrc: FORMATION_ICONS.companySecretarialSoftware,
     logos: [
       "iris", 
       "taxcalc",
@@ -19,7 +21,7 @@ export const UK_COMPANY_FORMATION_SOFTWARE = [
   },
   {
     heading: "ACCOUNTING SOFTWARE",
-    icon: "user",
+    iconSrc: FORMATION_ICONS.accountingSoftware,
     logos: [
       "xero",
       "quickbooks online",
@@ -33,7 +35,7 @@ export const UK_COMPANY_FORMATION_SOFTWARE = [
   },
   {
     heading: "WORKFLOW & DOCUMENT MANAGEMENT TOOLS",
-    icon: "document",
+    iconSrc: FORMATION_ICONS.workflowDocuments,
     logos: [ 
       "microsoft 365",
       "docusign",

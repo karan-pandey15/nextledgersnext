@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import USANavbar from "../components/USANavbar/USANavbar";
 import Footer from "../components/footer/Footer";
 import ArtificialIntelligence from "../components/ArtificialIntelligence/ArtificialIntelligence";
@@ -77,7 +78,6 @@ export default function USAPage() {
           <nav aria-label="USA services">
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-2 xl:gap-5">
               {USA_SERVICE_LINKS.map((service) => {
-                const Icon = service.icon;
                 return (
                   <li key={service.href} className="min-w-0">
                     <Link
@@ -91,11 +91,18 @@ export default function USAPage() {
                       />
 
                       <span
-                        className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#FF6A00] sm:h-11 sm:w-11"
+                        className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-11 sm:w-11"
                         style={{ background: "#FFF4EA" }}
                         aria-hidden="true"
                       >
-                        <Icon className="h-[18px] w-[18px] sm:h-5 sm:w-5" strokeWidth={2} />
+                        <Image
+                          src={service.iconSrc}
+                          alt=""
+                          width={36}
+                          height={36}
+                          sizes="36px"
+                          className="h-8 w-8 object-contain sm:h-9 sm:w-9"
+                        />
                       </span>
 
                       <div className="min-w-0 flex-1 text-left">

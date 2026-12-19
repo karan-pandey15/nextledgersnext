@@ -15,6 +15,7 @@ const GREY = "#6B7280";
 export default function WhyChooseSplitSection({
   eyebrow = "Partner Advantages",
   showEyebrow = true,
+  eyebrowIconSrc,
   titleBefore = "Why Choose ",
   titleAccent = "NextLedgers",
   titleMiddle = "",
@@ -40,7 +41,17 @@ export default function WhyChooseSplitSection({
               className="mb-2.5 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em]"
               style={{ background: "#FFF4EA", color: ORANGE }}
             >
-              <Star className="h-3 w-3" strokeWidth={2.5} fill={ORANGE} />
+              {eyebrowIconSrc ? (
+                <Image
+                  src={eyebrowIconSrc}
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="h-4 w-4 object-contain"
+                />
+              ) : (
+                <Star className="h-3 w-3" strokeWidth={2.5} fill={ORANGE} />
+              )}
               {eyebrow}
             </span>
           ) : null}
@@ -77,13 +88,27 @@ export default function WhyChooseSplitSection({
         {/* List + image: image stays a fixed size, vertically centered on the right */}
         <div className="mt-2.5 grid grid-cols-1 items-start gap-6 sm:mt-3 lg:grid-cols-2 lg:items-center lg:gap-8 xl:gap-10">
           <div className="min-w-0">
-            {items.map(({ title, description, icon: Icon }, index) => {
+            {items.map(({ title, description, icon: Icon, iconSrc }, index) => {
               const isLast = index === items.length - 1;
               return (
                 <div key={title}>
                   <div className="flex items-center gap-3 py-1.5 sm:py-2">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FF6A00] text-white shadow-[0_6px_16px_rgba(255,106,0,0.25)] sm:h-10 sm:w-10">
-                      {Icon ? (
+                    <span
+                      className={`flex h-9 w-9 shrink-0 items-center justify-center shadow-[0_6px_16px_rgba(255,106,0,0.16)] sm:h-10 sm:w-10 ${
+                        iconSrc
+                          ? "rounded-xl bg-[#FFF4EA]"
+                          : "rounded-full bg-[#FF6A00] text-white shadow-[0_6px_16px_rgba(255,106,0,0.25)]"
+                      }`}
+                    >
+                      {iconSrc ? (
+                        <Image
+                          src={iconSrc}
+                          alt=""
+                          width={32}
+                          height={32}
+                          className="h-8 w-8 object-contain"
+                        />
+                      ) : Icon ? (
                         <Icon
                           className="h-4 w-4 sm:h-[18px] sm:w-[18px]"
                           strokeWidth={2}

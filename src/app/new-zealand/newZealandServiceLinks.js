@@ -1,3 +1,5 @@
+import { SERVICE_ICON_PATHS } from "@/app/lib/serviceIconPaths";
+
 /**
  * Canonical New Zealand service pages — display order matches site navigation.
  * Includes Bookkeeping, GST & Company Tax that were pending in the nav.
@@ -7,37 +9,37 @@ export const NEW_ZEALAND_SERVICE_LINKS = [
   {
     label: "GST Compliance & Filing Services",
     href: "/new-zealand/NzGst",
-    icon: "🧾",
+    iconSrc: SERVICE_ICON_PATHS.taxCompliance,
     blurb: "GST returns, reconciliations, registrations & IRD compliance",
   },
   {
     label: "Bookkeeping Services",
     href: "/new-zealand/NzBookkeeping",
-    icon: "📒",
+    iconSrc: SERVICE_ICON_PATHS.bookkeeping,
     blurb: "Day-to-day bookkeeping, reconciliations & catch-up support",
   },
   {
     label: "Payroll Processing Services",
     href: "/new-zealand/NzPayroll",
-    icon: "💰",
+    iconSrc: SERVICE_ICON_PATHS.payroll,
     blurb: "PAYE, KiwiSaver, Payday Filing & leave management",
   },
   {
     label: "Income Tax Return Preparation Services",
     href: "/new-zealand/NzIncomeTax",
-    icon: "📄",
+    iconSrc: SERVICE_ICON_PATHS.taxCompliance,
     blurb: "Individual, company, trust & partnership tax returns",
   },
   {
     label: "Company Tax Compliance Services",
     href: "/new-zealand/NzCompanyTax",
-    icon: "📋",
+    iconSrc: SERVICE_ICON_PATHS.taxCompliance,
     blurb: "Company tax returns, computations & IRD compliance",
   },
   {
     label: "Year-End Accounts & Financial Statement Preparation Services",
     href: "/new-zealand/NzYearEndAccount",
-    icon: "📑",
+    iconSrc: SERVICE_ICON_PATHS.statutoryAccounts,
     blurb: "Annual financial statements, adjustments & working papers",
   },
 ];

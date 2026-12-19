@@ -305,7 +305,11 @@ function formatLogoLabel(name) {
         .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-function CategoryIcon({ icon, className = "h-4 w-4" }) {
+function CategoryIcon({ icon, iconSrc, className = "h-4 w-4" }) {
+    if (iconSrc) {
+        return <Image src={iconSrc} alt="" width={20} height={20} className={`${className} object-contain`} />;
+    }
+
     if (React.isValidElement(icon)) return icon;
 
     if (typeof icon === "string") {
@@ -463,6 +467,7 @@ function LogoCarousel({ logos, logoMap, showTextForMissing }) {
 function CategoryRow({
     heading,
     icon,
+    iconSrc,
     logos,
     logoMap,
     isLast,
@@ -484,7 +489,7 @@ function CategoryRow({
                 <span
                     className={`flex shrink-0 items-center justify-center ${categoryIconColorClass}`}
                 >
-                    <CategoryIcon icon={icon} className={categoryIconClassName} />
+                    <CategoryIcon icon={icon} iconSrc={iconSrc} className={categoryIconClassName} />
                 </span>
                 <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-slate-800 sm:text-[13px]">
                     {heading}
@@ -600,6 +605,7 @@ export default function IconDisplayScreen({
                                 key={row.heading || index}
                                 heading={row.heading || row.title || `Category ${index + 1}`}
                                 icon={row.icon || row.categoryIcon || "user"}
+                                iconSrc={row.iconSrc || row.categoryIconSrc}
                                 logos={row.logos || row.icons || row.images}
                                 logoMap={logoMap}
                                 isLast={index === rows.length - 1}
