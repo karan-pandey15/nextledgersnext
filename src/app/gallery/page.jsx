@@ -9,61 +9,116 @@ import Footer from "../components/footer/Footer";
 import ArtificialIntelligence from "../components/ArtificialIntelligence/ArtificialIntelligence";
 import NexaLedAi from "../components/ChatBot/NexaLedAi";
 
+const galleryImage = (folder, file) =>
+  `/images/Gallery/Gallery/${folder}/${file}`;
+
 const events = [
   {
     id: 1,
     title: "Diwali Celebration",
     category: "Festivals",
-    date: "October 2026",
+    date: "October 2025",
     description:
       "Celebrating the festival of lights with happiness, traditions and unforgettable moments.",
-    cover: "/image/1.png",
+    cover: galleryImage("Diwali", "10. Oct 17 (2) ChatGPT Image.png"),
     images: [
-      "/image/1.png",
-      "/image/2.png",
-      "/image/3.png",
-      "/image/4.png",
+      galleryImage("Diwali", "10. Oct 17 (2) ChatGPT Image.png"),
+      galleryImage("Diwali", "10. Oct 17.png"),
     ],
   },
   {
     id: 2,
-    title: "Annual Day Celebration",
-    category: "Company Events",
-    date: "September 2026",
+    title: "Christmas Celebration",
+    category: "Festivals",
+    date: "December 2025",
     description:
-      "A memorable day celebrating achievements, teamwork and our company journey.",
-    cover: "/image/5.png",
-    images: ["/image/5.png", "/image/6.png", "/image/7.png"],
+      "A festive gathering with the team, holiday decorations and Christmas memories.",
+    cover: galleryImage("Christmas", "IMG_6860.JPG.jpeg"),
+    images: [
+      galleryImage("Christmas", "IMG_6860.JPG.jpeg"),
+      galleryImage("Christmas", "IMG_6648.JPG.jpeg"),
+      galleryImage("Christmas", "IMG_6856.JPG.jpeg"),
+      galleryImage("Christmas", "IMG_7033.JPG.jpeg"),
+      galleryImage("Christmas", "IMG_7037.PNG"),
+      galleryImage("Christmas", "IMG_7038.PNG"),
+      galleryImage("Christmas", "Christmas-2025-3.jpg.jpeg"),
+      galleryImage("Christmas", "Christmas-2025-col-6.jpg.jpeg"),
+      galleryImage(
+        "Christmas",
+        "WhatsApp Image 2026-08-10 at 13.32.45.jpeg"
+      ),
+    ],
   },
   {
     id: 3,
-    title: "Holi Celebration",
-    category: "Festivals",
-    date: "March 2026",
+    title: "New Office",
+    category: "Company Events",
+    date: "A new chapter",
     description:
-      "A colorful celebration filled with joy, laughter and beautiful memories.",
-    cover: "/image/8.png",
-    images: ["/image/8.png", "/image/9.png", "/image/10.png"],
+      "Team moments from the move into our new office and the start of a new chapter together.",
+    cover: galleryImage("New Office", "02. Feb 20.jpg.jpeg"),
+    images: [
+      galleryImage("New Office", "02. Feb 20.jpg.jpeg"),
+      galleryImage("New Office", "03. Mar 17.jpg.jpeg"),
+      galleryImage("New Office", "07. Jul 22 ChatGPT Image.png"),
+    ],
   },
   {
     id: 4,
-    title: "Team Outing",
+    title: "New Year Trip",
     category: "Team Activities",
-    date: "February 2026",
+    date: "New year memories",
     description:
-      "Taking a break from work and creating stronger connections as a team.",
-    cover: "/image/11.png",
-    images: ["/image/11.png", "/image/12.png", "/image/13.png"],
+      "A team getaway filled with mountain views, shared adventures and a fresh start to the year.",
+    cover: galleryImage("New Year TRip", "IMG_7450.jpg"),
+    images: [
+      galleryImage("New Year TRip", "IMG_7450.jpg"),
+      galleryImage("New Year TRip", "IMG_7178.jpg"),
+      galleryImage("New Year TRip", "IMG_7263.jpg"),
+      galleryImage("New Year TRip", "IMG_7335.jpg"),
+      galleryImage("New Year TRip", "New-Year-post.jpg.jpeg"),
+    ],
   },
   {
     id: 5,
-    title: "Independence Day",
-    category: "Festivals",
-    date: "August 2026",
+    title: "Our Office Journey",
+    category: "Company Events",
+    date: "Company milestones",
     description:
-      "Celebrating unity, freedom and the spirit of our nation together.",
-    cover: "/image/14.png",
-    images: ["/image/14.png", "/image/15.png", "/image/16.png"],
+      "A look at the spaces, people and milestones that have shaped our growing workplace.",
+    cover: galleryImage("Office Building", "03. Mar 03 ChatGPT Image.png"),
+    images: [
+      galleryImage("Office Building", "03. Mar 03 ChatGPT Image.png"),
+      galleryImage("Office Building", "01. Jan 15.jpg.jpeg"),
+      galleryImage("Office Building", "01. Jan 19.jpg.jpeg"),
+      galleryImage("Office Building", "01. Jan ChatGPT Image.png"),
+      galleryImage("Office Building", "01. Jan 15 (2) ChatGPT Image.png"),
+      galleryImage("Office Building", "02. Logo ChatGPT Image.png"),
+      galleryImage("Office Building", "04. Apr 22 ChatGPT Image (2).png"),
+      galleryImage("Office Building", "06. Jun ChatGPT Image.png"),
+      galleryImage("Office Building", "07. Jul 15 ChatGPT Image.png"),
+      galleryImage("Office Building", "08. Aug 23.jpg.jpeg"),
+      galleryImage(
+        "Office Building",
+        "ChatGPT Image Dec 24, 2025, 01_04_38 PM.png"
+      ),
+    ],
+  },
+  {
+    id: 6,
+    title: "Team Trip",
+    category: "Team Activities",
+    date: "Team memories",
+    description:
+      "Time away from the office to explore together, recharge and make lasting team memories.",
+    cover: galleryImage("Trip", "IMG_7763.JPG.jpeg"),
+    images: [
+      galleryImage("Trip", "IMG_7763.JPG.jpeg"),
+      galleryImage("Trip", "IMG_7761.JPG.jpeg"),
+      galleryImage("Trip", "IMG_7766.JPG.jpeg"),
+      galleryImage("Trip", "IMG_7767.JPG.jpeg"),
+      galleryImage("Trip", "new-greeting.jpg.jpeg"),
+    ],
   },
 ];
 
