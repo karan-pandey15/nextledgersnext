@@ -1,33 +1,8 @@
 "use client";
 
 import USANavbar from "@/app/components/USANavbar/USANavbar";
-import {
-    Calendar,
-    Play,
-    ShieldCheck,
-    Lock,
-    Award,
-    Users,
-    PuzzleIcon,
-    Headset,
-    Phone,
-    Send,
-    AlertTriangle,
-    BadgeCheck,
-    FileSpreadsheet,
-    FileCheck,
-    Scale,
-    ClipboardCheck,
-    BookOpen,
-    Calculator,
-    Landmark,
-    Eye,
-    Target,
-    Handshake,
-    Network,
-    LockKeyhole,
-    Layers,
-} from "lucide-react";
+import { USA_SERVICE_ICON_PATHS } from "@/app/usa/usaServiceIconPaths";
+
 import { HomeLogoImg } from "@/app/lib/homePageLogos";
 import { useState } from "react";
 import Image from "next/image";
@@ -51,49 +26,49 @@ const PILL_BG = "#FFF4EA";
 
 const whyYearEndMatters = [
     {
-        icon: FileSpreadsheet,
+        iconSrc: USA_SERVICE_ICON_PATHS.FileSpreadsheet,
         title: "Prepare accurate financial statements",
         description:
             "Deliver complete, reliable year-end statements ready for tax, lenders, and stakeholders.",
     },
     {
-        icon: ClipboardCheck,
+        iconSrc: USA_SERVICE_ICON_PATHS.ClipboardCheck,
         title: "Complete year-end close efficiently",
         description:
             "Streamline close procedures so deadlines are met without compromising quality.",
     },
     {
-        icon: BookOpen,
+        iconSrc: USA_SERVICE_ICON_PATHS.BookOpen,
         title: "Maintain reliable accounting records",
         description:
             "Keep ledgers, schedules, and working papers consistent and audit-ready.",
     },
     {
-        icon: Calculator,
+        iconSrc: USA_SERVICE_ICON_PATHS.Calculator,
         title: "Support tax preparation and compliance",
         description:
             "Provide tax-ready financials that reduce rework for CPA tax teams.",
     },
     {
-        icon: Landmark,
+        iconSrc: USA_SERVICE_ICON_PATHS.Landmark,
         title: "Improve lender and investor reporting",
         description:
             "Produce pack-ready statements that meet funding and stakeholder expectations.",
     },
     {
-        icon: Scale,
+        iconSrc: USA_SERVICE_ICON_PATHS.Scale,
         title: "Strengthen audit readiness",
         description:
             "Build CPA-ready working papers and support that stand up to review.",
     },
     {
-        icon: Target,
+        iconSrc: USA_SERVICE_ICON_PATHS.Target,
         title: "Reduce reporting errors and adjustments",
         description:
             "Catch issues early with structured reviews and balance sheet reconciliations.",
     },
     {
-        icon: Eye,
+        iconSrc: USA_SERVICE_ICON_PATHS.Eye,
         title: "Improve financial visibility for planning",
         description:
             "Give clients clearer insight from year-end results into next-year decisions.",
@@ -104,7 +79,7 @@ const serviceLines = [
     {
         title: "Financial Statement Preparation",
         shortTitle: "Statements",
-        icon: FileSpreadsheet,
+        iconSrc: USA_SERVICE_ICON_PATHS.FileSpreadsheet,
         items: [
             "Financial Statement Preparation",
             "Income Statement (Profit & Loss)",
@@ -120,7 +95,7 @@ const serviceLines = [
     {
         title: "Year-End Close & Adjustments",
         shortTitle: "Year-End Close",
-        icon: ClipboardCheck,
+        iconSrc: USA_SERVICE_ICON_PATHS.ClipboardCheck,
         items: [
             "Year-End Adjustments & Journal Entries",
             "Accruals & Prepaid Expense Reviews",
@@ -133,7 +108,7 @@ const serviceLines = [
     {
         title: "Working Papers & Packages",
         shortTitle: "Working Papers",
-        icon: FileCheck,
+        iconSrc: USA_SERVICE_ICON_PATHS.FileCheck,
         items: [
             "Year-End Working Papers",
             "CPA-Ready Working Papers",
@@ -177,7 +152,7 @@ const yearEndAdjustments = [
 const softwareExpertiseLogodata = [
     {
         heading: "ACCOUNTING PLATFORMS",
-        icon: "briefcase",
+        iconSrc: USA_SERVICE_ICON_PATHS.Briefcase,
         logos: [
             "quickbooks online",
             "quickbooks",
@@ -188,7 +163,7 @@ const softwareExpertiseLogodata = [
     },
     {
         heading: "FINANCIAL REPORTING & TOOLS",
-        icon: "chart",
+        iconSrc: USA_SERVICE_ICON_PATHS.FileBarChart,
         logos: [
             "microsoft excel",
             "google sheets",
@@ -199,7 +174,7 @@ const softwareExpertiseLogodata = [
     },
     {
         heading: "SUPPORTING TOOLS",
-        icon: "document",
+        iconSrc: USA_SERVICE_ICON_PATHS.FileText,
         logos: [
             "dext",
             "hubdoc",
@@ -211,21 +186,21 @@ const softwareExpertiseLogodata = [
 ];
 
 const whyChooseCards = [
-    { title: "ACCA-Led Delivery Team", icon: Award },
-    { title: "US Year-End Accounting Expertise", icon: BookOpen },
-    { title: "Financial Statement Preparation Specialists", icon: FileCheck },
-    { title: "White-Label Service Delivery", icon: BadgeCheck },
-    { title: "Dedicated Resources", icon: Users },
-    { title: "Structured Review Processes", icon: ClipboardCheck },
-    { title: "Multi-Software Expertise", icon: Layers },
-    { title: "Flexible Engagement Models", icon: Network },
-    { title: "Secure Data Handling", icon: LockKeyhole },
+    { title: "ACCA-Led Delivery Team", iconSrc: USA_SERVICE_ICON_PATHS.Award },
+    { title: "US Year-End Accounting Expertise", iconSrc: USA_SERVICE_ICON_PATHS.BookOpen },
+    { title: "Financial Statement Preparation Specialists", iconSrc: USA_SERVICE_ICON_PATHS.FileCheck },
+    { title: "White-Label Service Delivery", iconSrc: USA_SERVICE_ICON_PATHS.BadgeCheck },
+    { title: "Dedicated Resources", iconSrc: USA_SERVICE_ICON_PATHS.Users },
+    { title: "Structured Review Processes", iconSrc: USA_SERVICE_ICON_PATHS.ClipboardCheck },
+    { title: "Multi-Software Expertise", iconSrc: USA_SERVICE_ICON_PATHS.Layers },
+    { title: "Flexible Engagement Models", iconSrc: USA_SERVICE_ICON_PATHS.Network },
+    { title: "Secure Data Handling", iconSrc: USA_SERVICE_ICON_PATHS.LockKeyhole },
 ];
 
 const partnerTrust = [
-    { icon: ShieldCheck, label: "IRS Aligned" },
-    { icon: Lock, label: "Secure & Confidential" },
-    { icon: Users, label: "Trusted by US CPA Firms" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.ShieldCheck, label: "IRS Aligned" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Lock, label: "Secure & Confidential" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Users, label: "Trusted by US CPA Firms" },
 ];
 
 function Reveal({ children, className = "", delay = 0 }) {
@@ -276,7 +251,7 @@ function SchemePill({ text }) {
     );
 }
 
-function Stat({ icon, logo, value, label }) {
+function Stat({ icon, iconSrc, logo, value, label }) {
     return (
         <div className="flex flex-col items-center gap-1.5 text-center">
             <div
@@ -286,7 +261,7 @@ function Stat({ icon, logo, value, label }) {
                         : "flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6A00]/10 text-[#FF6A00] sm:h-10 sm:w-10"
                 }
             >
-                {logo != null ? <HomeLogoImg n={logo} alt="" /> : icon}
+                {logo != null ? <HomeLogoImg n={logo} alt="" /> : iconSrc ? <Image src={iconSrc} alt="" width={36} height={36} className="h-9 w-9 object-contain" /> : icon}
             </div>
             <div className="text-[15px] font-extrabold leading-none text-[#0B1F3A] sm:text-[17px]">
                 {value}
@@ -378,11 +353,11 @@ export default function UsaYearEndAccounts() {
 
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
-                                <Calendar className="h-3.5 w-3.5 shrink-0" />
+                                <Image src={USA_SERVICE_ICON_PATHS.Calendar} alt="" width={24} height={24} className="h-3.5 w-3.5 shrink-0 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="#how-we-work" variant="ghost" size="sm">
-                                <Play className="h-3 w-3 shrink-0 fill-slate-700" />
+                                <Image src={USA_SERVICE_ICON_PATHS.Play} alt="" width={24} height={24} className="h-3 w-3 shrink-0 fill-slate-700 object-contain" />
                                 How We Work
                             </CtaButton>
                         </div>
@@ -423,10 +398,7 @@ export default function UsaYearEndAccounts() {
                                 <div className="rounded-[14px] border border-[#F0E6DC] bg-[#FFF9F5] p-4 sm:p-4.5">
                                     <div className="mb-2 flex items-center gap-2.5">
                                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#FF6A00] shadow-sm">
-                                            <AlertTriangle
-                                                className="h-4 w-4"
-                                                strokeWidth={2.25}
-                                            />
+                                            <Image src={USA_SERVICE_ICON_PATHS.AlertTriangle} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                         </span>
                                         <h3 className="text-[13.5px] font-bold text-[#0B1F3A] sm:text-[14px]">
                                             The Challenge
@@ -444,10 +416,7 @@ export default function UsaYearEndAccounts() {
                                 <div className="rounded-[14px] border border-[#F0E6DC] bg-white p-4 shadow-[0_4px_16px_rgba(15,23,42,0.04)] sm:p-4.5">
                                     <div className="mb-2 flex items-center gap-2.5">
                                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFF4EA] text-[#FF6A00]">
-                                            <Handshake
-                                                className="h-4 w-4"
-                                                strokeWidth={2.25}
-                                            />
+                                            <Image src={USA_SERVICE_ICON_PATHS.Handshake} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                         </span>
                                         <h3 className="text-[13.5px] font-bold text-[#0B1F3A] sm:text-[14px]">
                                             How NextLedgers Helps
@@ -480,17 +449,14 @@ export default function UsaYearEndAccounts() {
                                         key={item}
                                         className="inline-flex items-center gap-1.5 rounded-full border border-[#F0E6DC] bg-[#FFF9F5] px-3 py-1.5 text-[11.5px] font-semibold text-[#0B1F3A]"
                                     >
-                                        <BadgeCheck
-                                            className="h-3.5 w-3.5 text-[#FF6A00]"
-                                            strokeWidth={2.25}
-                                        />
+                                        <Image src={USA_SERVICE_ICON_PATHS.BadgeCheck} alt="" width={24} height={24} className="h-3.5 w-3.5 text-[#FF6A00] object-contain" />
                                         {item}
                                     </span>
                                 ))}
                             </div>
 
                             <CtaButton href="/contact" variant="primary" size="md">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={USA_SERVICE_ICON_PATHS.Phone} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                         </div>
@@ -519,7 +485,7 @@ export default function UsaYearEndAccounts() {
                                     label="Software Integrations"
                                 />
                                 <Stat
-                                    logo={18}
+                                    iconSrc={USA_SERVICE_ICON_PATHS.Landmark}
                                     value="Compliance Focused"
                                     label="IRS Processes"
                                 />
@@ -584,7 +550,7 @@ export default function UsaYearEndAccounts() {
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
                         {whyYearEndMatters.map(
-                            ({ title, description, icon: Icon }, index) => (
+                            ({ title, description, iconSrc }, index) => (
                                 <Reveal
                                     key={title}
                                     delay={Math.min(index * 0.05, 0.25)}
@@ -594,10 +560,7 @@ export default function UsaYearEndAccounts() {
                                             className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
                                             style={{ background: PILL_BG, color: ORANGE }}
                                         >
-                                            <Icon
-                                                className="h-7 w-7"
-                                                strokeWidth={1.75}
-                                            />
+                                            <Image src={iconSrc} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                                         </span>
                                         <div className="min-w-0 flex-1">
                                             <h3
@@ -654,7 +617,7 @@ export default function UsaYearEndAccounts() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em]"
                             style={{ background: PILL_BG, color: ORANGE }}
                         >
-                            <Scale className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src={USA_SERVICE_ICON_PATHS.Scale} alt="" width={24} height={24} className="h-3 w-3 object-contain" />
                             Specialist Coverage
                         </span>
                         <h2
@@ -735,10 +698,7 @@ export default function UsaYearEndAccounts() {
                                     className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
                                     style={{ background: PILL_BG, color: ORANGE }}
                                 >
-                                    <Layers
-                                        className="h-7 w-7"
-                                        strokeWidth={1.8}
-                                    />
+                                    <Image src={USA_SERVICE_ICON_PATHS.Layers} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                                 </span>
                                 <div className="min-w-0 flex-1">
                                     <h3
@@ -879,7 +839,7 @@ export default function UsaYearEndAccounts() {
                                 color: ORANGE,
                             }}
                         >
-                            <Handshake className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src={USA_SERVICE_ICON_PATHS.Handshake} alt="" width={24} height={24} className="h-3 w-3 object-contain" />
                             Partnership
                         </span>
 
@@ -910,10 +870,7 @@ export default function UsaYearEndAccounts() {
                                     key={item}
                                     className="inline-flex items-center gap-1.5 rounded-full border border-[#F0E6DC] bg-white px-3.5 py-1.5 text-[11.5px] font-semibold text-[#0B1F3A]"
                                 >
-                                    <BadgeCheck
-                                        className="h-3.5 w-3.5 text-[#FF6A00]"
-                                        strokeWidth={2.25}
-                                    />
+                                    <Image src={USA_SERVICE_ICON_PATHS.BadgeCheck} alt="" width={24} height={24} className="h-3.5 w-3.5 text-[#FF6A00] object-contain" />
                                     {item}
                                 </span>
                             ))}
@@ -921,27 +878,23 @@ export default function UsaYearEndAccounts() {
 
                         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
                             <CtaButton href="/contact" variant="primary" size="lg">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={USA_SERVICE_ICON_PATHS.Phone} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="/contact" variant="secondary" size="lg">
-                                <Send className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={USA_SERVICE_ICON_PATHS.Send} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                 Request a Proposal
                             </CtaButton>
                         </div>
 
                         <div className="mx-auto mt-8 flex max-w-lg flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-[#F0E6DC] pt-6">
-                            {partnerTrust.map(({ icon: Icon, label }) => (
+                            {partnerTrust.map(({ iconSrc, label }) => (
                                 <div
                                     key={label}
                                     className="flex items-center gap-2 text-[12px] font-semibold"
                                     style={{ color: NAVY }}
                                 >
-                                    <Icon
-                                        className="h-4 w-4"
-                                        style={{ color: ORANGE }}
-                                        strokeWidth={2}
-                                    />
+                                    <Image src={iconSrc} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                     {label}
                                 </div>
                             ))}

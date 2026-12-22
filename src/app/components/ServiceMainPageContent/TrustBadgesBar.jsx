@@ -148,7 +148,7 @@ export default function TrustBadgesBar({ badges = DEFAULT_TRUST_BADGES, classNam
             className={`mt-6 w-full rounded-xl border border-slate-200/80 bg-white/90 px-3 py-3.5 shadow-[0_8px_30px_rgba(15,23,42,0.06)] backdrop-blur-sm sm:px-4 sm:py-4 lg:px-2 lg:py-3 ${className}`}
         >
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-6 lg:gap-0">
-                {badges.map(({ label, sub }, i) => (
+                {badges.map(({ label, sub, iconSrc }, i) => (
                     <div
                         key={`${label}-${i}`}
                         className={`flex min-h-[48px] items-center gap-2.5 rounded-lg px-2 py-1.5 sm:min-h-[52px] sm:gap-2.5 sm:px-2.5 lg:min-h-0 lg:justify-center lg:rounded-none lg:px-2 lg:py-0 ${
@@ -159,7 +159,7 @@ export default function TrustBadgesBar({ badges = DEFAULT_TRUST_BADGES, classNam
                     >
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#FFF7F0] sm:h-9 sm:w-9">
                             <img
-                                src={resolveTrustImage({ label, sub })}
+                                src={iconSrc || resolveTrustImage({ label, sub })}
                                 alt=""
                                 className="h-full w-full object-cover scale-[1.04]"
                             />

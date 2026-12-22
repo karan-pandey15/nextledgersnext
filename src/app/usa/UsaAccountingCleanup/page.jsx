@@ -1,37 +1,8 @@
 "use client";
 
 import USANavbar from "@/app/components/USANavbar/USANavbar";
-import {
-    Calendar,
-    Play,
-    ShieldCheck,
-    Lock,
-    Users,
-    PuzzleIcon,
-    Headset,
-    Phone,
-    Send,
-    AlertTriangle,
-    BadgeCheck,
-    Handshake,
-    BookOpen,
-    ClipboardCheck,
-    FileCheck,
-    FileSpreadsheet,
-    RefreshCw,
-    History,
-    FileInput,
-    FileOutput,
-    Landmark,
-    Scale,
-    Target,
-    Coins,
-    Network,
-    LockKeyhole,
-    Layers,
-    Wrench,
-    Settings,
-} from "lucide-react";
+import { USA_SERVICE_ICON_PATHS } from "@/app/usa/usaServiceIconPaths";
+
 import { HomeLogoImg } from "@/app/lib/homePageLogos";
 import { useState } from "react";
 import Image from "next/image";
@@ -55,61 +26,61 @@ const PILL_BG = "#FFF4EA";
 
 const whyCleanupMatters = [
     {
-        icon: BookOpen,
+        iconSrc: USA_SERVICE_ICON_PATHS.BookOpen,
         title: "Restore accurate bookkeeping records",
         description:
             "Rebuild reliable ledgers and transaction histories so every account reflects the true financial position.",
     },
     {
-        icon: History,
+        iconSrc: USA_SERVICE_ICON_PATHS.History,
         title: "Eliminate historical accounting backlogs",
         description:
             "Clear months of overdue work systematically, reducing pressure during busy filing and reporting periods.",
     },
     {
-        icon: FileSpreadsheet,
+        iconSrc: USA_SERVICE_ICON_PATHS.FileSpreadsheet,
         title: "Improve financial reporting accuracy",
         description:
             "Correct misclassifications and gaps so management reports and financial statements are dependable.",
     },
     {
-        icon: ClipboardCheck,
+        iconSrc: USA_SERVICE_ICON_PATHS.ClipboardCheck,
         title: "Strengthen month-end and year-end closing",
         description:
             "Prepare clean books that support faster, more confident month-end and year-end close procedures.",
     },
     {
-        icon: FileOutput,
+        iconSrc: USA_SERVICE_ICON_PATHS.FileOutput,
         title: "Improve Accounts Receivable management",
         description:
             "Bring customer balances, invoicing, and ageing reports up to date for stronger collections visibility.",
     },
     {
-        icon: FileInput,
+        iconSrc: USA_SERVICE_ICON_PATHS.FileInput,
         title: "Strengthen Accounts Payable controls",
         description:
             "Organise vendor records, outstanding liabilities, and payment workflows to reduce errors and duplicates.",
     },
     {
-        icon: FileCheck,
+        iconSrc: USA_SERVICE_ICON_PATHS.FileCheck,
         title: "Prepare tax-ready financial records",
         description:
             "Deliver reconciled, categorised books that reduce rework for CPA tax preparation teams.",
     },
     {
-        icon: RefreshCw,
+        iconSrc: USA_SERVICE_ICON_PATHS.RefreshCw,
         title: "Reduce reconciliation discrepancies",
         description:
             "Resolve unreconciled bank, credit card, and balance sheet items that undermine reporting confidence.",
     },
     {
-        icon: Coins,
+        iconSrc: USA_SERVICE_ICON_PATHS.Coins,
         title: "Improve cash flow visibility",
         description:
             "Restore AR/AP accuracy so leadership has a clearer picture of inflows, outflows, and working capital.",
     },
     {
-        icon: Target,
+        iconSrc: USA_SERVICE_ICON_PATHS.Target,
         title: "Support better financial decision-making",
         description:
             "Give business owners and advisors reliable data to plan, budget, and respond to operational needs.",
@@ -120,7 +91,7 @@ const serviceLines = [
     {
         title: "Historical Bookkeeping Catch-Up",
         shortTitle: "Catch-Up",
-        icon: History,
+        iconSrc: USA_SERVICE_ICON_PATHS.History,
         items: [
             "Historical bookkeeping reconstruction",
             "Transaction recording and posting",
@@ -135,7 +106,7 @@ const serviceLines = [
     {
         title: "Bookkeeping Cleanup & Corrections",
         shortTitle: "Cleanup",
-        icon: Wrench,
+        iconSrc: USA_SERVICE_ICON_PATHS.Wrench,
         items: [
             "Misclassified transaction corrections",
             "Duplicate transaction removal",
@@ -150,7 +121,7 @@ const serviceLines = [
     {
         title: "Bank & Credit Card Reconciliations",
         shortTitle: "Reconciliations",
-        icon: RefreshCw,
+        iconSrc: USA_SERVICE_ICON_PATHS.RefreshCw,
         items: [
             "Bank reconciliations",
             "Credit card reconciliations",
@@ -165,7 +136,7 @@ const serviceLines = [
     {
         title: "General Ledger Review & Cleanup",
         shortTitle: "GL Review",
-        icon: BookOpen,
+        iconSrc: USA_SERVICE_ICON_PATHS.BookOpen,
         items: [
             "General ledger reviews",
             "Journal entry validation",
@@ -180,7 +151,7 @@ const serviceLines = [
     {
         title: "Accounts Receivable (AR)",
         shortTitle: "AR",
-        icon: FileOutput,
+        iconSrc: USA_SERVICE_ICON_PATHS.FileOutput,
         items: [
             "Customer invoice processing",
             "Invoice generation",
@@ -199,7 +170,7 @@ const serviceLines = [
     {
         title: "Accounts Payable (AP)",
         shortTitle: "AP",
-        icon: FileInput,
+        iconSrc: USA_SERVICE_ICON_PATHS.FileInput,
         items: [
             "Supplier invoice processing",
             "Vendor bill entry",
@@ -219,31 +190,31 @@ const serviceLines = [
 
 const specialistAreaCards = [
     {
-        icon: History,
+        iconSrc: USA_SERVICE_ICON_PATHS.History,
         title: "Historical Bookkeeping Recovery",
         description:
             "Reconstruction of incomplete records, backlog processing, and financial record restoration to bring client books current.",
     },
     {
-        icon: Landmark,
+        iconSrc: USA_SERVICE_ICON_PATHS.Landmark,
         title: "Financial Reconciliations",
         description:
             "Bank, credit cards, loans, merchant accounts, payroll liabilities, and Balance Sheet account reconciliations.",
     },
     {
-        icon: FileOutput,
+        iconSrc: USA_SERVICE_ICON_PATHS.FileOutput,
         title: "Accounts Receivable Management",
         description:
             "Invoicing, balance monitoring, ageing analysis, payment allocation, and collections visibility for customer accounts.",
     },
     {
-        icon: FileInput,
+        iconSrc: USA_SERVICE_ICON_PATHS.FileInput,
         title: "Accounts Payable Management",
         description:
             "Supplier invoices, vendor statements, payable records, and payment workflows to strengthen liability controls.",
     },
     {
-        icon: Settings,
+        iconSrc: USA_SERVICE_ICON_PATHS.Settings,
         title: "Accounting Software Cleanup",
         description:
             "Migrations, implementation errors, Chart of Accounts restructuring, and historical data inconsistency resolution.",
@@ -253,7 +224,7 @@ const specialistAreaCards = [
 const softwareExpertiseLogodata = [
     {
         heading: "ACCOUNTING PLATFORMS",
-        icon: "briefcase",
+        iconSrc: USA_SERVICE_ICON_PATHS.Briefcase,
         logos: [
             "quickbooks online",
             "quickbooks",
@@ -265,12 +236,12 @@ const softwareExpertiseLogodata = [
     },
     {
         heading: "DOCUMENT CAPTURE & TOOLS",
-        icon: "document",
+        iconSrc: USA_SERVICE_ICON_PATHS.FileText,
         logos: ["dext", "hubdoc"],
     },
     {
         heading: "SPREADSHEET & REPORTING",
-        icon: "chart",
+        iconSrc: USA_SERVICE_ICON_PATHS.FileBarChart,
         logos: ["microsoft excel", "google sheets"],
     },
 ];
@@ -278,46 +249,46 @@ const softwareExpertiseLogodata = [
 const whyChooseCards = [
     {
         title: "Experienced Bookkeeping Professionals",
-        icon: Users,
+        iconSrc: USA_SERVICE_ICON_PATHS.Users,
     },
     {
         title: "Dedicated Support for US CPA Firms",
-        icon: Handshake,
+        iconSrc: USA_SERVICE_ICON_PATHS.Handshake,
     },
     {
         title: "White-Label Service Delivery",
-        icon: BadgeCheck,
+        iconSrc: USA_SERVICE_ICON_PATHS.BadgeCheck,
     },
     {
         title: "Accounting Cleanup & Recovery Specialists",
-        icon: History,
+        iconSrc: USA_SERVICE_ICON_PATHS.History,
     },
     {
         title: "Accounts Receivable & Accounts Payable Expertise",
-        icon: FileSpreadsheet,
+        iconSrc: USA_SERVICE_ICON_PATHS.FileSpreadsheet,
     },
     {
         title: "Multi-Platform Accounting Experience",
-        icon: Layers,
+        iconSrc: USA_SERVICE_ICON_PATHS.Layers,
     },
     {
         title: "Structured Review & Reconciliation Processes",
-        icon: ClipboardCheck,
+        iconSrc: USA_SERVICE_ICON_PATHS.ClipboardCheck,
     },
     {
         title: "Flexible Engagement Models",
-        icon: Network,
+        iconSrc: USA_SERVICE_ICON_PATHS.Network,
     },
     {
         title: "Secure Data Handling",
-        icon: LockKeyhole,
+        iconSrc: USA_SERVICE_ICON_PATHS.LockKeyhole,
     },
 ];
 
 const partnerTrust = [
-    { icon: ShieldCheck, label: "IRS Aligned" },
-    { icon: Lock, label: "Secure & Confidential" },
-    { icon: Users, label: "Trusted by US CPA Firms" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.ShieldCheck, label: "IRS Aligned" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Lock, label: "Secure & Confidential" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Users, label: "Trusted by US CPA Firms" },
 ];
 
 function Reveal({ children, className = "", delay = 0 }) {
@@ -338,7 +309,7 @@ function Reveal({ children, className = "", delay = 0 }) {
     );
 }
 
-function Stat({ icon, logo, value, label }) {
+function Stat({ icon, iconSrc, logo, value, label }) {
     return (
         <div className="flex flex-col items-center gap-1.5 text-center">
             <div
@@ -348,7 +319,7 @@ function Stat({ icon, logo, value, label }) {
                         : "flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6A00]/10 text-[#FF6A00] sm:h-10 sm:w-10"
                 }
             >
-                {logo != null ? <HomeLogoImg n={logo} alt="" /> : icon}
+                {logo != null ? <HomeLogoImg n={logo} alt="" /> : iconSrc ? <Image src={iconSrc} alt="" width={36} height={36} className="h-9 w-9 object-contain" /> : icon}
             </div>
             <div className="text-[15px] font-extrabold leading-none text-[#0B1F3A] sm:text-[17px]">
                 {value}
@@ -440,11 +411,11 @@ export default function UsaAccountingCleanup() {
 
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
-                                <Calendar className="h-3.5 w-3.5 shrink-0" />
+                                <Image src={USA_SERVICE_ICON_PATHS.Calendar} alt="" width={24} height={24} className="h-3.5 w-3.5 shrink-0 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="#how-we-work" variant="ghost" size="sm">
-                                <Play className="h-3 w-3 shrink-0 fill-slate-700" />
+                                <Image src={USA_SERVICE_ICON_PATHS.Play} alt="" width={24} height={24} className="h-3 w-3 shrink-0 fill-slate-700 object-contain" />
                                 How We Work
                             </CtaButton>
                         </div>
@@ -483,10 +454,7 @@ export default function UsaAccountingCleanup() {
                                 <div className="rounded-[14px] border border-[#F0E6DC] bg-[#FFF9F5] p-4 sm:p-4.5">
                                     <div className="mb-2 flex items-center gap-2.5">
                                         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]">
-                                            <AlertTriangle
-                                                className="h-7 w-7"
-                                                strokeWidth={1.8}
-                                            />
+                                            <Image src={USA_SERVICE_ICON_PATHS.AlertTriangle} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                                         </span>
                                         <h3 className="text-[13.5px] font-bold text-[#0B1F3A] sm:text-[14px]">
                                             The Challenge
@@ -505,10 +473,7 @@ export default function UsaAccountingCleanup() {
                                 <div className="rounded-[14px] border border-[#F0E6DC] bg-white p-4 shadow-[0_4px_16px_rgba(15,23,42,0.04)] sm:p-4.5">
                                     <div className="mb-2 flex items-center gap-2.5">
                                         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]">
-                                            <Handshake
-                                                className="h-7 w-7"
-                                                strokeWidth={1.8}
-                                            />
+                                            <Image src={USA_SERVICE_ICON_PATHS.Handshake} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                                         </span>
                                         <h3 className="text-[13.5px] font-bold text-[#0B1F3A] sm:text-[14px]">
                                             How NextLedgers Helps
@@ -540,17 +505,14 @@ export default function UsaAccountingCleanup() {
                                         key={item}
                                         className="inline-flex items-center gap-1.5 rounded-full border border-[#F0E6DC] bg-[#FFF9F5] px-3 py-1.5 text-[11.5px] font-semibold text-[#0B1F3A]"
                                     >
-                                        <BadgeCheck
-                                            className="h-3.5 w-3.5 text-[#FF6A00]"
-                                            strokeWidth={2.25}
-                                        />
+                                        <Image src={USA_SERVICE_ICON_PATHS.BadgeCheck} alt="" width={24} height={24} className="h-3.5 w-3.5 text-[#FF6A00] object-contain" />
                                         {item}
                                     </span>
                                 ))}
                             </div>
 
                             <CtaButton href="/contact" variant="primary" size="md">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={USA_SERVICE_ICON_PATHS.Phone} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                         </div>
@@ -579,7 +541,7 @@ export default function UsaAccountingCleanup() {
                                     label="Software Integrations"
                                 />
                                 <Stat
-                                    logo={18}
+                                    iconSrc={USA_SERVICE_ICON_PATHS.Landmark}
                                     value="Compliance Focused"
                                     label="IRS Processes"
                                 />
@@ -643,7 +605,7 @@ export default function UsaAccountingCleanup() {
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
                         {whyCleanupMatters.slice(0, 5).map(
-                            ({ title, description, icon: Icon }, index) => (
+                            ({ title, description, iconSrc }, index) => (
                                 <Reveal
                                     key={title}
                                     delay={Math.min(index * 0.05, 0.25)}
@@ -652,10 +614,7 @@ export default function UsaAccountingCleanup() {
                                         <span
                                             className="mb-3.5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]"
                                         >
-                                            <Icon
-                                                className="h-7 w-7"
-                                                strokeWidth={1.8}
-                                            />
+                                            <Image src={iconSrc} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                                         </span>
                                         <h3
                                             className="text-[13.5px] font-bold leading-snug sm:text-[14px]"
@@ -677,7 +636,7 @@ export default function UsaAccountingCleanup() {
 
                     <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-5 lg:grid-cols-5 lg:gap-5">
                         {whyCleanupMatters.slice(5).map(
-                            ({ title, description, icon: Icon }, index) => (
+                            ({ title, description, iconSrc }, index) => (
                                 <Reveal
                                     key={title}
                                     delay={Math.min(0.08 + index * 0.05, 0.28)}
@@ -686,10 +645,7 @@ export default function UsaAccountingCleanup() {
                                         <span
                                             className="mb-3.5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]"
                                         >
-                                            <Icon
-                                                className="h-7 w-7"
-                                                strokeWidth={1.8}
-                                            />
+                                            <Image src={iconSrc} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                                         </span>
                                         <h3
                                             className="text-[13.5px] font-bold leading-snug sm:text-[14px]"
@@ -742,7 +698,7 @@ export default function UsaAccountingCleanup() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em]"
                             style={{ background: PILL_BG, color: ORANGE }}
                         >
-                            <Scale className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src={USA_SERVICE_ICON_PATHS.Scale} alt="" width={24} height={24} className="h-3 w-3 object-contain" />
                             Specialist Coverage
                         </span>
                         <h2
@@ -763,7 +719,7 @@ export default function UsaAccountingCleanup() {
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
                         {specialistAreaCards.map(
-                            ({ title, description, icon: Icon }, index) => (
+                            ({ title, description, iconSrc }, index) => (
                                 <Reveal
                                     key={title}
                                     delay={Math.min(index * 0.06, 0.3)}
@@ -778,10 +734,7 @@ export default function UsaAccountingCleanup() {
                                         <span
                                             className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]"
                                         >
-                                            <Icon
-                                                className="h-7 w-7"
-                                                strokeWidth={1.8}
-                                            />
+                                            <Image src={iconSrc} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                                         </span>
                                         <h3
                                             className="text-[15px] font-bold sm:text-[16px]"
@@ -911,7 +864,7 @@ export default function UsaAccountingCleanup() {
                                 color: ORANGE,
                             }}
                         >
-                            <Handshake className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src={USA_SERVICE_ICON_PATHS.Handshake} alt="" width={24} height={24} className="h-3 w-3 object-contain" />
                             Partnership
                         </span>
 
@@ -942,10 +895,7 @@ export default function UsaAccountingCleanup() {
                                     key={item}
                                     className="inline-flex items-center gap-1.5 rounded-full border border-[#F0E6DC] bg-white px-3.5 py-1.5 text-[11.5px] font-semibold text-[#0B1F3A]"
                                 >
-                                    <BadgeCheck
-                                        className="h-3.5 w-3.5 text-[#FF6A00]"
-                                        strokeWidth={2.25}
-                                    />
+                                    <Image src={USA_SERVICE_ICON_PATHS.BadgeCheck} alt="" width={24} height={24} className="h-3.5 w-3.5 text-[#FF6A00] object-contain" />
                                     {item}
                                 </span>
                             ))}
@@ -953,27 +903,23 @@ export default function UsaAccountingCleanup() {
 
                         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
                             <CtaButton href="/contact" variant="primary" size="lg">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={USA_SERVICE_ICON_PATHS.Phone} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="/contact" variant="secondary" size="lg">
-                                <Send className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={USA_SERVICE_ICON_PATHS.Send} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                 Request a Proposal
                             </CtaButton>
                         </div>
 
                         <div className="mx-auto mt-8 flex max-w-lg flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-[#F0E6DC] pt-6">
-                            {partnerTrust.map(({ icon: Icon, label }) => (
+                            {partnerTrust.map(({ iconSrc, label }) => (
                                 <div
                                     key={label}
                                     className="flex items-center gap-2 text-[12px] font-semibold"
                                     style={{ color: NAVY }}
                                 >
-                                    <Icon
-                                        className="h-4 w-4"
-                                        style={{ color: ORANGE }}
-                                        strokeWidth={2}
-                                    />
+                                    <Image src={iconSrc} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                     {label}
                                 </div>
                             ))}

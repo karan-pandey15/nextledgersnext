@@ -3,28 +3,6 @@
 import CtaButton from "@/app/components/ui/CtaButton";
 
 import UKNavbar from "@/app/components/UKNavbar/UKNavbar";
-import {
-    Calendar,
-    Play,
-    Phone,
-    Shield,
-    ShieldCheck,
-    Lock,
-    Clock,
-    Award,
-    UserCheck,
-    Users,
-    PuzzleIcon,
-    Headset,
-    Pencil,
-    Building2,
-    BookOpen,
-    BadgeCheck,
-    ClipboardCheck,
-    LockKeyhole,
-    Network,
-    TrendingUp,
-} from "lucide-react";
 import { HomeLogoImg } from "@/app/lib/homePageLogos";
 import { useState } from "react";
 import Image from "next/image";
@@ -39,6 +17,7 @@ import NexaLedAi from "@/app/components/ChatBot/NexaLedAi";
 import { BRAND_ORANGE } from "@/app/lib/brandColors";
 import { UK_PAYROLL_INDUSTRIES } from "@/app/uk/ukIndustries";
 import { UK_PAYROLL_SOFTWARE } from "@/app/uk/ukSoftwareExpertise";
+import { SERVICE_ICON_PATHS } from "@/app/lib/serviceIconPaths";
 
 const ORANGE = BRAND_ORANGE;
 const NAVY = "#0B1F3A";
@@ -47,47 +26,47 @@ const PAGE_CREAM = "#FFF9F5";
 const PILL_BG = "#FFF4EA";
 
 const trustBadges = [
-    { icon: ShieldCheck, label: "HMRC", sub: "Compliant" },
-    { icon: Shield, label: "ISO 27001", sub: "Certified" },
-    { icon: Lock, label: "GDPR", sub: "Compliant" },
-    { icon: Clock, label: "UK Time Zone", sub: "Overlap" },
-    { icon: Award, label: "9+ Years", sub: "Experience" },
-    { icon: UserCheck, label: "Dedicated", sub: "Account Manager" },
+    { label: "HMRC", sub: "Compliant" },
+    { label: "ISO 27001", sub: "Certified" },
+    { label: "GDPR", sub: "Compliant" },
+    { label: "UK Time Zone", sub: "Overlap" },
+    { label: "9+ Years", sub: "Experience" },
+    { label: "Dedicated", sub: "Account Manager" },
 ];
 
 const whyPayrollMattersItems = [
     {
-        icon: Award,
+        iconSrc: SERVICE_ICON_PATHS.payroll,
         title: "Pay employees accurately and on time",
         description:
             "Deliver precise payroll runs that keep staff paid correctly every cycle.",
     },
     {
-        icon: ShieldCheck,
+        iconSrc: SERVICE_ICON_PATHS.vatCompliance,
         title: "Meet HMRC reporting requirements",
         description:
             "Stay aligned with RTI, CIS, and statutory reporting obligations.",
     },
     {
-        icon: Lock,
+        iconSrc: SERVICE_ICON_PATHS.statutoryCompliance,
         title: "Avoid penalties and compliance issues",
         description:
             "Reduce risk from payroll errors, late filings, and CIS mistakes.",
     },
     {
-        icon: Users,
+        iconSrc: SERVICE_ICON_PATHS.stakeholderConfidence,
         title: "Maintain accurate employee and subcontractor records",
         description:
             "Keep starter, leaver, and verification data organised and audit-ready.",
     },
     {
-        icon: Clock,
+        iconSrc: SERVICE_ICON_PATHS.administrativeBurden,
         title: "Reduce administrative burden",
         description:
             "Free your team from repetitive payroll processing and CIS admin.",
     },
     {
-        icon: Headset,
+        iconSrc: "/images/homepagelogo/16.png",
         title: "Improve operational efficiency and client satisfaction",
         description:
             "Faster turnaround and fewer errors improve service quality for clients.",
@@ -135,12 +114,12 @@ const helpFirmsScale = [
 const softwareExpertiseLogodata = UK_PAYROLL_SOFTWARE;
 
 const whyChooseNextLedgers = [
-    { title: "UK PAYE & Payroll Expertise", icon: BookOpen },
-    { title: "CIS Compliance Knowledge", icon: BadgeCheck },
-    { title: "RTI & Statutory Reporting", icon: ClipboardCheck },
-    { title: "Accurate Payroll Processing", icon: UserCheck },
-    { title: "Dedicated Payroll Resources", icon: Headset },
-    { title: "Confidential Data Handling", icon: LockKeyhole },
+    { title: "UK PAYE & Payroll Expertise", iconSrc: SERVICE_ICON_PATHS.payroll },
+    { title: "CIS Compliance Knowledge", iconSrc: SERVICE_ICON_PATHS.vatCompliance },
+    { title: "RTI & Statutory Reporting", iconSrc: SERVICE_ICON_PATHS.companyDocuments },
+    { title: "Accurate Payroll Processing", iconSrc: SERVICE_ICON_PATHS.payroll },
+    { title: "Dedicated Payroll Resources", iconSrc: SERVICE_ICON_PATHS.dedicatedAccountManager },
+    { title: "Confidential Data Handling", iconSrc: SERVICE_ICON_PATHS.dataPrivacy },
 ];
 
 function CheckPill({ text }) {
@@ -176,7 +155,7 @@ function CheckPill({ text }) {
     );
 }
 
-function HelpCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }) {
+function HelpCard({ icon: Icon, iconSrc, titleBefore, titleAccent, titleAfter, items }) {
     return (
         <div
             className="rounded-[16px] border border-[#F3E6D8] bg-white p-5 sm:p-6 lg:p-7"
@@ -187,7 +166,11 @@ function HelpCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }) {
                     className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
                     style={{ background: PILL_BG, color: ORANGE }}
                 >
-                    <Icon className="h-7 w-7" strokeWidth={1.8} />
+                    {iconSrc ? (
+                        <Image src={iconSrc} alt="" width={44} height={44} className="h-11 w-11 object-contain" />
+                    ) : Icon ? (
+                        <Icon className="h-7 w-7" strokeWidth={1.8} />
+                    ) : null}
                 </span>
                 <h3
                     className="text-[14px] font-bold leading-snug sm:text-[15px]"
@@ -208,7 +191,7 @@ function HelpCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }) {
     );
 }
 
-function Stat({ icon, logo, value, label }) {
+function Stat({ iconSrc, icon, logo, value, label }) {
     return (
         <div className="flex flex-col items-center gap-1.5 text-center">
             <div
@@ -218,7 +201,7 @@ function Stat({ icon, logo, value, label }) {
                         : "flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6A00]/10 text-[#FF6A00] sm:h-10 sm:w-10"
                 }
             >
-                {logo != null ? <HomeLogoImg n={logo} alt="" /> : icon}
+                {iconSrc ? <Image src={iconSrc} alt="" width={40} height={40} className="h-10 w-10 object-contain" /> : logo != null ? <HomeLogoImg n={logo} alt="" /> : icon}
             </div>
             <div className="text-[15px] font-extrabold leading-none text-[#0B1F3A] sm:text-[17px]">
                 {value}
@@ -313,11 +296,11 @@ export default function UKPayrollPage() {
 
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
-                                <Calendar className="h-3.5 w-3.5 shrink-0" />
+                            <Image src={SERVICE_ICON_PATHS.phone} alt="" width={18} height={18} className="h-4 w-4 shrink-0 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="#how-we-help" variant="ghost" size="sm">
-                                <Play className="h-3 w-3 shrink-0 fill-slate-700" />
+                            <Image src={SERVICE_ICON_PATHS.howWeWork} alt="" width={18} height={18} className="h-4 w-4 shrink-0 object-contain" />
                                 How We Work
                             </CtaButton>
                         </div>
@@ -359,7 +342,7 @@ export default function UKPayrollPage() {
                             </p>
 
                             <CtaButton href="/contact" variant="primary" size="md">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={SERVICE_ICON_PATHS.phone} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                         </div>
@@ -384,7 +367,7 @@ export default function UKPayrollPage() {
                                     label="Software Integrations"
                                 />
                                 <Stat
-                                    logo={18}
+                                    iconSrc={SERVICE_ICON_PATHS.vatCompliance}
                                     value="Compliance Focused"
                                     label="HMRC Processes"
                                 />
@@ -422,7 +405,6 @@ export default function UKPayrollPage() {
                     <div className="mt-4 grid grid-cols-1 items-start gap-5 sm:mt-5 lg:grid-cols-2 lg:gap-8">
                         <div>
                             {whyPayrollMattersItems.map((item, index) => {
-                                const Icon = item.icon;
                                 const isLast = index === whyPayrollMattersItems.length - 1;
                                 return (
                                     <div key={item.title}>
@@ -430,7 +412,7 @@ export default function UKPayrollPage() {
                                             <div
                                                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#FFF4EA] text-[#FF6A00]"
                                             >
-                                                <Icon className="h-5 w-5" strokeWidth={1.75} />
+                                                <Image src={item.iconSrc} alt="" width={40} height={40} className="h-10 w-10 object-contain" />
                                             </div>
                                             <div className="min-w-0">
                                                 <h3
@@ -632,7 +614,7 @@ export default function UKPayrollPage() {
                                 color: ORANGE,
                             }}
                         >
-                            <Pencil className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src={SERVICE_ICON_PATHS.businessGrowth} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
                             Practice Growth
                         </span>
 
@@ -654,14 +636,14 @@ export default function UKPayrollPage() {
 
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:gap-7">
                         <HelpCard
-                            icon={Award}
+                            iconSrc={SERVICE_ICON_PATHS.businessGrowth}
                             titleBefore="Build Capacity & "
                             titleAccent="Efficiency"
                             titleAfter=""
                             items={helpFirmsCapacity}
                         />
                         <HelpCard
-                            icon={Users}
+                            iconSrc={SERVICE_ICON_PATHS.stakeholderConfidence}
                             titleBefore="Scale with "
                             titleAccent="Confidence"
                             titleAfter=""
@@ -728,6 +710,7 @@ export default function UKPayrollPage() {
 
             {/* 9 — Why Choose NextLedgers */}
             <WhyChooseSplitSection
+                eyebrowIconSrc={SERVICE_ICON_PATHS.payroll}
                 titleBefore="Why Choose "
                 titleAccent="NextLedgers"
                 titleAfter="?"
@@ -739,6 +722,15 @@ export default function UKPayrollPage() {
 
             {/* 10 — CTA */}
             <ServicePartnerCTA
+                eyebrowIconSrc={SERVICE_ICON_PATHS.professionalPartner}
+                calloutIconSrc={SERVICE_ICON_PATHS.dedicatedAccountManager}
+                phoneIconSrc={SERVICE_ICON_PATHS.phone}
+                proposalIconSrc={SERVICE_ICON_PATHS.email}
+                trustIconSrcs={[
+                    SERVICE_ICON_PATHS.vatCompliance,
+                    SERVICE_ICON_PATHS.dataPrivacy,
+                    SERVICE_ICON_PATHS.stakeholderConfidence,
+                ]}
                 eyebrow="Payroll & CIS Partner"
                 titleBefore="Your Payroll &"
                 titleAccent="CIS Delivery"

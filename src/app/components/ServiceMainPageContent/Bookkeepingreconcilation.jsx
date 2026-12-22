@@ -98,7 +98,7 @@ function CheckPill({ text }) {
     );
 }
 
-function ServiceCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }) {
+function ServiceCard({ icon: Icon, iconSrc, titleBefore, titleAccent, titleAfter, items }) {
     return (
         <div
             className="rounded-[16px] border border-[#F3E6D8] bg-white p-5 sm:p-6 lg:p-7"
@@ -106,10 +106,14 @@ function ServiceCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }
         >
             <div className="mb-4 flex items-center gap-2.5">
                 <span
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-                    style={{ background: ORANGE }}
+                    className={`flex shrink-0 items-center justify-center rounded-lg ${iconSrc ? "h-11 w-11 bg-[#FFF4EA]" : "h-8 w-8"}`}
+                    style={iconSrc ? undefined : { background: ORANGE }}
                 >
-                    <Icon className="h-4 w-4 text-white" strokeWidth={2} />
+                    {iconSrc ? (
+                        <Image src={iconSrc} alt="" width={44} height={44} className="h-11 w-11 object-contain" />
+                    ) : Icon ? (
+                        <Icon className="h-4 w-4 text-white" strokeWidth={2} />
+                    ) : null}
                 </span>
                 <h3
                     className="text-[14px] font-bold leading-snug sm:text-[15px]"
@@ -140,6 +144,8 @@ export default function BookkeepingReconcilation({
     titleAfter = " Support",
     subtitle = "We process, manage, and reconcile every transaction, providing clean and submission-ready accounts.",
     serviceCards = DEFAULT_SERVICE_CARDS,
+    serviceIconSrcs = [],
+    eyebrowIconSrc,
     showServiceCards = true,
     showSpecialist = true,
     specialistEyebrow = "Making Tax Digital (MTD)",
@@ -155,6 +161,9 @@ export default function BookkeepingReconcilation({
     specialistImageSrc = "/images/bgimage.JPG",
     specialistImageAlt = "Specialist VAT support for UK accounting firms",
     specialistHighlights = DEFAULT_SPECIALIST_HIGHLIGHTS,
+    specialistHighlightIconSrcs = [],
+    specialistCtaIconSrc,
+    specialistBadgeIconSrc,
     sealText = "ACCURATE • TIMELY • RELIABLE • ACCURATE •",
     className = "",
 }) {
@@ -178,7 +187,11 @@ export default function BookkeepingReconcilation({
                                 className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-sm"
                                 style={{ background: ORANGE }}
                             >
-                                <Pencil className="h-3 w-3" strokeWidth={2.5} />
+                                {eyebrowIconSrc ? (
+                                    <Image src={eyebrowIconSrc} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+                                ) : (
+                                    <Pencil className="h-3 w-3" strokeWidth={2.5} />
+                                )}
                                 {eyebrow}
                             </span>
 
@@ -200,9 +213,10 @@ export default function BookkeepingReconcilation({
                         </div>
 
                         <div className={gridClass}>
-                            {serviceCards.map((card) => (
+                            {serviceCards.map((card, index) => (
                                 <ServiceCard
                                     key={`${card.titleBefore}${card.titleAccent}`}
+                                    iconSrc={card.iconSrc || serviceIconSrcs[index]}
                                     {...card}
                                 />
                             ))}
@@ -249,7 +263,11 @@ export default function BookkeepingReconcilation({
                                 size="sm"
                                 className="mt-6"
                             >
-                                <Send className="h-3.5 w-3.5" strokeWidth={2.25} />
+                                {specialistCtaIconSrc ? (
+                                    <Image src={specialistCtaIconSrc} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+                                ) : (
+                                    <Send className="h-3.5 w-3.5" strokeWidth={2.25} />
+                                )}
                                 {specialistCtaLabel}
                             </CtaButton>
                         </div>
@@ -279,7 +297,7 @@ export default function BookkeepingReconcilation({
                                 </div>
 
                                 <div className="flex flex-1 flex-col justify-between gap-2.5">
-                                    {specialistHighlights.map(({ icon: Icon, label }) => (
+                                    {specialistHighlights.map(({ icon: Icon, iconSrc, label }, index) => (
                                         <div
                                             key={label}
                                             className="flex items-center gap-2.5 rounded-xl bg-white px-3 py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.18)]"
@@ -288,7 +306,17 @@ export default function BookkeepingReconcilation({
                                                 className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
                                                 style={{ background: PILL_BG, color: ORANGE }}
                                             >
-                                                <Icon className="h-3.5 w-3.5" strokeWidth={2.25} />
+                                                {iconSrc || specialistHighlightIconSrcs[index] ? (
+                                                    <Image
+                                                        src={iconSrc || specialistHighlightIconSrcs[index]}
+                                                        alt=""
+                                                        width={28}
+                                                        height={28}
+                                                        className="h-7 w-7 object-contain"
+                                                    />
+                                                ) : Icon ? (
+                                                    <Icon className="h-3.5 w-3.5" strokeWidth={2.25} />
+                                                ) : null}
                                             </span>
                                             <span
                                                 className="text-[11px] font-bold leading-tight sm:text-[11.5px]"
@@ -331,11 +359,15 @@ export default function BookkeepingReconcilation({
                                     </text>
                                 </svg>
                                 <span className="relative z-[1] flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-md sm:h-10 sm:w-10">
-                                    <CheckCircle2
-                                        className="h-5 w-5"
-                                        style={{ color: ORANGE }}
-                                        strokeWidth={2.5}
-                                    />
+                                    {specialistBadgeIconSrc ? (
+                                        <Image src={specialistBadgeIconSrc} alt="" width={40} height={40} className="h-10 w-10 object-contain" />
+                                    ) : (
+                                        <CheckCircle2
+                                            className="h-5 w-5"
+                                            style={{ color: ORANGE }}
+                                            strokeWidth={2.5}
+                                        />
+                                    )}
                                 </span>
                             </div>
                         </div>

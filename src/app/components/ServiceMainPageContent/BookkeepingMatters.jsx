@@ -91,7 +91,7 @@ const DEFAULT_BENEFITS = [
     },
 ];
 
-function TrustBox({ icon: Icon, label }) {
+function TrustBox({ icon: Icon, iconSrc, label }) {
     return (
         <div
             className="flex flex-col items-center justify-center gap-2 rounded-[14px] bg-white px-3 py-4 text-center sm:px-4 sm:py-5"
@@ -101,7 +101,11 @@ function TrustBox({ icon: Icon, label }) {
                 className="flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11"
                 style={{ background: "#FFF4EA", color: ORANGE }}
             >
-                <Icon className="h-5 w-5" strokeWidth={1.9} />
+                {iconSrc ? (
+                    <Image src={iconSrc} alt="" width={40} height={40} className="h-10 w-10 object-contain" />
+                ) : Icon ? (
+                    <Icon className="h-5 w-5" strokeWidth={1.9} />
+                ) : null}
             </span>
             <span
                 className="text-[11px] font-bold leading-snug sm:text-[12px]"
@@ -113,14 +117,18 @@ function TrustBox({ icon: Icon, label }) {
     );
 }
 
-function TrustItem({ icon: Icon, label }) {
+function TrustItem({ icon: Icon, iconSrc, label }) {
     return (
         <div className="flex items-center gap-2">
             <span
                 className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border"
                 style={{ borderColor: ORANGE, color: ORANGE }}
             >
-                <Icon className="h-3.5 w-3.5" strokeWidth={2} />
+                {iconSrc ? (
+                    <Image src={iconSrc} alt="" width={24} height={24} className="h-6 w-6 object-contain" />
+                ) : Icon ? (
+                    <Icon className="h-3.5 w-3.5" strokeWidth={2} />
+                ) : null}
             </span>
             <span
                 className="text-[11px] font-semibold leading-tight sm:text-[11.5px]"
@@ -132,7 +140,7 @@ function TrustItem({ icon: Icon, label }) {
     );
 }
 
-function BenefitCard({ icon: Icon, title, description }) {
+function BenefitCard({ icon: Icon, iconSrc, title, description, showArrow = true }) {
     return (
         <div
             className="group flex items-center gap-2.5 rounded-[12px] border bg-white px-3 py-2.5 transition-shadow duration-200 hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] sm:gap-3 sm:px-3.5 sm:py-3"
@@ -145,7 +153,11 @@ function BenefitCard({ icon: Icon, title, description }) {
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full sm:h-12 sm:w-12"
                 style={{ background: "#FFF4EA", color: ORANGE }}
             >
-                <Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.75} />
+                {iconSrc ? (
+                    <Image src={iconSrc} alt="" width={48} height={48} className="h-12 w-12 object-contain" />
+                ) : Icon ? (
+                    <Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.75} />
+                ) : null}
             </span>
 
             <div className="min-w-0 flex-1 text-left">
@@ -165,11 +177,13 @@ function BenefitCard({ icon: Icon, title, description }) {
                 ) : null}
             </div>
 
-            <ChevronRight
-                className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-                style={{ color: ORANGE }}
-                strokeWidth={2.5}
-            />
+            {showArrow ? (
+                <ChevronRight
+                    className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
+                    style={{ color: ORANGE }}
+                    strokeWidth={2.5}
+                />
+            ) : null}
         </div>
     );
 }
@@ -189,9 +203,14 @@ export default function BookKeepingMatters({
     imageSrc = "/images/ukPageImg/bookkeepingimage.png",
     imageAlt = "Laptop with financial dashboard, calculator and plant",
     trustItems = DEFAULT_TRUST_ITEMS,
+    trustItemIconSrcs = [],
     trustFooterBefore = "Built for Accounting Firms. ",
     trustFooterAccent = "Trusted by Professionals.",
     benefits = DEFAULT_BENEFITS,
+    benefitIconSrcs = [],
+    eyebrowIconSrc,
+    bannerIconSrc,
+    showBenefitArrow = true,
     bannerTitleBefore = "Accurate books. Better insights. ",
     bannerTitleAccent = "Stronger outcomes.",
     bannerBody = "A solid bookkeeping foundation empowers accounting firms to deliver more value, ensure compliance, and drive growth for their clients.",
@@ -262,7 +281,11 @@ export default function BookKeepingMatters({
                                     className="mb-2 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.14em]"
                                     style={{ background: "#FFF4EA", color: ORANGE }}
                                 >
-                                    <Sparkles className="h-3 w-3" strokeWidth={2.5} />
+                                    {eyebrowIconSrc ? (
+                                        <Image src={eyebrowIconSrc} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+                                    ) : (
+                                        <Sparkles className="h-3 w-3" strokeWidth={2.5} />
+                                    )}
                                     {eyebrow}
                                 </span>
 
@@ -306,8 +329,8 @@ export default function BookKeepingMatters({
 
                             {/* 2×2 cards */}
                             <div className="order-3 grid grid-cols-2 gap-2.5 sm:gap-3">
-                                {trustItems.map((item) => (
-                                    <TrustBox key={item.label} {...item} />
+                                {trustItems.map((item, index) => (
+                                    <TrustBox key={item.label} {...item} iconSrc={item.iconSrc || trustItemIconSrcs[index]} />
                                 ))}
                             </div>
                         </div>
@@ -320,7 +343,11 @@ export default function BookKeepingMatters({
                                 className="mb-2.5 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.14em]"
                                 style={{ background: "#FFF4EA", color: ORANGE }}
                             >
-                                <Sparkles className="h-3 w-3" strokeWidth={2.5} />
+                                {eyebrowIconSrc ? (
+                                    <Image src={eyebrowIconSrc} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+                                ) : (
+                                    <Sparkles className="h-3 w-3" strokeWidth={2.5} />
+                                )}
                                 {eyebrow}
                             </span>
 
@@ -374,8 +401,8 @@ export default function BookKeepingMatters({
                                     />
                                 </div>
                                 <div className="grid min-w-0 flex-1 grid-cols-2 gap-x-3 gap-y-2 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-4">
-                                    {trustItems.map((item) => (
-                                        <TrustItem key={item.label} {...item} />
+                                    {trustItems.map((item, index) => (
+                                        <TrustItem key={item.label} {...item} iconSrc={item.iconSrc || trustItemIconSrcs[index]} />
                                     ))}
                                 </div>
                             </div>
@@ -391,8 +418,13 @@ export default function BookKeepingMatters({
                 )}
 
                 <div className="mt-4 grid grid-cols-1 gap-2.5 sm:mt-5 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
-                    {benefits.map((b) => (
-                        <BenefitCard key={b.title} {...b} />
+                    {benefits.map((b, index) => (
+                        <BenefitCard
+                            key={b.title}
+                            {...b}
+                            iconSrc={b.iconSrc || benefitIconSrcs[index]}
+                            showArrow={showBenefitArrow}
+                        />
                     ))}
                 </div>
 
@@ -409,7 +441,11 @@ export default function BookKeepingMatters({
                             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white shadow-sm"
                             style={{ color: ORANGE }}
                         >
-                            <Trophy className="h-5 w-5" strokeWidth={2} />
+                            {bannerIconSrc ? (
+                                <Image src={bannerIconSrc} alt="" width={40} height={40} className="h-10 w-10 object-contain" />
+                            ) : (
+                                <Trophy className="h-5 w-5" strokeWidth={2} />
+                            )}
                         </span>
                         <p
                             className="text-[15px] font-extrabold leading-snug sm:text-[16px]"

@@ -1,4 +1,6 @@
 import { UK_COMPANY_FORMATION_ICON_PATHS as FORMATION_ICONS } from "@/app/uk/companyFormationIconPaths";
+import { UK_BOOKKEEPING_ICON_PATHS as BOOKKEEPING_ICONS } from "@/app/uk/ukBookkeepingIconPaths";
+import { SERVICE_ICON_PATHS } from "@/app/lib/serviceIconPaths";
 
 /**
  * UK Software Expertise — exact tool lists for each UK service page.
@@ -51,7 +53,7 @@ export const UK_COMPANY_FORMATION_SOFTWARE = [
 export const UK_PAYROLL_SOFTWARE = [
   {
     heading: "PAYROLL SOFTWARE",
-    icon: "briefcase",
+    iconSrc: SERVICE_ICON_PATHS.payroll,
     logos: [
       "brightpay",
       "sage payroll",
@@ -65,7 +67,7 @@ export const UK_PAYROLL_SOFTWARE = [
   },
   {
     heading: "PENSION PLATFORMS",
-    icon: "shield",
+    iconSrc: BOOKKEEPING_ICONS.documentCertificate,
     logos: [
       "nest",
       "the people's pension",
@@ -79,7 +81,7 @@ export const UK_PAYROLL_SOFTWARE = [
   },
   {
     heading: "ACCOUNTING & WORKFLOW TOOLS",
-    icon: "document",
+    iconSrc: BOOKKEEPING_ICONS.documentProcessing,
     logos: [
       "xero",
       "quickbooks online",
@@ -96,7 +98,7 @@ export const UK_PAYROLL_SOFTWARE = [
 export const UK_VAT_SOFTWARE = [
   {
     heading: "ACCOUNTING SOFTWARE",
-    icon: "user",
+    iconSrc: BOOKKEEPING_ICONS.accountingAndBookkeeping,
     logos: [
       "xero",
       "quickbooks online",
@@ -110,7 +112,7 @@ export const UK_VAT_SOFTWARE = [
   },
   {
     heading: "MTD & VAT COMPLIANCE PLATFORMS",
-    icon: "briefcase",
+    iconSrc: SERVICE_ICON_PATHS.vatCompliance,
     logos: [
       "vat filer",
       "taxcalc",
@@ -124,7 +126,7 @@ export const UK_VAT_SOFTWARE = [
   },
   {
     heading: "SUPPORTING TOOLS",
-    icon: "document",
+    iconSrc: BOOKKEEPING_ICONS.documentProcessing,
     logos: [
       "dext",
       "autoentry",
@@ -141,7 +143,7 @@ export const UK_VAT_SOFTWARE = [
 export const UK_PERSONAL_TAX_SOFTWARE = [
   {
     heading: "PERSONAL TAX SOFTWARE",
-    icon: "briefcase",
+    iconSrc: SERVICE_ICON_PATHS.taxCompliance,
     logos: [
       "taxcalc",
       "iris personal tax",
@@ -155,7 +157,7 @@ export const UK_PERSONAL_TAX_SOFTWARE = [
   },
   {
     heading: "ACCOUNTING SOFTWARE",
-    icon: "user",
+    iconSrc: BOOKKEEPING_ICONS.accountingSoftware,
     logos: [
       "xero",
       "quickbooks online",
@@ -169,7 +171,7 @@ export const UK_PERSONAL_TAX_SOFTWARE = [
   },
   {
     heading: "DOCUMENTS & WORKFLOW TOOLS",
-    icon: "document",
+    iconSrc: BOOKKEEPING_ICONS.documentProcessing,
     logos: [
       "microsoft sharepoint",
       "microsoft 365",
@@ -186,7 +188,7 @@ export const UK_PERSONAL_TAX_SOFTWARE = [
 export const UK_BOOKKEEPING_SOFTWARE = [
   {
     heading: "ACCOUNTING SOFTWARE",
-    icon: "user",
+    iconSrc: BOOKKEEPING_ICONS.accountingSoftware,
     logos: [
       "xero",
       "quickbooks online",
@@ -200,7 +202,7 @@ export const UK_BOOKKEEPING_SOFTWARE = [
   },
   {
     heading: "DOCUMENT PROCESSING TOOLS",
-    icon: "document",
+    iconSrc: BOOKKEEPING_ICONS.documentProcessing,
     logos: [
       "dext",
       "autoentry",
@@ -214,7 +216,7 @@ export const UK_BOOKKEEPING_SOFTWARE = [
   },
   {
     heading: "E-COMMERCE INTEGRATIONS",
-    icon: "tag",
+    iconSrc: BOOKKEEPING_ICONS.ecommerce,
     logos: [
       "shopify",
       "woocommerce",
@@ -228,7 +230,7 @@ export const UK_BOOKKEEPING_SOFTWARE = [
   },
   {
     heading: "PAYMENT PLATFORMS",
-    icon: "shield",
+    iconSrc: BOOKKEEPING_ICONS.paymentPlatforms,
     logos: [
       "stripe",
       "paypal",
@@ -245,7 +247,7 @@ export const UK_BOOKKEEPING_SOFTWARE = [
 export const UK_MANAGEMENT_ACCOUNTS_SOFTWARE = [
   {
     heading: "ACCOUNTING PLATFORMS",
-    icon: "briefcase",
+    iconSrc: BOOKKEEPING_ICONS.accountingAndBookkeeping,
     logos: [
       "xero",
       "quickbooks online",
@@ -259,7 +261,7 @@ export const UK_MANAGEMENT_ACCOUNTS_SOFTWARE = [
   },
   {
     heading: "REPORTING & DASHBOARD TOOLS",
-    icon: "chart",
+    iconSrc: SERVICE_ICON_PATHS.managementReporting,
     logos: [
       "fathom",
       "futrli",
@@ -276,7 +278,7 @@ export const UK_MANAGEMENT_ACCOUNTS_SOFTWARE = [
 export const UK_YEAR_END_SOFTWARE = [
   {
     heading: "ACCOUNTS PRODUCTION SOFTWARE",
-    icon: "briefcase",
+    iconSrc: SERVICE_ICON_PATHS.statutoryAccounts,
     logos: [
       "iris accounts production",
       "cch accounts production",
@@ -290,7 +292,7 @@ export const UK_YEAR_END_SOFTWARE = [
   },
   {
     heading: "CORPORATION TAX SOFTWARE",
-    icon: "chart",
+    iconSrc: SERVICE_ICON_PATHS.taxCompliance,
     logos: [
       "iris corporation tax",
       "cch corporation tax",
@@ -304,7 +306,7 @@ export const UK_YEAR_END_SOFTWARE = [
   },
   {
     heading: "SUPPORTING TOOLS",
-    icon: "document",
+    iconSrc: BOOKKEEPING_ICONS.documentProcessing,
     logos: [
       "microsoft excel",
       "dext",
@@ -321,7 +323,7 @@ export const UK_YEAR_END_SOFTWARE = [
 export const UK_ADVISORY_SOFTWARE = [
   {
     heading: "ACCOUNTING SOFTWARE",
-    icon: "user",
+    iconSrc: BOOKKEEPING_ICONS.accountingSoftware,
     logos: [
       "xero",
       "quickbooks online",
@@ -335,7 +337,7 @@ export const UK_ADVISORY_SOFTWARE = [
   },
   {
     heading: "REPORTING & FORECASTING SOFTWARE",
-    icon: "chart",
+    iconSrc: SERVICE_ICON_PATHS.managementReporting,
     logos: [
       "fathom",
       "futrli",
@@ -349,7 +351,7 @@ export const UK_ADVISORY_SOFTWARE = [
   },
   {
     heading: "WORKFLOW & COLLABORATION TOOLS",
-    icon: "document",
+    iconSrc: BOOKKEEPING_ICONS.documentProcessing,
     logos: [
       "microsoft teams",
       "microsoft sharepoint",

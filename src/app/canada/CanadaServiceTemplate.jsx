@@ -47,6 +47,7 @@ import NexaLedAi from "@/app/components/ChatBot/NexaLedAi";
 import { BRAND_ORANGE } from "@/app/lib/brandColors";
 import { INDUSTRIES_WE_SUPPORT } from "@/app/lib/industriesWeSupport";
 import { uniquePagePhotos } from "@/app/lib/uniquePagePhotos";
+import { CANADA_SERVICE_ICON_PATHS, canadaIconForText } from "@/app/canada/canadaServiceIconPaths";
 
 const ORANGE = BRAND_ORANGE;
 const NAVY = "#0B1F3A";
@@ -91,10 +92,10 @@ const WHY_CHOOSE_ICONS = [
   TrendingUp,
 ];
 
-function Stat({ icon, logo, value, label }) {
+function Stat({ icon, iconSrc, logo, value, label }) {
   return (
     <div className="flex flex-col items-center gap-1.5 text-center">
-      <div className={logo != null ? "flex h-9 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10" : "flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6A00]/10 text-[#FF6A00] sm:h-10 sm:w-10"}>{logo != null ? <HomeLogoImg n={logo} alt="" /> : icon}</div>
+      <div className={logo != null ? "flex h-9 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10" : "flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6A00]/10 text-[#FF6A00] sm:h-10 sm:w-10"}>{logo != null ? <HomeLogoImg n={logo} alt="" /> : iconSrc ? <Image src={iconSrc} alt="" width={36} height={36} className="h-9 w-9 object-contain" /> : icon}</div>
       <div className="text-[15px] font-extrabold leading-none text-[#0B1F3A] sm:text-[17px]">
         {value}
       </div>
@@ -133,7 +134,7 @@ function DotGrid({ className }) {
 }
 
 /** UK-style cream pill with orange circle + white check (not green emoji) */
-function BenefitCard({ icon: Icon, title }) {
+function BenefitCard({ icon: Icon, iconSrc, title }) {
   return (
     <div
       className="group flex items-center gap-2.5 rounded-[12px] border bg-white px-3 py-2.5 transition-shadow duration-200 hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] sm:gap-3 sm:px-3.5 sm:py-3"
@@ -146,7 +147,7 @@ function BenefitCard({ icon: Icon, title }) {
         className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full sm:h-12 sm:w-12"
         style={{ background: "#FFF4EA", color: ORANGE }}
       >
-        <Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.75} />
+        {iconSrc ? <Image src={iconSrc} alt="" width={32} height={32} className="h-7 w-7 object-contain" /> : Icon ? <Icon className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.75} /> : null}
       </span>
       <div className="min-w-0 flex-1 text-left">
         <h4
@@ -168,13 +169,13 @@ function BenefitCard({ icon: Icon, title }) {
 /**
  * Shared Canada service page — UI aligned to UK Bookkeeping.
  */
-export default function CanadaServiceTemplate({ data }) {
+export default function CanadaServiceTemplate({ data, useImageIcons = false }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const badges = data.trustBadges || CANADA_TRUST_BADGES;
   const stats = data.stats || [
     { logo: 4, value: "35+", label: "Canadian Businesses Supported" },
     { logo: 15, value: "Cloud Enabled", label: "Modern Accounting Solutions" },
-    { logo: 18, value: "Compliance Focused", label: "CRA Processes" },
+    { iconSrc: CANADA_SERVICE_ICON_PATHS.tax, value: "Compliance Focused", label: "CRA Processes" },
     { logo: 16, value: "Dedicated", label: "Support Team" },
   ];
 
@@ -231,14 +232,14 @@ export default function CanadaServiceTemplate({ data }) {
             <div className="my-3 h-[3px] w-10 rounded-full bg-[#FF6A00]" />
             <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
               <CtaButton href="/contact" variant="primary" size="sm">
-                <Calendar className="h-3.5 w-3.5 shrink-0" />
+                {useImageIcons ? <Image src={CANADA_SERVICE_ICON_PATHS.calendar} alt="" width={16} height={16} className="h-3.5 w-3.5 shrink-0 object-contain" /> : <Calendar className="h-3.5 w-3.5 shrink-0" />}
                 Book a Discovery Call
               </CtaButton>
               <a
                 href="tel:+18885520055"
                 className="inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white/80 px-4 py-2.5 text-[13px] font-semibold text-slate-700 shadow-sm transition-colors hover:border-slate-400 hover:bg-white sm:whitespace-nowrap sm:py-2"
               >
-                <Phone className="h-3.5 w-3.5 shrink-0" />
+                {useImageIcons ? <Image src={CANADA_SERVICE_ICON_PATHS.phone} alt="" width={16} height={16} className="h-3.5 w-3.5 shrink-0 object-contain" /> : <Phone className="h-3.5 w-3.5 shrink-0" />}
                 Call Us
               </a>
             </div>
@@ -268,7 +269,7 @@ export default function CanadaServiceTemplate({ data }) {
                 </p>
               ))}
               <CtaButton href="/contact" variant="primary" size="md" className="mt-2">
-                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                {useImageIcons ? <Image src={CANADA_SERVICE_ICON_PATHS.phone} alt="" width={18} height={18} className="h-4 w-4 object-contain" /> : <Phone className="h-4 w-4" strokeWidth={2.25} />}
                 Book a Discovery Call
               </CtaButton>
             </div>
@@ -305,7 +306,7 @@ export default function CanadaServiceTemplate({ data }) {
               className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.14em]"
               style={{ background: "#FFF4EA", color: ORANGE }}
             >
-              <Sparkles className="h-3 w-3" strokeWidth={2.5} />
+              {useImageIcons ? <Image src={CANADA_SERVICE_ICON_PATHS.insight} alt="" width={16} height={16} className="h-3 w-3 object-contain" /> : <Sparkles className="h-3 w-3" strokeWidth={2.5} />}
               Why It Matters
             </span>
             <h2
@@ -330,6 +331,7 @@ export default function CanadaServiceTemplate({ data }) {
               {data.whyMatter.bullets.map((item, i) => {
                 const Icon = BENEFIT_ICONS[i % BENEFIT_ICONS.length];
                 const title = typeof item === "string" ? item : item.title;
+                const iconSrc = useImageIcons ? canadaIconForText(title) : item.iconSrc;
                 const description =
                   typeof item === "object" && item.description
                     ? item.description
@@ -343,10 +345,7 @@ export default function CanadaServiceTemplate({ data }) {
                         className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white sm:h-9 sm:w-9"
                         style={{ background: ORANGE }}
                       >
-                        <Icon
-                          className="h-4 w-4 sm:h-[18px] sm:w-[18px]"
-                          strokeWidth={1.75}
-                        />
+                        {iconSrc ? <Image src={iconSrc} alt="" width={20} height={20} className="h-4 w-4 object-contain sm:h-[18px] sm:w-[18px]" /> : <Icon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={1.75} />}
                       </span>
                       {description ? (
                         <div className="min-w-0 flex-1">
@@ -409,7 +408,9 @@ export default function CanadaServiceTemplate({ data }) {
           shortTitle: section.shortTitle || section.title,
           intro: section.intro,
           items: section.items,
-          icon: SECTION_ICONS[i % SECTION_ICONS.length],
+          ...(useImageIcons
+            ? { iconSrc: canadaIconForText(section.title) }
+            : { icon: SECTION_ICONS[i % SECTION_ICONS.length] }),
         }))}
       />
 
@@ -435,7 +436,7 @@ export default function CanadaServiceTemplate({ data }) {
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-2 lg:gap-4">
             {data.howWeHelp.map((item, i) => {
               const Icon = BENEFIT_ICONS[i % BENEFIT_ICONS.length];
-              return <BenefitCard key={item} icon={Icon} title={item} />;
+              return <BenefitCard key={item} icon={useImageIcons ? undefined : Icon} iconSrc={useImageIcons ? canadaIconForText(item) : undefined} title={item} />;
             })}
           </div>
         </div>
@@ -445,7 +446,7 @@ export default function CanadaServiceTemplate({ data }) {
       <IconDisplayScreen
         title="Software Expertise"
         subtitle="We work across the accounting, tax, payroll, and document platforms Canadian firms already use."
-        logodata={data.software}
+        logodata={useImageIcons ? (data.software || []).map((category) => ({ ...category, iconSrc: canadaIconForText(category.heading) })) : data.software}
         className="!py-3"
       />
 
@@ -457,7 +458,7 @@ export default function CanadaServiceTemplate({ data }) {
               className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em]"
               style={{ background: "#FFF4EA", color: ORANGE }}
             >
-              <Sparkles className="h-3 w-3" strokeWidth={2.5} />
+              {useImageIcons ? <Image src={CANADA_SERVICE_ICON_PATHS.insight} alt="" width={16} height={16} className="h-3 w-3 object-contain" /> : <Sparkles className="h-3 w-3" strokeWidth={2.5} />}
               Industry Expertise
             </span>
             <h2
@@ -492,8 +493,11 @@ export default function CanadaServiceTemplate({ data }) {
         }
         items={(data.whyChoose || []).map((title, i) => ({
           title,
-          icon: WHY_CHOOSE_ICONS[i % WHY_CHOOSE_ICONS.length],
+          ...(useImageIcons
+            ? { iconSrc: canadaIconForText(title) }
+            : { icon: WHY_CHOOSE_ICONS[i % WHY_CHOOSE_ICONS.length] }),
         }))}
+        eyebrowIconSrc={useImageIcons ? canadaIconForText("Canadian accounting partner") : undefined}
         imageSrc={whyChooseSrc}
         imageAlt="NextLedgers Canada accounting specialists"
       />
@@ -510,7 +514,7 @@ export default function CanadaServiceTemplate({ data }) {
               className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em]"
               style={{ background: "#FFF4EA", color: ORANGE }}
             >
-              <Handshake className="h-3.5 w-3.5" strokeWidth={2.25} />
+              {useImageIcons ? <Image src={CANADA_SERVICE_ICON_PATHS.partner} alt="" width={18} height={18} className="h-3.5 w-3.5 object-contain" /> : <Handshake className="h-3.5 w-3.5" strokeWidth={2.25} />}
               {data.partner.badge}
             </span>
             <h2
@@ -528,11 +532,11 @@ export default function CanadaServiceTemplate({ data }) {
             </p>
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
               <CtaButton href="/contact" variant="primary" size="lg">
-                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                {useImageIcons ? <Image src={CANADA_SERVICE_ICON_PATHS.phone} alt="" width={18} height={18} className="h-4 w-4 object-contain" /> : <Phone className="h-4 w-4" strokeWidth={2.25} />}
                 Book a Discovery Call
               </CtaButton>
               <CtaButton href="/contact" variant="secondary" size="lg">
-                <Send className="h-4 w-4" strokeWidth={2.25} />
+                {useImageIcons ? <Image src={CANADA_SERVICE_ICON_PATHS.proposal} alt="" width={18} height={18} className="h-4 w-4 object-contain" /> : <Send className="h-4 w-4" strokeWidth={2.25} />}
                 Request a Proposal
               </CtaButton>
             </div>

@@ -4,5 +4,5 @@ import NLServiceTemplate from "../NLServiceTemplate";
 import { NL_PERSONAL_TAX } from "../netherlandsPageContent";
 
 export default function NlPersonalTaxPage() {
-  return <NLServiceTemplate data={NL_PERSONAL_TAX} />;
+  return <NLServiceTemplate data={NL_PERSONAL_TAX} useImageIcons />;
 }

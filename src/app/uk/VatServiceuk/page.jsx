@@ -1,38 +1,6 @@
 "use client";
 
 import UKNavbar from "@/app/components/UKNavbar/UKNavbar";
-import {
-    Calendar,
-    Play,
-    Shield,
-    ShieldCheck,
-    Lock,
-    Clock,
-    Award,
-    UserCheck,
-    Users,
-    PuzzleIcon,
-    Headset,
-    Star,
-    BookOpen,
-    BadgeCheck,
-    CheckCircle2,
-    ClipboardCheck,
-    LockKeyhole,
-    Network,
-    TrendingUp,
-    Pencil,
-    FileText,
-    Sparkles,
-    FileCheck2,
-    Calculator,
-    Link2,
-    RefreshCw,
-    Globe2,
-    Phone,
-    Send,
-    Handshake,
-} from "lucide-react";
 import { HomeLogoImg } from "@/app/lib/homePageLogos";
 import { useState } from "react";
 import Image from "next/image";
@@ -47,6 +15,8 @@ import NexaLedAi from "@/app/components/ChatBot/NexaLedAi";
 import { BRAND_ORANGE } from "@/app/lib/brandColors";
 import { UK_VAT_INDUSTRIES } from "@/app/uk/ukIndustries";
 import { UK_VAT_SOFTWARE } from "@/app/uk/ukSoftwareExpertise";
+import { SERVICE_ICON_PATHS } from "@/app/lib/serviceIconPaths";
+import { UK_BOOKKEEPING_ICON_PATHS as BOOKKEEPING_ICONS } from "@/app/uk/ukBookkeepingIconPaths";
 
 const ORANGE = BRAND_ORANGE;
 const NAVY = "#0B1F3A";
@@ -55,47 +25,47 @@ const PAGE_CREAM = "#FFF9F5";
 const PILL_BG = "#FFF4EA";
 
 const trustBadges = [
-    { icon: ShieldCheck, label: "HMRC", sub: "Compliant" },
-    { icon: Shield, label: "ISO 27001", sub: "Certified" },
-    { icon: Lock, label: "GDPR", sub: "Compliant" },
-    { icon: Clock, label: "UK Time Zone", sub: "Overlap" },
-    { icon: Award, label: "9+ Years", sub: "Experience" },
-    { icon: UserCheck, label: "Dedicated", sub: "Account Manager" },
+    { label: "HMRC", sub: "Compliant" },
+    { label: "ISO 27001", sub: "Certified" },
+    { label: "GDPR", sub: "Compliant" },
+    { label: "UK Time Zone", sub: "Overlap" },
+    { label: "9+ Years", sub: "Experience" },
+    { label: "Dedicated", sub: "Account Manager" },
 ];
 
 const whyVatMatters = [
     {
-        icon: FileCheck2,
+        iconSrc: SERVICE_ICON_PATHS.vatCompliance,
         title: "Meet HMRC filing obligations accurately and on time",
         description:
             "Submit complete VAT returns that meet statutory deadlines and HMRC standards.",
     },
     {
-        icon: Link2,
+        iconSrc: "/images/homepagelogo/14.png",
         title: "Maintain digital and compliant financial records",
         description:
             "Keep MTD-ready digital records and submission-ready working papers.",
     },
     {
-        icon: ShieldCheck,
+        iconSrc: SERVICE_ICON_PATHS.statutoryCompliance,
         title: "Reduce VAT errors and potential penalties",
         description:
             "Spot issues early through reconciliations, reviews, and error corrections.",
     },
     {
-        icon: Calculator,
+        iconSrc: SERVICE_ICON_PATHS.bookkeeping,
         title: "Improve confidence in VAT calculations and reporting",
         description:
             "Strengthen accuracy across returns, adjustments, and liability reviews.",
     },
     {
-        icon: Globe2,
+        iconSrc: "/images/homepagelogo/26.png",
         title: "Handle complex transactions correctly",
         description:
             "Apply the right treatment for reverse charge, imports, exports, and schemes.",
     },
     {
-        icon: RefreshCw,
+        iconSrc: SERVICE_ICON_PATHS.howWeWork,
         title: "Create more efficient and streamlined compliance processes",
         description:
             "Reduce manual admin and free capacity for advisory and client relationships.",
@@ -157,21 +127,21 @@ const reconciliationServices = [
 const softwareExpertiseLogodata = UK_VAT_SOFTWARE;
 
 const whyChooseCards = [
-    { title: "UK VAT Compliance Expertise", icon: BookOpen },
-    { title: "Making Tax Digital Knowledge", icon: Sparkles },
-    { title: "Accurate VAT Return Preparation", icon: Calculator },
-    { title: "VAT Reconciliation & Review", icon: ClipboardCheck },
-    { title: "HMRC Filing Support", icon: FileText },
-    { title: "Proactive Compliance Management", icon: BadgeCheck },
+    { title: "UK VAT Compliance Expertise", iconSrc: SERVICE_ICON_PATHS.vatCompliance },
+    { title: "Making Tax Digital Knowledge", iconSrc: BOOKKEEPING_ICONS.documentProcessing },
+    { title: "Accurate VAT Return Preparation", iconSrc: SERVICE_ICON_PATHS.taxCompliance },
+    { title: "VAT Reconciliation & Review", iconSrc: "/images/homepagelogo/14.png" },
+    { title: "HMRC Filing Support", iconSrc: SERVICE_ICON_PATHS.filingCalendar },
+    { title: "Proactive Compliance Management", iconSrc: SERVICE_ICON_PATHS.howWeWork },
 ];
 
 const partnerTrust = [
-    { icon: ShieldCheck, label: "100% HMRC Compliant" },
-    { icon: Lock, label: "Secure & Confidential" },
-    { icon: Users, label: "Trusted by UK Accounting Firms" },
+    { iconSrc: SERVICE_ICON_PATHS.vatCompliance, label: "100% HMRC Compliant" },
+    { iconSrc: SERVICE_ICON_PATHS.dataPrivacy, label: "Secure & Confidential" },
+    { iconSrc: SERVICE_ICON_PATHS.stakeholderConfidence, label: "Trusted by UK Accounting Firms" },
 ];
 
-function Stat({ icon, logo, value, label }) {
+function Stat({ iconSrc, icon, logo, value, label }) {
     return (
         <div className="flex flex-col items-center gap-1.5 text-center">
             <div
@@ -181,7 +151,7 @@ function Stat({ icon, logo, value, label }) {
                         : "flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6A00]/10 text-[#FF6A00] sm:h-10 sm:w-10"
                 }
             >
-                {logo != null ? <HomeLogoImg n={logo} alt="" /> : icon}
+                {iconSrc ? <Image src={iconSrc} alt="" width={40} height={40} className="h-10 w-10 object-contain" /> : logo != null ? <HomeLogoImg n={logo} alt="" /> : icon}
             </div>
             <div className="text-[15px] font-extrabold leading-none text-[#0B1F3A] sm:text-[17px]">
                 {value}
@@ -253,7 +223,7 @@ function CheckPill({ text }) {
     );
 }
 
-function ServiceCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }) {
+function ServiceCard({ icon: Icon, iconSrc, titleBefore, titleAccent, titleAfter, items }) {
     return (
         <div
             className="rounded-[16px] border border-[#F3E6D8] bg-white p-5 sm:p-6 lg:p-7"
@@ -264,7 +234,11 @@ function ServiceCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }
                     className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
                     style={{ background: PILL_BG, color: ORANGE }}
                 >
-                    <Icon className="h-7 w-7" strokeWidth={1.8} />
+                    {iconSrc ? (
+                        <Image src={iconSrc} alt="" width={44} height={44} className="h-11 w-11 object-contain" />
+                    ) : Icon ? (
+                        <Icon className="h-7 w-7" strokeWidth={1.8} />
+                    ) : null}
                 </span>
                 <h3
                     className="text-[14px] font-bold leading-snug sm:text-[15px]"
@@ -284,7 +258,7 @@ function ServiceCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }
     );
 }
 
-function MatterCard({ icon: Icon, title, description }) {
+function MatterCard({ icon: Icon, iconSrc, title, description }) {
     return (
         <div
             className="flex items-start gap-3 rounded-[12px] border bg-white px-3.5 py-3.5 transition-shadow duration-200 hover:shadow-[0_6px_16px_rgba(0,0,0,0.06)]"
@@ -297,7 +271,11 @@ function MatterCard({ icon: Icon, title, description }) {
                 className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
                 style={{ background: PILL_BG, color: ORANGE }}
             >
-                <Icon className="h-7 w-7" strokeWidth={1.75} />
+                {iconSrc ? (
+                    <Image src={iconSrc} alt="" width={44} height={44} className="h-11 w-11 object-contain" />
+                ) : Icon ? (
+                    <Icon className="h-7 w-7" strokeWidth={1.75} />
+                ) : null}
             </span>
             <div className="min-w-0 flex-1 text-left">
                 <h4 className="text-[13px] font-bold leading-snug" style={{ color: NAVY }}>
@@ -322,7 +300,7 @@ function SchemePill({ text }) {
                 className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
                 style={{ background: PILL_BG, color: ORANGE }}
             >
-                <CheckCircle2 className="h-4 w-4" strokeWidth={2} />
+                <Image src={SERVICE_ICON_PATHS.taxCompliance} alt="" width={28} height={28} className="h-7 w-7 object-contain" />
             </span>
             <span className="text-[12px] font-semibold leading-snug sm:text-[12.5px]" style={{ color: NAVY }}>
                 {text}
@@ -381,11 +359,11 @@ export default function VatServiceuk() {
 
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
-                                <Calendar className="h-3.5 w-3.5 shrink-0" />
+                                <Image src={SERVICE_ICON_PATHS.phone} alt="" width={18} height={18} className="h-4 w-4 shrink-0 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="#how-we-work" variant="ghost" size="sm">
-                                <Play className="h-3 w-3 shrink-0 fill-slate-700" />
+                                <Image src={SERVICE_ICON_PATHS.howWeWork} alt="" width={18} height={18} className="h-4 w-4 shrink-0 object-contain" />
                                 How We Work
                             </CtaButton>
                         </div>
@@ -431,7 +409,7 @@ export default function VatServiceuk() {
                             </p>
 
                             <CtaButton href="/contact" variant="primary" size="md">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={SERVICE_ICON_PATHS.phone} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                         </div>
@@ -460,7 +438,7 @@ export default function VatServiceuk() {
                                     label="Software Integrations"
                                 />
                                 <Stat
-                                    logo={18}
+                                    iconSrc={SERVICE_ICON_PATHS.vatCompliance}
                                     value="Compliance Focused"
                                     label="HMRC Processes"
                                 />
@@ -491,7 +469,7 @@ export default function VatServiceuk() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-sm"
                             style={{ background: ORANGE }}
                         >
-                            <Sparkles className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src={SERVICE_ICON_PATHS.vatCompliance} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
                             HMRC Compliance Auditing
                         </span>
 
@@ -568,7 +546,7 @@ export default function VatServiceuk() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-sm"
                             style={{ background: ORANGE }}
                         >
-                            <Pencil className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src={SERVICE_ICON_PATHS.companyDocuments} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
                             Full Services Deliverables
                         </span>
 
@@ -590,14 +568,14 @@ export default function VatServiceuk() {
 
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:gap-7">
                         <ServiceCard
-                            icon={FileText}
+                            iconSrc={SERVICE_ICON_PATHS.taxCompliance}
                             titleBefore="Our "
                             titleAccent="VAT Services"
                             titleAfter=" Include"
                             items={vatServices}
                         />
                         <ServiceCard
-                            icon={Link2}
+                            iconSrc={BOOKKEEPING_ICONS.documentProcessing}
                             titleBefore="Making Tax Digital "
                             titleAccent="(MTD)"
                             titleAfter=" Support"
@@ -622,7 +600,7 @@ export default function VatServiceuk() {
                     <div className="grid grid-cols-1 overflow-hidden rounded-[24px] lg:grid-cols-[0.9fr_1.1fr]">
                         <div className="flex flex-col justify-center bg-[#0B1F3A] px-6 py-8 text-white sm:px-8 lg:px-10">
                             <span className="mb-3 inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#FFB477]">
-                                <Calculator className="h-4 w-4" strokeWidth={2.2} />
+                                <Image src={SERVICE_ICON_PATHS.vatCompliance} alt="" width={20} height={20} className="h-5 w-5 object-contain" />
                                 HMRC-Approved Schemes
                             </span>
                             <h2 className="max-w-md text-[24px] font-extrabold leading-tight sm:text-[28px] lg:text-[32px]">
@@ -637,7 +615,7 @@ export default function VatServiceuk() {
                             <div className="mt-6 rounded-2xl bg-white/10 p-4">
                                 <div className="flex items-center gap-3">
                                     <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FF6A00]">
-                                        <ShieldCheck className="h-7 w-7" />
+                                        <Image src={SERVICE_ICON_PATHS.vatCompliance} alt="" width={44} height={44} className="h-11 w-11 object-contain" />
                                     </span>
                                     <div>
                                         <p className="text-[15px] font-bold">HMRC-ready support</p>
@@ -653,7 +631,7 @@ export default function VatServiceuk() {
                             <div className="rounded-2xl bg-white p-3.5">
                                 <h3 className="mb-2 flex items-center gap-2 text-[14px] font-extrabold text-[#0B1F3A]">
                                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF4EA] text-[#FF6A00]">
-                                        <Calculator className="h-4 w-4" />
+                                        <Image src={SERVICE_ICON_PATHS.taxCompliance} alt="" width={32} height={32} className="h-8 w-8 object-contain" />
                                     </span>
                                     VAT Accounting Schemes
                                 </h3>
@@ -667,7 +645,7 @@ export default function VatServiceuk() {
                             <div className="rounded-2xl bg-white p-3.5">
                                 <h3 className="mb-2 flex items-center gap-2 text-[14px] font-extrabold text-[#0B1F3A]">
                                     <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF4EA] text-[#FF6A00]">
-                                        <Globe2 className="h-4 w-4" />
+                                        <Image src="/images/homepagelogo/26.png" alt="" width={32} height={32} className="h-8 w-8 object-contain" />
                                     </span>
                                     Specialist VAT Areas
                                 </h3>
@@ -691,7 +669,7 @@ export default function VatServiceuk() {
                             <div className="absolute -bottom-20 -left-16 h-52 w-52 rounded-full bg-[#0B1F3A]/10" />
                             <div className="relative">
                                 <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15">
-                                    <RefreshCw className="h-8 w-8" strokeWidth={1.8} />
+                                    <Image src="/images/homepagelogo/7.png" alt="" width={48} height={48} className="h-12 w-12 object-contain" />
                                 </span>
                                 <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/75">
                                     Accuracy First
@@ -705,7 +683,7 @@ export default function VatServiceuk() {
                                 </p>
                                 <div className="mt-6 border-t border-white/20 pt-5">
                                     <p className="flex items-start gap-2.5 text-[12.5px] font-semibold leading-relaxed">
-                                        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" />
+                                        <Image src={SERVICE_ICON_PATHS.statutoryCompliance} alt="" width={24} height={24} className="mt-0.5 h-6 w-6 shrink-0 object-contain" />
                                         Regular reviews identify issues before they become
                                         costly compliance problems.
                                     </p>
@@ -716,7 +694,7 @@ export default function VatServiceuk() {
                         <div className="rounded-[24px] bg-white p-5 sm:p-6">
                             <div className="mb-4 flex items-center gap-3">
                                 <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]">
-                                    <ClipboardCheck className="h-7 w-7" strokeWidth={1.8} />
+                                    <Image src={SERVICE_ICON_PATHS.companyDocuments} alt="" width={44} height={44} className="h-11 w-11 object-contain" />
                                 </span>
                                 <div>
                                     <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#FF6A00]">
@@ -735,7 +713,7 @@ export default function VatServiceuk() {
                                         className="flex items-center gap-3 rounded-xl bg-[#FFF9F5] px-3 py-3"
                                     >
                                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]">
-                                            <CheckCircle2 className="h-5 w-5" />
+                                            <span className="text-sm font-bold leading-none" aria-hidden="true">✓</span>
                                         </span>
                                         <span className="text-[12px] font-semibold leading-snug text-[#0B1F3A]">
                                             {item}
@@ -807,6 +785,7 @@ export default function VatServiceuk() {
 
             {/* 9 — Why Choose */}
             <WhyChooseSplitSection
+                eyebrowIconSrc={SERVICE_ICON_PATHS.vatCompliance}
                 titleBefore="Why Choose "
                 titleAccent="NextLedgers"
                 titleAfter="?"
@@ -841,7 +820,7 @@ export default function VatServiceuk() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em]"
                             style={{ background: "#FFF4EA", color: ORANGE }}
                         >
-                            <Handshake className="h-3.5 w-3.5" strokeWidth={2.25} />
+                            <Image src={SERVICE_ICON_PATHS.professionalPartner} alt="" width={20} height={20} className="h-5 w-5 object-contain" />
                             VAT &amp; MTD Partner
                         </span>
 
@@ -878,7 +857,7 @@ export default function VatServiceuk() {
                                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full sm:h-12 sm:w-12"
                                 style={{ background: "#FFF4EA", color: ORANGE }}
                             >
-                                <UserCheck className="h-5 w-5" strokeWidth={2} />
+                                <Image src={SERVICE_ICON_PATHS.dedicatedAccountManager} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
                             </span>
                             <p
                                 className="pt-0.5 text-[12.5px] leading-relaxed sm:text-[13.5px]"
@@ -893,23 +872,23 @@ export default function VatServiceuk() {
 
                         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
                             <CtaButton href="/contact" variant="primary" size="lg">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={SERVICE_ICON_PATHS.phone} alt="" width={20} height={20} className="h-5 w-5 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="/contact" variant="secondary" size="lg">
-                                <Send className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={SERVICE_ICON_PATHS.email} alt="" width={20} height={20} className="h-5 w-5 object-contain" />
                                 Request a Proposal
                             </CtaButton>
                         </div>
 
                         <div className="mx-auto mt-8 flex max-w-2xl flex-col items-center justify-center gap-4 border-t border-[#F0E0D2] pt-6 sm:flex-row sm:gap-8">
-                            {partnerTrust.map(({ icon: Icon, label }) => (
+                            {partnerTrust.map(({ iconSrc, label }) => (
                                 <div
                                     key={label}
                                     className="flex items-center gap-2"
                                     style={{ color: "#8B7355" }}
                                 >
-                                    <Icon className="h-4 w-4" strokeWidth={2} />
+                                    <Image src={iconSrc} alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
                                     <span className="text-[12px] font-semibold sm:text-[12.5px]">
                                         {label}
                                     </span>

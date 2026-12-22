@@ -3,28 +3,6 @@
 import CtaButton from "@/app/components/ui/CtaButton";
 
 import UKNavbar from "@/app/components/UKNavbar/UKNavbar";
-import {
-    Calendar,
-    Play,
-    Phone,
-    Shield,
-    ShieldCheck,
-    Lock,
-    Clock,
-    Award,
-    UserCheck,
-    Users,
-    PuzzleIcon,
-    Headset,
-    Pencil,
-    UserRound,
-    BookOpen,
-    BadgeCheck,
-    ClipboardCheck,
-    LockKeyhole,
-    Network,
-    Monitor,
-} from "lucide-react";
 import { HomeLogoImg } from "@/app/lib/homePageLogos";
 import { useState } from "react";
 import Image from "next/image";
@@ -39,6 +17,7 @@ import NexaLedAi from "@/app/components/ChatBot/NexaLedAi";
 import { BRAND_ORANGE } from "@/app/lib/brandColors";
 import { UK_PERSONAL_TAX_INDUSTRIES } from "@/app/uk/ukIndustries";
 import { UK_PERSONAL_TAX_SOFTWARE } from "@/app/uk/ukSoftwareExpertise";
+import { SERVICE_ICON_PATHS } from "@/app/lib/serviceIconPaths";
 
 const ORANGE = BRAND_ORANGE;
 const NAVY = "#0B1F3A";
@@ -47,47 +26,47 @@ const PAGE_CREAM = "#FFF9F5";
 const PILL_BG = "#FFF4EA";
 
 const trustBadges = [
-    { icon: ShieldCheck, label: "HMRC", sub: "Compliant" },
-    { icon: Shield, label: "ISO 27001", sub: "Certified" },
-    { icon: Lock, label: "GDPR", sub: "Compliant" },
-    { icon: Clock, label: "UK Time Zone", sub: "Overlap" },
-    { icon: Award, label: "9+ Years", sub: "Experience" },
-    { icon: UserCheck, label: "Dedicated", sub: "Account Manager" },
+    { label: "HMRC", sub: "Compliant" },
+    { label: "ISO 27001", sub: "Certified" },
+    { label: "GDPR", sub: "Compliant" },
+    { label: "UK Time Zone", sub: "Overlap" },
+    { label: "9+ Years", sub: "Experience" },
+    { label: "Dedicated", sub: "Account Manager" },
 ];
 
 const whyPersonalTaxMattersItems = [
     {
-        icon: ShieldCheck,
+        iconSrc: SERVICE_ICON_PATHS.vatCompliance,
         title: "Meet HMRC filing requirements and deadlines",
         description:
             "Stay on top of Self Assessment deadlines and statutory filing obligations.",
     },
     {
-        icon: Award,
+        iconSrc: "/images/homepagelogo/23.png",
         title: "Understand their tax liabilities and payment obligations",
         description:
             "Clear calculations help clients know what they owe and when to pay.",
     },
     {
-        icon: Lock,
+        iconSrc: SERVICE_ICON_PATHS.statutoryCompliance,
         title: "Avoid penalties and compliance issues",
         description:
             "Reduce risk from late filings, under-reporting, and HMRC enquiries.",
     },
     {
-        icon: PuzzleIcon,
+        iconSrc: "/images/icon/Comprehensive%20Solutioins/TAx%20Prep.png",
         title: "Report complex income sources accurately",
         description:
             "Handle employment, dividends, property, investments, and foreign income carefully.",
     },
     {
-        icon: Clock,
+        iconSrc: "/images/homepagelogo/21.png",
         title: "Plan for future tax payments and cash flow requirements",
         description:
             "Support payment on account planning and year-ahead tax cash-flow visibility.",
     },
     {
-        icon: Headset,
+        iconSrc: "/images/homepagelogo/20.png",
         title: "Make informed financial and tax planning decisions",
         description:
             "Reliable personal tax work opens the door to advisory conversations.",
@@ -161,12 +140,12 @@ const specialistAreas = [
 const softwareExpertiseLogodata = UK_PERSONAL_TAX_SOFTWARE;
 
 const whyChooseNextLedgers = [
-    { title: "UK Self Assessment Expertise", icon: BookOpen },
-    { title: "ACCA-Led Tax Professionals", icon: UserCheck },
-    { title: "Director & Shareholder Tax Knowledge", icon: UserRound },
-    { title: "Tax Return Preparation & Review", icon: ClipboardCheck },
-    { title: "Personal Tax Planning Support", icon: BadgeCheck },
-    { title: "Secure & Confidential Handling", icon: LockKeyhole },
+    { title: "UK Self Assessment Expertise", iconSrc: SERVICE_ICON_PATHS.taxCompliance },
+    { title: "ACCA-Led Tax Professionals", iconSrc: SERVICE_ICON_PATHS.corporateGovernance },
+    { title: "Director & Shareholder Tax Knowledge", iconSrc: "/images/homepagelogo/24.png" },
+    { title: "Tax Return Preparation & Review", iconSrc: SERVICE_ICON_PATHS.companyDocuments },
+    { title: "Personal Tax Planning Support", iconSrc: "/images/homepagelogo/20.png" },
+    { title: "Secure & Confidential Handling", iconSrc: SERVICE_ICON_PATHS.dataPrivacy },
 ];
 
 function CheckPill({ text }) {
@@ -202,7 +181,7 @@ function CheckPill({ text }) {
     );
 }
 
-function HelpCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }) {
+function HelpCard({ iconSrc, titleBefore, titleAccent, titleAfter, items }) {
     return (
         <div
             className="rounded-[16px] border border-[#F3E6D8] bg-white p-5 sm:p-6 lg:p-7"
@@ -213,7 +192,7 @@ function HelpCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }) {
                     className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
                     style={{ background: PILL_BG, color: ORANGE }}
                 >
-                    <Icon className="h-7 w-7" strokeWidth={1.8} />
+                    <Image src={iconSrc} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
                 </span>
                 <h3
                     className="text-[14px] font-bold leading-snug sm:text-[15px]"
@@ -233,10 +212,10 @@ function HelpCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }) {
     );
 }
 
-function Stat({ icon, logo, value, label }) {
+function Stat({ icon, iconSrc, logo, value, label }) {
     return (
         <div className="flex flex-col items-center text-center gap-1.5">
-            <div className={logo != null ? "flex h-9 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10" : "flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6A00]/10 text-[#FF6A00] sm:h-10 sm:w-10"}>{logo != null ? <HomeLogoImg n={logo} alt="" /> : icon}</div>
+            <div className={logo != null ? "flex h-9 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10" : "flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6A00]/10 text-[#FF6A00] sm:h-10 sm:w-10"}>{logo != null ? <HomeLogoImg n={logo} alt="" /> : iconSrc ? <Image src={iconSrc} alt="" width={36} height={36} className="h-9 w-9 object-contain" /> : icon}</div>
             <div className="text-[15px] font-extrabold leading-none text-[#0B1F3A] sm:text-[17px]">
                 {value}
             </div>
@@ -330,11 +309,11 @@ export default function PersonalTaxPage() {
 
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
-                                <Calendar className="h-3.5 w-3.5 shrink-0" />
+                                <Image src={SERVICE_ICON_PATHS.filingCalendar} alt="" width={16} height={16} className="h-3.5 w-3.5 shrink-0 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="#how-we-help" variant="ghost" size="sm">
-                                <Play className="h-3 w-3 shrink-0 fill-slate-700" />
+                                <Image src={SERVICE_ICON_PATHS.howWeWork} alt="" width={14} height={14} className="h-3 w-3 shrink-0 object-contain" />
                                 How We Work
                             </CtaButton>
                         </div>
@@ -380,7 +359,7 @@ export default function PersonalTaxPage() {
                             </p>
 
                             <CtaButton href="/contact" variant="primary" size="md">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={SERVICE_ICON_PATHS.phone} alt="" width={18} height={18} className="h-4 w-4 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                         </div>
@@ -405,7 +384,7 @@ export default function PersonalTaxPage() {
                                     label="Software Integrations"
                                 />
                                 <Stat
-                                    logo={18}
+                                    iconSrc={SERVICE_ICON_PATHS.vatCompliance}
                                     value="Compliance Focused"
                                     label="HMRC Processes"
                                 />
@@ -443,7 +422,6 @@ export default function PersonalTaxPage() {
                     <div className="mt-4 grid grid-cols-1 items-start gap-5 sm:mt-5 lg:grid-cols-2 lg:gap-8">
                         <div>
                             {whyPersonalTaxMattersItems.map((item, index) => {
-                                const Icon = item.icon;
                                 const isLast = index === whyPersonalTaxMattersItems.length - 1;
                                 return (
                                     <div key={item.title}>
@@ -451,7 +429,7 @@ export default function PersonalTaxPage() {
                                             <div
                                                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#FFF4EA] text-[#FF6A00]"
                                             >
-                                                <Icon className="h-5 w-5" strokeWidth={1.75} />
+                                                <Image src={item.iconSrc} alt="" width={24} height={24} className="h-6 w-6 object-contain" />
                                             </div>
                                             <div className="min-w-0">
                                                 <h3
@@ -613,7 +591,7 @@ export default function PersonalTaxPage() {
                                 color: ORANGE,
                             }}
                         >
-                            <Pencil className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src="/images/homepagelogo/22.png" alt="" width={16} height={16} className="h-3 w-3 object-contain" />
                             Practice Growth
                         </span>
 
@@ -637,14 +615,14 @@ export default function PersonalTaxPage() {
 
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:gap-7">
                         <HelpCard
-                            icon={Award}
+                            iconSrc="/images/homepagelogo/21.png"
                             titleBefore="Capacity & "
                             titleAccent="Turnaround"
                             titleAfter=""
                             items={helpFirmsCapacity}
                         />
                         <HelpCard
-                            icon={Users}
+                            iconSrc="/images/homepagelogo/22.png"
                             titleBefore="Profitability & "
                             titleAccent="Scale"
                             titleAfter=""
@@ -773,6 +751,7 @@ export default function PersonalTaxPage() {
                 titleAfter="?"
                 subtitle="Technical expertise, confidentiality, and attention to detail for personal tax compliance."
                 items={whyChooseNextLedgers}
+                eyebrowIconSrc={SERVICE_ICON_PATHS.taxCompliance}
                 imageSrc="/images/DSC09669.JPG"
                 imageAlt="Why choose NextLedgers for personal tax"
             />
@@ -785,6 +764,11 @@ export default function PersonalTaxPage() {
                 titleAfter="Partner"
                 description="Personal tax compliance requires technical expertise, confidentiality, and attention to detail. Our experienced professionals help UK accounting firms increase capacity while maintaining high standards of accuracy and compliance."
                 callout="Whether you need Self Assessment returns, director returns, partnership reporting, capital gains calculations, foreign income disclosures, or dedicated tax resources, NextLedgers helps your practice scale efficiently."
+                eyebrowIconSrc={SERVICE_ICON_PATHS.taxCompliance}
+                calloutIconSrc={SERVICE_ICON_PATHS.dedicatedAccountManager}
+                phoneIconSrc={SERVICE_ICON_PATHS.phone}
+                proposalIconSrc="/images/homepagelogo/25.png"
+                trustIconSrcs={[SERVICE_ICON_PATHS.statutoryCompliance, SERVICE_ICON_PATHS.dataPrivacy, SERVICE_ICON_PATHS.stakeholderConfidence]}
             />
 
             <Footer region="uk" />

@@ -1,36 +1,8 @@
 "use client";
 
 import USANavbar from "@/app/components/USANavbar/USANavbar";
-import {
-    Calendar,
-    Play,
-    ShieldCheck,
-    Lock,
-    Award,
-    UserCheck,
-    Users,
-    PuzzleIcon,
-    Headset,
-    Pencil,
-    Layers,
-    FileBarChart,
-    Handshake,
-    Phone,
-    Send,
-    AlertTriangle,
-    BadgeCheck,
-    Wallet,
-    TrendingUp,
-    Target,
-    Calculator,
-    Gauge,
-    ChartLine,
-    Eye,
-    ClipboardCheck,
-    Network,
-    LockKeyhole,
-    Briefcase,
-} from "lucide-react";
+import { USA_SERVICE_ICON_PATHS } from "@/app/usa/usaServiceIconPaths";
+
 import { HomeLogoImg } from "@/app/lib/homePageLogos";
 import { useState } from "react";
 import Image from "next/image";
@@ -51,49 +23,49 @@ const PILL_BG = "#FFF4EA";
 
 const managementMattersItems = [
     {
-        icon: Eye,
+        iconSrc: USA_SERVICE_ICON_PATHS.Eye,
         title: "Improve financial visibility and reporting",
         description:
             "Give clients clear, timely views of performance beyond year-end accounts.",
     },
     {
-        icon: Wallet,
+        iconSrc: USA_SERVICE_ICON_PATHS.Wallet,
         title: "Strengthen cash flow management",
         description:
             "Track inflows, outflows, and working capital so cash decisions stay proactive.",
     },
     {
-        icon: TrendingUp,
+        iconSrc: USA_SERVICE_ICON_PATHS.TrendingUp,
         title: "Monitor profitability and business performance",
         description:
             "Surface margin trends and performance drivers before they become problems.",
     },
     {
-        icon: Target,
+        iconSrc: USA_SERVICE_ICON_PATHS.Target,
         title: "Make informed strategic decisions",
         description:
             "Equip owners and partners with insight that supports confident planning.",
     },
     {
-        icon: Calculator,
+        iconSrc: USA_SERVICE_ICON_PATHS.Calculator,
         title: "Develop realistic budgets and forecasts",
         description:
             "Build budgets and forward views grounded in current financial data.",
     },
     {
-        icon: Gauge,
+        iconSrc: USA_SERVICE_ICON_PATHS.Gauge,
         title: "Track key performance indicators (KPIs)",
         description:
             "Monitor the metrics that matter with clear dashboards and commentary.",
     },
     {
-        icon: FileBarChart,
+        iconSrc: USA_SERVICE_ICON_PATHS.FileBarChart,
         title: "Support investor and lender reporting",
         description:
             "Deliver pack-ready reporting that meets stakeholder expectations.",
     },
     {
-        icon: ChartLine,
+        iconSrc: USA_SERVICE_ICON_PATHS.ChartLine,
         title: "Improve long-term financial planning",
         description:
             "Connect monthly reporting to growth, investment, and runway planning.",
@@ -136,7 +108,7 @@ const helpScalePractice = [
 const softwareExpertiseLogodata = [
     {
         heading: "ACCOUNTING PLATFORMS",
-        icon: "briefcase",
+        iconSrc: USA_SERVICE_ICON_PATHS.Briefcase,
         logos: [
             "quickbooks online",
             "quickbooks",
@@ -147,7 +119,7 @@ const softwareExpertiseLogodata = [
     },
     {
         heading: "REPORTING & CFO TOOLS",
-        icon: "chart",
+        iconSrc: USA_SERVICE_ICON_PATHS.FileBarChart,
         logos: [
             "fathom",
             "spotlight reporting",
@@ -158,7 +130,7 @@ const softwareExpertiseLogodata = [
     },
     {
         heading: "DOCUMENT & WORKFLOW",
-        icon: "document",
+        iconSrc: USA_SERVICE_ICON_PATHS.FileText,
         logos: [
             "dext",
             "hubdoc",
@@ -203,21 +175,21 @@ const specialistAreas = [
 ];
 
 const whyChooseNextLedgers = [
-    { title: "ACCA-Led Delivery Team", icon: Award },
-    { title: "US Management Accounting Expertise", icon: Briefcase },
-    { title: "Virtual CFO Support Specialists", icon: UserCheck },
-    { title: "White-Label Service Delivery", icon: BadgeCheck },
-    { title: "Dedicated Resources", icon: Users },
-    { title: "Multi-Software Expertise", icon: Layers },
-    { title: "Structured Financial Reporting Processes", icon: ClipboardCheck },
-    { title: "Flexible Engagement Models", icon: Network },
-    { title: "Secure Data Handling", icon: LockKeyhole },
+    { title: "ACCA-Led Delivery Team", iconSrc: USA_SERVICE_ICON_PATHS.Award },
+    { title: "US Management Accounting Expertise", iconSrc: USA_SERVICE_ICON_PATHS.Briefcase },
+    { title: "Virtual CFO Support Specialists", iconSrc: USA_SERVICE_ICON_PATHS.UserCheck },
+    { title: "White-Label Service Delivery", iconSrc: USA_SERVICE_ICON_PATHS.BadgeCheck },
+    { title: "Dedicated Resources", iconSrc: USA_SERVICE_ICON_PATHS.Users },
+    { title: "Multi-Software Expertise", iconSrc: USA_SERVICE_ICON_PATHS.Layers },
+    { title: "Structured Financial Reporting Processes", iconSrc: USA_SERVICE_ICON_PATHS.ClipboardCheck },
+    { title: "Flexible Engagement Models", iconSrc: USA_SERVICE_ICON_PATHS.Network },
+    { title: "Secure Data Handling", iconSrc: USA_SERVICE_ICON_PATHS.LockKeyhole },
 ];
 
 const partnerTrust = [
-    { icon: ShieldCheck, label: "IRS Aligned" },
-    { icon: Lock, label: "Secure & Confidential" },
-    { icon: Users, label: "Trusted by US CPA Firms" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.ShieldCheck, label: "IRS Aligned" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Lock, label: "Secure & Confidential" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Users, label: "Trusted by US CPA Firms" },
 ];
 
 function CheckPill({ text }) {
@@ -253,7 +225,7 @@ function CheckPill({ text }) {
     );
 }
 
-function HelpCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }) {
+function HelpCard({ iconSrc, titleBefore, titleAccent, titleAfter, items }) {
     return (
         <div
             className="rounded-[16px] border border-[#F0E0D2] bg-white p-5 sm:p-6 lg:p-7"
@@ -264,7 +236,7 @@ function HelpCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }) {
                     className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
                     style={{ background: PILL_BG, color: ORANGE }}
                 >
-                    <Icon className="h-7 w-7" strokeWidth={1.8} />
+                    <Image src={iconSrc} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                 </span>
                 <h3
                     className="text-[14px] font-bold leading-snug sm:text-[15px]"
@@ -285,7 +257,7 @@ function HelpCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }) {
     );
 }
 
-function Stat({ icon, logo, value, label }) {
+function Stat({ icon, iconSrc, logo, value, label }) {
     return (
         <div className="flex flex-col items-center gap-1.5 text-center">
             <div
@@ -295,7 +267,7 @@ function Stat({ icon, logo, value, label }) {
                         : "flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6A00]/10 text-[#FF6A00] sm:h-10 sm:w-10"
                 }
             >
-                {logo != null ? <HomeLogoImg n={logo} alt="" /> : icon}
+                {logo != null ? <HomeLogoImg n={logo} alt="" /> : iconSrc ? <Image src={iconSrc} alt="" width={36} height={36} className="h-9 w-9 object-contain" /> : icon}
             </div>
             <div className="text-[15px] font-extrabold leading-none text-[#0B1F3A] sm:text-[17px]">
                 {value}
@@ -386,11 +358,11 @@ export default function UsaManagementAccounting() {
 
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
-                                <Calendar className="h-3.5 w-3.5 shrink-0" />
+                                <Image src={USA_SERVICE_ICON_PATHS.Calendar} alt="" width={24} height={24} className="h-3.5 w-3.5 shrink-0 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="#how-we-work" variant="ghost" size="sm">
-                                <Play className="h-3 w-3 shrink-0 fill-slate-700" />
+                                <Image src={USA_SERVICE_ICON_PATHS.Play} alt="" width={24} height={24} className="h-3 w-3 shrink-0 fill-slate-700 object-contain" />
                                 How We Work
                             </CtaButton>
                         </div>
@@ -438,10 +410,7 @@ export default function UsaManagementAccounting() {
                                 <div className="rounded-[14px] border border-[#F0E0D2] bg-[#FFF9F5] p-4 sm:p-4.5">
                                     <div className="mb-2 flex items-center gap-2.5">
                                         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]">
-                                            <AlertTriangle
-                                                className="h-7 w-7"
-                                                strokeWidth={1.8}
-                                            />
+                                            <Image src={USA_SERVICE_ICON_PATHS.AlertTriangle} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                                         </span>
                                         <h3 className="text-[13.5px] font-bold text-[#0B1F3A] sm:text-[14px]">
                                             The Challenge
@@ -459,10 +428,7 @@ export default function UsaManagementAccounting() {
                                 <div className="rounded-[14px] border border-[#F0E0D2] bg-white p-4 shadow-[0_4px_16px_rgba(15,23,42,0.04)] sm:p-4.5">
                                     <div className="mb-2 flex items-center gap-2.5">
                                         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]">
-                                            <Handshake
-                                                className="h-7 w-7"
-                                                strokeWidth={1.8}
-                                            />
+                                            <Image src={USA_SERVICE_ICON_PATHS.Handshake} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                                         </span>
                                         <h3 className="text-[13.5px] font-bold text-[#0B1F3A] sm:text-[14px]">
                                             How NextLedgers Helps
@@ -496,10 +462,7 @@ export default function UsaManagementAccounting() {
                                             key={item}
                                             className="inline-flex items-center gap-1.5 rounded-full border border-[#F0E0D2] bg-[#FFF9F5] px-3 py-1.5 text-[11.5px] font-semibold text-[#0B1F3A]"
                                         >
-                                            <BadgeCheck
-                                                className="h-3.5 w-3.5 text-[#FF6A00]"
-                                                strokeWidth={2.25}
-                                            />
+                                            <Image src={USA_SERVICE_ICON_PATHS.BadgeCheck} alt="" width={24} height={24} className="h-3.5 w-3.5 text-[#FF6A00] object-contain" />
                                             {item}
                                         </span>
                                     ))}
@@ -508,7 +471,7 @@ export default function UsaManagementAccounting() {
 
                             <div className="pt-0.5">
                                 <CtaButton href="/contact" variant="primary" size="md">
-                                    <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                    <Image src={USA_SERVICE_ICON_PATHS.Phone} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                     Book a Discovery Call
                                 </CtaButton>
                             </div>
@@ -538,7 +501,7 @@ export default function UsaManagementAccounting() {
                                     label="Software Integrations"
                                 />
                                 <Stat
-                                    logo={18}
+                                    iconSrc={USA_SERVICE_ICON_PATHS.Landmark}
                                     value="Compliance Focused"
                                     label="IRS Processes"
                                 />
@@ -601,7 +564,7 @@ export default function UsaManagementAccounting() {
                     </div>
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-                        {managementMattersItems.map(({ title, description, icon: Icon }) => (
+                        {managementMattersItems.map(({ title, description, iconSrc }) => (
                             <div
                                 key={title}
                                 className="flex flex-col rounded-[16px] border border-[#F0E0D2] bg-white px-4 py-5 shadow-[0_4px_18px_rgba(15,23,42,0.04)] transition-shadow hover:shadow-[0_8px_28px_rgba(15,39,74,0.08)] sm:px-5 sm:py-6"
@@ -610,7 +573,7 @@ export default function UsaManagementAccounting() {
                                     className="mb-3.5 flex h-12 w-12 items-center justify-center rounded-xl"
                                     style={{ background: PILL_BG, color: ORANGE }}
                                 >
-                                    <Icon className="h-7 w-7" strokeWidth={1.75} />
+                                    <Image src={iconSrc} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                                 </span>
                                 <h3
                                     className="text-[13.5px] font-bold leading-snug sm:text-[14px]"
@@ -769,7 +732,7 @@ export default function UsaManagementAccounting() {
                                 color: ORANGE,
                             }}
                         >
-                            <Pencil className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src={USA_SERVICE_ICON_PATHS.Pencil} alt="" width={24} height={24} className="h-3 w-3 object-contain" />
                             CPA Firm Support
                         </span>
 
@@ -795,14 +758,14 @@ export default function UsaManagementAccounting() {
 
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:gap-7">
                         <HelpCard
-                            icon={Award}
+                            iconSrc={USA_SERVICE_ICON_PATHS.Award}
                             titleBefore="Expand "
                             titleAccent="Advisory"
                             titleAfter=" Capacity"
                             items={helpExpandAdvisory}
                         />
                         <HelpCard
-                            icon={Users}
+                            iconSrc={USA_SERVICE_ICON_PATHS.Users}
                             titleBefore="Scale Your "
                             titleAccent="Practice"
                             titleAfter=""
@@ -932,7 +895,7 @@ export default function UsaManagementAccounting() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em]"
                             style={{ background: "#FFF4EA", color: ORANGE }}
                         >
-                            <Handshake className="h-3.5 w-3.5" strokeWidth={2.25} />
+                            <Image src={USA_SERVICE_ICON_PATHS.Handshake} alt="" width={24} height={24} className="h-3.5 w-3.5 object-contain" />
                             Management Accounting &amp; Virtual CFO Partner
                         </span>
 
@@ -965,7 +928,7 @@ export default function UsaManagementAccounting() {
                                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full sm:h-12 sm:w-12"
                                 style={{ background: "#FFF4EA", color: ORANGE }}
                             >
-                                <UserCheck className="h-5 w-5" strokeWidth={2} />
+                                <Image src={USA_SERVICE_ICON_PATHS.UserCheck} alt="" width={24} height={24} className="h-5 w-5 object-contain" />
                             </span>
                             <p
                                 className="pt-0.5 text-[12.5px] leading-relaxed sm:text-[13.5px]"
@@ -984,23 +947,23 @@ export default function UsaManagementAccounting() {
 
                         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
                             <CtaButton href="/contact" variant="primary" size="lg">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={USA_SERVICE_ICON_PATHS.Phone} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="/contact" variant="secondary" size="lg">
-                                <Send className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={USA_SERVICE_ICON_PATHS.Send} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                 Request a Proposal
                             </CtaButton>
                         </div>
 
                         <div className="mx-auto mt-8 flex max-w-2xl flex-col items-center justify-center gap-4 border-t border-[#F0E0D2] pt-6 sm:flex-row sm:gap-8">
-                            {partnerTrust.map(({ icon: Icon, label }) => (
+                            {partnerTrust.map(({ iconSrc, label }) => (
                                 <div
                                     key={label}
                                     className="flex items-center gap-2"
                                     style={{ color: "#8B7355" }}
                                 >
-                                    <Icon className="h-4 w-4" strokeWidth={2} />
+                                    <Image src={iconSrc} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                     <span className="text-[12px] font-semibold sm:text-[12.5px]">
                                         {label}
                                     </span>

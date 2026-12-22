@@ -46,6 +46,7 @@ import NexaLedAi from "@/app/components/ChatBot/NexaLedAi";
 import { BRAND_ORANGE } from "@/app/lib/brandColors";
 import { NEW_ZEALAND_SERVICE_LINKS } from "@/app/new-zealand/newZealandServiceLinks";
 import { NEW_ZEALAND_INDUSTRIES } from "@/app/new-zealand/nzPageContent";
+import { NEW_ZEALAND_PAGE_ICON_PATHS, newZealandIconForText } from "@/app/new-zealand/newZealandServiceIconPaths";
 
 const ORANGE = BRAND_ORANGE;
 const NAVY = "#0B1F3A";
@@ -168,7 +169,7 @@ function CheckPill({ text }) {
   );
 }
 
-function ServiceCard({ icon: Icon, title, items }) {
+function ServiceCard({ icon: Icon, iconSrc, title, items }) {
   return (
     <div
       className="rounded-[16px] border border-[#F3E6D8] bg-white p-5 sm:p-6 lg:p-7"
@@ -179,7 +180,7 @@ function ServiceCard({ icon: Icon, title, items }) {
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
           style={{ background: PILL_BG, color: ORANGE }}
         >
-          <Icon className="h-7 w-7" strokeWidth={1.8} />
+          {iconSrc ? <Image src={iconSrc} alt="" width={32} height={32} className="h-7 w-7 object-contain" /> : <Icon className="h-7 w-7" strokeWidth={1.8} />}
         </span>
         <h3
           className="text-[14px] font-bold leading-snug sm:text-[15px]"
@@ -197,7 +198,7 @@ function ServiceCard({ icon: Icon, title, items }) {
   );
 }
 
-function MatterCard({ icon: Icon, title, description }) {
+function MatterCard({ icon: Icon, iconSrc, title, description }) {
   return (
     <div
       className="flex items-start gap-3 rounded-[12px] border bg-white px-3.5 py-3.5 transition-shadow duration-200 hover:shadow-[0_6px_16px_rgba(0,0,0,0.06)]"
@@ -210,7 +211,7 @@ function MatterCard({ icon: Icon, title, description }) {
         className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
         style={{ background: PILL_BG, color: ORANGE }}
       >
-        <Icon className="h-7 w-7" strokeWidth={1.75} />
+        {iconSrc ? <Image src={iconSrc} alt="" width={32} height={32} className="h-7 w-7 object-contain" /> : <Icon className="h-7 w-7" strokeWidth={1.75} />}
       </span>
       <div className="min-w-0 flex-1 text-left">
         <h4 className="text-[13px] font-bold leading-snug" style={{ color: NAVY }}>
@@ -228,7 +229,7 @@ function MatterCard({ icon: Icon, title, description }) {
   );
 }
 
-function HelpCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }) {
+function HelpCard({ icon: Icon, iconSrc, titleBefore, titleAccent, titleAfter, items }) {
   return (
     <div
       className="rounded-[16px] border border-[#F3E6D8] bg-white p-5 sm:p-6 lg:p-7"
@@ -239,7 +240,7 @@ function HelpCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }) {
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
           style={{ background: PILL_BG, color: ORANGE }}
         >
-          <Icon className="h-7 w-7" strokeWidth={1.8} />
+          {iconSrc ? <Image src={iconSrc} alt="" width={32} height={32} className="h-7 w-7 object-contain" /> : <Icon className="h-7 w-7" strokeWidth={1.8} />}
         </span>
         <h3
           className="text-[14px] font-bold leading-snug sm:text-[15px]"
@@ -269,14 +270,16 @@ function WhyMatterHeading({ title }) {
   );
 }
 
-function normalizeMatterBullet(item, index) {
+function normalizeMatterBullet(item, index, useImageIcons) {
   if (typeof item === "string") {
     const title = item;
     const lower = title.charAt(0).toLowerCase() + title.slice(1);
     return {
       title,
       description: `Supports New Zealand practices that need to ${lower.replace(/\.$/, "")}.`,
-      icon: MATTER_ICONS[index % MATTER_ICONS.length],
+      ...(useImageIcons
+        ? { iconSrc: newZealandIconForText(title) }
+        : { icon: MATTER_ICONS[index % MATTER_ICONS.length] }),
     };
   }
   return {
@@ -286,16 +289,31 @@ function normalizeMatterBullet(item, index) {
       `Supports New Zealand practices focused on ${String(item.title || "")
         .charAt(0)
         .toLowerCase()}${String(item.title || "").slice(1)}.`,
-    icon: item.icon || MATTER_ICONS[index % MATTER_ICONS.length],
+    ...(useImageIcons
+      ? { iconSrc: newZealandIconForText(item.title) }
+      : { icon: item.icon || MATTER_ICONS[index % MATTER_ICONS.length] }),
   };
 }
 
 /**
  * Shared New Zealand Service page — UI aligned to UK Year-End / VAT master template.
  */
-export default function NZServiceTemplate({ data }) {
+export default function NZServiceTemplate({ data, useImageIcons = false }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const badges = data.trustBadges || NEW_ZEALAND_TRUST_BADGES;
+  const displayedBadges = useImageIcons
+    ? badges.map((badge, index) => ({
+        ...badge,
+        iconSrc: [
+          NEW_ZEALAND_PAGE_ICON_PATHS.compliance,
+          NEW_ZEALAND_PAGE_ICON_PATHS.assurance,
+          NEW_ZEALAND_PAGE_ICON_PATHS.privacy,
+          NEW_ZEALAND_PAGE_ICON_PATHS.turnaround,
+          NEW_ZEALAND_PAGE_ICON_PATHS.years,
+          NEW_ZEALAND_PAGE_ICON_PATHS.accountManager,
+        ][index % 6],
+      }))
+    : badges;
   const stats = data.stats || [
     {
       logo: 4,
@@ -319,7 +337,9 @@ export default function NZServiceTemplate({ data }) {
     },
   ];
 
-  const matterCards = (data.whyMatter?.bullets || []).map(normalizeMatterBullet);
+  const matterCards = (data.whyMatter?.bullets || []).map((item, index) =>
+    normalizeMatterBullet(item, index, useImageIcons),
+  );
   const sections = data.sections || [];
   const howWeHelp = data.howWeHelp || [];
   const helpMid = Math.ceil(howWeHelp.length / 2);
@@ -382,16 +402,16 @@ export default function NZServiceTemplate({ data }) {
             <div className="my-3 h-[3px] w-10 rounded-full bg-[#FF6A00]" />
             <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
               <CtaButton href="/contact" variant="primary" size="sm">
-                <Calendar className="h-3.5 w-3.5 shrink-0" />
+                {useImageIcons ? <Image src={NEW_ZEALAND_PAGE_ICON_PATHS.calendar} alt="" width={16} height={16} className="h-3.5 w-3.5 shrink-0 object-contain" /> : <Calendar className="h-3.5 w-3.5 shrink-0" />}
                 Book a Discovery Call
               </CtaButton>
               <CtaButton href="#how-we-work" variant="ghost" size="sm">
-                <Play className="h-3 w-3 shrink-0 fill-slate-700" />
+                {useImageIcons ? <Image src={NEW_ZEALAND_PAGE_ICON_PATHS.workflow} alt="" width={14} height={14} className="h-3 w-3 shrink-0 object-contain" /> : <Play className="h-3 w-3 shrink-0 fill-slate-700" />}
                 How We Work
               </CtaButton>
             </div>
           </div>
-          <TrustBadgesBar badges={badges} />
+          <TrustBadgesBar badges={displayedBadges} />
         </div>
       </section>
 
@@ -418,7 +438,7 @@ export default function NZServiceTemplate({ data }) {
                 </p>
               ))}
               <CtaButton href="/contact" variant="primary" size="md">
-                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                {useImageIcons ? <Image src={NEW_ZEALAND_PAGE_ICON_PATHS.calendar} alt="" width={18} height={18} className="h-4 w-4 object-contain" /> : <Phone className="h-4 w-4" strokeWidth={2.25} />}
                 Book a Discovery Call
               </CtaButton>
             </div>
@@ -459,7 +479,7 @@ export default function NZServiceTemplate({ data }) {
               className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-sm"
               style={{ background: ORANGE }}
             >
-              <Sparkles className="h-3 w-3" strokeWidth={2.5} />
+              {useImageIcons ? <Image src={NEW_ZEALAND_PAGE_ICON_PATHS.insight} alt="" width={16} height={16} className="h-3 w-3 object-contain" /> : <Sparkles className="h-3 w-3" strokeWidth={2.5} />}
               {data.whyMatter.badge ||
                 data.deliverablesAccent ||
                 "Why It Matters"}
@@ -527,7 +547,7 @@ export default function NZServiceTemplate({ data }) {
               className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-sm"
               style={{ background: ORANGE }}
             >
-              <Pencil className="h-3 w-3" strokeWidth={2.5} />
+              {useImageIcons ? <Image src={NEW_ZEALAND_PAGE_ICON_PATHS.documents} alt="" width={16} height={16} className="h-3 w-3 object-contain" /> : <Pencil className="h-3 w-3" strokeWidth={2.5} />}
               Full Services Deliverables
             </span>
 
@@ -555,7 +575,8 @@ export default function NZServiceTemplate({ data }) {
             {sections.map((section, i) => (
               <ServiceCard
                 key={section.title}
-                icon={SECTION_ICONS[i % SECTION_ICONS.length]}
+                icon={useImageIcons ? undefined : SECTION_ICONS[i % SECTION_ICONS.length]}
+                iconSrc={useImageIcons ? newZealandIconForText(section.title) : undefined}
                 title={section.title}
                 items={section.items}
               />
@@ -583,7 +604,7 @@ export default function NZServiceTemplate({ data }) {
                   color: ORANGE,
                 }}
               >
-                <Pencil className="h-3 w-3" strokeWidth={2.5} />
+                {useImageIcons ? <Image src={NEW_ZEALAND_PAGE_ICON_PATHS.growth} alt="" width={16} height={16} className="h-3 w-3 object-contain" /> : <Pencil className="h-3 w-3" strokeWidth={2.5} />}
                 Practice Growth
               </span>
 
@@ -609,7 +630,8 @@ export default function NZServiceTemplate({ data }) {
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:gap-7">
               {helpLeft.length ? (
                 <HelpCard
-                  icon={TrendingUp}
+                  icon={useImageIcons ? undefined : TrendingUp}
+                  iconSrc={useImageIcons ? NEW_ZEALAND_PAGE_ICON_PATHS.growth : undefined}
                   titleBefore="Capacity & "
                   titleAccent="Delivery"
                   titleAfter=""
@@ -618,7 +640,8 @@ export default function NZServiceTemplate({ data }) {
               ) : null}
               {helpRight.length ? (
                 <HelpCard
-                  icon={BadgeCheck}
+                  icon={useImageIcons ? undefined : BadgeCheck}
+                  iconSrc={useImageIcons ? NEW_ZEALAND_PAGE_ICON_PATHS.assurance : undefined}
                   titleBefore="Quality & "
                   titleAccent="Scale"
                   titleAfter=""
@@ -637,7 +660,12 @@ export default function NZServiceTemplate({ data }) {
           data.softwareSubtitle ||
           "We work across the accounting, tax, payroll, and document platforms New Zealand firms already use."
         }
-        logodata={data.software}
+        logodata={useImageIcons
+          ? (data.software || []).map((category) => ({
+              ...category,
+              iconSrc: newZealandIconForText(category.heading),
+            }))
+          : data.software}
         className="!py-3"
       />
 
@@ -707,8 +735,11 @@ export default function NZServiceTemplate({ data }) {
         }
         items={(data.whyChoose || []).map((title, i) => ({
           title,
-          icon: WHY_CHOOSE_ICONS[i % WHY_CHOOSE_ICONS.length],
+          ...(useImageIcons
+            ? { iconSrc: newZealandIconForText(title) }
+            : { icon: WHY_CHOOSE_ICONS[i % WHY_CHOOSE_ICONS.length] }),
         }))}
+        eyebrowIconSrc={useImageIcons ? NEW_ZEALAND_PAGE_ICON_PATHS.partner : undefined}
         imageSrc="/images/DSC09669.JPG"
         imageAlt="NextLedgers New Zealand accounting specialists"
       />
@@ -734,7 +765,7 @@ export default function NZServiceTemplate({ data }) {
               className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em]"
               style={{ background: "#FFF4EA", color: ORANGE }}
             >
-              <Handshake className="h-3.5 w-3.5" strokeWidth={2.25} />
+              {useImageIcons ? <Image src={NEW_ZEALAND_PAGE_ICON_PATHS.partner} alt="" width={18} height={18} className="h-3.5 w-3.5 object-contain" /> : <Handshake className="h-3.5 w-3.5" strokeWidth={2.25} />}
               {data.partner.badge}
             </span>
 
@@ -759,7 +790,7 @@ export default function NZServiceTemplate({ data }) {
                   className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full sm:h-12 sm:w-12"
                   style={{ background: "#FFF4EA", color: ORANGE }}
                 >
-                  <UserCheck className="h-5 w-5" strokeWidth={2} />
+                  {useImageIcons ? <Image src={NEW_ZEALAND_PAGE_ICON_PATHS.people} alt="" width={24} height={24} className="h-5 w-5 object-contain" /> : <UserCheck className="h-5 w-5" strokeWidth={2} />}
                 </span>
                 <p
                   className="pt-0.5 text-[12.5px] leading-relaxed sm:text-[13.5px]"
@@ -772,23 +803,30 @@ export default function NZServiceTemplate({ data }) {
 
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
               <CtaButton href="/contact" variant="primary" size="lg">
-                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                {useImageIcons ? <Image src={NEW_ZEALAND_PAGE_ICON_PATHS.calendar} alt="" width={18} height={18} className="h-4 w-4 object-contain" /> : <Phone className="h-4 w-4" strokeWidth={2.25} />}
                 Book a Discovery Call
               </CtaButton>
               <CtaButton href="/contact" variant="secondary" size="lg">
-                <Send className="h-4 w-4" strokeWidth={2.25} />
+                {useImageIcons ? <Image src={NEW_ZEALAND_PAGE_ICON_PATHS.email} alt="" width={18} height={18} className="h-4 w-4 object-contain" /> : <Send className="h-4 w-4" strokeWidth={2.25} />}
                 Request a Proposal
               </CtaButton>
             </div>
 
             <div className="mx-auto mt-8 flex max-w-2xl flex-col items-center justify-center gap-4 border-t border-[#F0E0D2] pt-6 sm:flex-row sm:gap-8">
-              {PARTNER_TRUST.map(({ icon: Icon, label }) => (
+              {(useImageIcons
+                ? [
+                    { iconSrc: NEW_ZEALAND_PAGE_ICON_PATHS.compliance, label: "100% IRD-Aligned Processes" },
+                    { iconSrc: NEW_ZEALAND_PAGE_ICON_PATHS.privacy, label: "Secure & Confidential" },
+                    { iconSrc: NEW_ZEALAND_PAGE_ICON_PATHS.people, label: "Trusted by New Zealand Accounting Firms" },
+                  ]
+                : PARTNER_TRUST
+              ).map(({ icon: Icon, iconSrc, label }) => (
                 <div
                   key={label}
                   className="flex items-center gap-2"
                   style={{ color: "#8B7355" }}
                 >
-                  <Icon className="h-4 w-4" strokeWidth={2} />
+                  {iconSrc ? <Image src={iconSrc} alt="" width={16} height={16} className="h-4 w-4 object-contain" /> : <Icon className="h-4 w-4" strokeWidth={2} />}
                   <span className="text-[12px] font-semibold sm:text-[12.5px]">
                     {label}
                   </span>

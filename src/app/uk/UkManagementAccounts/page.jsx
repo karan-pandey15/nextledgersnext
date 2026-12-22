@@ -2,33 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import {
-    Award,
-    BadgeCheck,
-    BarChart3,
-    BookOpen,
-    Calendar,
-    ChartNoAxesCombined,
-    CheckCircle2,
-    Clock,
-    Handshake,
-    Headset,
-    Lightbulb,
-    LineChart,
-    Lock,
-    Network,
-    Phone,
-    PuzzleIcon,
-    Send,
-    Shield,
-    ShieldCheck,
-    Star,
-    Target,
-    TrendingUp,
-    UserCheck,
-    Users,
-    WalletCards,
-} from "lucide-react";
 import { HomeLogoImg } from "@/app/lib/homePageLogos";
 import UKNavbar from "@/app/components/UKNavbar/UKNavbar";
 import CtaButton from "@/app/components/ui/CtaButton";
@@ -44,6 +17,7 @@ import NexaLedAi from "@/app/components/ChatBot/NexaLedAi";
 import { BRAND_ORANGE } from "@/app/lib/brandColors";
 import { UK_MANAGEMENT_ACCOUNTS_INDUSTRIES } from "@/app/uk/ukIndustries";
 import { UK_MANAGEMENT_ACCOUNTS_SOFTWARE } from "@/app/uk/ukSoftwareExpertise";
+import { SERVICE_ICON_PATHS } from "@/app/lib/serviceIconPaths";
 
 const ORANGE = BRAND_ORANGE;
 const NAVY = "#0B1F3A";
@@ -51,60 +25,60 @@ const GREY = "#6B7280";
 const PAGE_CREAM = "#FFF9F5";
 
 const trustBadges = [
-    { icon: ShieldCheck, label: "HMRC", sub: "Compliant" },
-    { icon: Shield, label: "ISO 27001", sub: "Certified" },
-    { icon: Lock, label: "GDPR", sub: "Compliant" },
-    { icon: Clock, label: "UK Time Zone", sub: "Overlap" },
-    { icon: Award, label: "9+ Years", sub: "Experience" },
-    { icon: UserCheck, label: "Dedicated", sub: "Account Manager" },
+    { label: "HMRC", sub: "Compliant" },
+    { label: "ISO 27001", sub: "Certified" },
+    { label: "GDPR", sub: "Compliant" },
+    { label: "UK Time Zone", sub: "Overlap" },
+    { label: "9+ Years", sub: "Experience" },
+    { label: "Dedicated", sub: "Account Manager" },
 ];
 
 const managementTrustItems = [
-    { icon: BarChart3, label: "Regular Performance Reporting" },
-    { icon: Target, label: "Budget vs Actual Analysis" },
-    { icon: TrendingUp, label: "Forward-Looking Forecasts" },
-    { icon: ShieldCheck, label: "Review-Ready Financial Data" },
+    { iconSrc: SERVICE_ICON_PATHS.managementReporting, label: "Regular Performance Reporting" },
+    { iconSrc: "/images/homepagelogo/7.png", label: "Budget vs Actual Analysis" },
+    { iconSrc: SERVICE_ICON_PATHS.virtualCfo, label: "Forward-Looking Forecasts" },
+    { iconSrc: SERVICE_ICON_PATHS.companyDocuments, label: "Review-Ready Financial Data" },
 ];
 
 const managementMattersItems = [
     {
-        icon: TrendingUp,
+        iconSrc: SERVICE_ICON_PATHS.managementReporting,
         title: "Understand Profitability",
         description:
             "Track margins and profitability trends before year-end surprises appear.",
     },
     {
-        icon: WalletCards,
+        iconSrc: SERVICE_ICON_PATHS.virtualCfo,
         title: "Improve Cash Flow Visibility",
         description:
             "See where cash is tied up across receivables, payables, and working capital.",
     },
     {
-        icon: BarChart3,
+        iconSrc: "/images/homepagelogo/17.png",
         title: "Compare Business Performance",
         description:
             "Compare products, services, and departments with clear, timely reporting.",
     },
     {
-        icon: ChartNoAxesCombined,
+        iconSrc: SERVICE_ICON_PATHS.bookkeeping,
         title: "Control Rising Costs",
         description:
             "Spot cost increases early and keep spending aligned with business growth.",
     },
     {
-        icon: Target,
+        iconSrc: "/images/homepagelogo/7.png",
         title: "Measure Financial Targets",
         description:
             "Review budget versus actual results and course-correct throughout the year.",
     },
     {
-        icon: Users,
+        iconSrc: "/images/homepagelogo/4.png",
         title: "Plan Recruitment & Investment",
         description:
             "Use current financial data to support confident hiring and investment decisions.",
     },
     {
-        icon: LineChart,
+        iconSrc: SERVICE_ICON_PATHS.businessGrowth,
         title: "Forecast with Confidence",
         description:
             "Understand the months ahead so planning remains proactive rather than reactive.",
@@ -113,7 +87,7 @@ const managementMattersItems = [
 
 const managementServiceCards = [
     {
-        icon: BarChart3,
+        iconSrc: SERVICE_ICON_PATHS.managementReporting,
         titleBefore: "Management ",
         titleAccent: "Reporting",
         titleAfter: " Services",
@@ -127,7 +101,7 @@ const managementServiceCards = [
         ],
     },
     {
-        icon: Lightbulb,
+        iconSrc: SERVICE_ICON_PATHS.virtualCfo,
         titleBefore: "Performance ",
         titleAccent: "Analysis",
         titleAfter: " & Advisory Support",
@@ -143,7 +117,7 @@ const managementServiceCards = [
 
 const helpCards = [
     {
-        icon: ChartNoAxesCombined,
+        iconSrc: "/images/homepagelogo/17.png",
         title: "Monitor & Measure Performance",
         items: [
             "Monitor financial performance regularly",
@@ -153,7 +127,7 @@ const helpCards = [
         ],
     },
     {
-        icon: TrendingUp,
+        iconSrc: SERVICE_ICON_PATHS.businessGrowth,
         title: "Plan & Grow with Confidence",
         items: [
             "Identify trends, risks, and opportunities early",
@@ -167,21 +141,21 @@ const helpCards = [
 const softwareExpertiseLogodata = UK_MANAGEMENT_ACCOUNTS_SOFTWARE;
 
 const whyChooseCards = [
-    { title: "ACCA-Led Financial Reporting", icon: UserCheck },
-    { title: "UK Management Accounting Expertise", icon: BookOpen },
-    { title: "Clear KPI & Performance Insights", icon: BarChart3 },
-    { title: "Budgeting & Forecasting Support", icon: LineChart },
-    { title: "Structured Review Processes", icon: BadgeCheck },
-    { title: "Decision-Ready Financial Reporting", icon: Target },
+    { title: "ACCA-Led Financial Reporting", iconSrc: SERVICE_ICON_PATHS.corporateGovernance },
+    { title: "UK Management Accounting Expertise", iconSrc: SERVICE_ICON_PATHS.bookkeeping },
+    { title: "Clear KPI & Performance Insights", iconSrc: "/images/homepagelogo/17.png" },
+    { title: "Budgeting & Forecasting Support", iconSrc: SERVICE_ICON_PATHS.virtualCfo },
+    { title: "Structured Review Processes", iconSrc: SERVICE_ICON_PATHS.companyDocuments },
+    { title: "Decision-Ready Financial Reporting", iconSrc: SERVICE_ICON_PATHS.managementReporting },
 ];
 
 const partnerTrust = [
-    { icon: ShieldCheck, label: "Review-Ready Reporting" },
-    { icon: Lock, label: "Secure & Confidential" },
-    { icon: Users, label: "Trusted by UK Accounting Firms" },
+    { iconSrc: SERVICE_ICON_PATHS.companyDocuments, label: "Review-Ready Reporting" },
+    { iconSrc: SERVICE_ICON_PATHS.dataPrivacy, label: "Secure & Confidential" },
+    { iconSrc: SERVICE_ICON_PATHS.stakeholderConfidence, label: "Trusted by UK Accounting Firms" },
 ];
 
-function Stat({ icon, logo, value, label }) {
+function Stat({ iconSrc, icon, logo, value, label }) {
     return (
         <div className="flex flex-col items-center gap-1.5 text-center">
             <div
@@ -191,7 +165,7 @@ function Stat({ icon, logo, value, label }) {
                         : "flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6A00]/10 text-[#FF6A00] sm:h-10 sm:w-10"
                 }
             >
-                {logo != null ? <HomeLogoImg n={logo} alt="" /> : icon}
+                {iconSrc ? <Image src={iconSrc} alt="" width={40} height={40} className="h-10 w-10 object-contain" /> : logo != null ? <HomeLogoImg n={logo} alt="" /> : icon}
             </div>
             <div className="text-[15px] font-extrabold leading-none text-[#0B1F3A] sm:text-[17px]">
                 {value}
@@ -230,12 +204,16 @@ function DotGrid({ className }) {
     );
 }
 
-function HelpCard({ icon: Icon, title, items }) {
+function HelpCard({ icon: Icon, iconSrc, title, items }) {
     return (
         <article className="rounded-2xl border border-[#F0E0D2] bg-white p-5 sm:p-6">
             <div className="mb-4 flex items-center gap-3">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]">
-                    <Icon className="h-7 w-7" strokeWidth={1.8} />
+                    {iconSrc ? (
+                        <Image src={iconSrc} alt="" width={44} height={44} className="h-11 w-11 object-contain" />
+                    ) : Icon ? (
+                        <Icon className="h-7 w-7" strokeWidth={1.8} />
+                    ) : null}
                 </span>
                 <h3 className="text-[15px] font-extrabold leading-snug text-[#0B1F3A] sm:text-[16px]">
                     {title}
@@ -247,7 +225,7 @@ function HelpCard({ icon: Icon, title, items }) {
                         key={item}
                         className="flex items-start gap-2.5 rounded-xl bg-[#FFF9F5] px-3 py-3"
                     >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6A00]" />
+                        <span className="mt-0.5 shrink-0 text-sm font-bold leading-none text-[#FF6A00]" aria-hidden="true">✓</span>
                         <span className="text-[12px] font-medium leading-snug text-[#0B1F3A]">
                             {item}
                         </span>
@@ -310,14 +288,14 @@ export default function UkManagementAccounts() {
 
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
-                                <Calendar className="h-3.5 w-3.5 shrink-0" />
+                                <Image src={SERVICE_ICON_PATHS.phone} alt="" width={18} height={18} className="h-4 w-4 shrink-0 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <a
                                 href="tel:+918285285223"
                                 className="inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white/80 px-4 py-2.5 text-[13px] font-semibold text-slate-700 transition-colors hover:border-slate-400 hover:bg-white sm:whitespace-nowrap sm:py-2"
                             >
-                                <Phone className="h-3.5 w-3.5 shrink-0" />
+                                <Image src="/images/homepagelogo/1.png" alt="" width={18} height={18} className="h-4 w-4 shrink-0 object-contain" />
                                 Call Us
                             </a>
                         </div>
@@ -360,7 +338,7 @@ export default function UkManagementAccounts() {
                             </p>
 
                             <CtaButton href="/contact" variant="primary" size="md">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={SERVICE_ICON_PATHS.phone} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                         </div>
@@ -389,7 +367,7 @@ export default function UkManagementAccounts() {
                                     label="Software Integrations"
                                 />
                                 <Stat
-                                    logo={18}
+                                    iconSrc={SERVICE_ICON_PATHS.vatCompliance}
                                     value="Compliance Focused"
                                     label="HMRC Processes"
                                 />
@@ -406,6 +384,7 @@ export default function UkManagementAccounts() {
 
             <BookKeepingMatters
                 eyebrow="Management Reporting"
+                eyebrowIconSrc={SERVICE_ICON_PATHS.managementReporting}
                 titleBefore="Why Management "
                 titleAccent="Accounts Matter"
                 intro="Regular management accounts turn day-to-day financial data into timely information that business owners can use to improve performance."
@@ -426,6 +405,7 @@ export default function UkManagementAccounts() {
             />
 
             <BookkeepingReconcilation
+                eyebrowIconSrc={SERVICE_ICON_PATHS.managementReporting}
                 eyebrow="Management Reporting Deliverables"
                 titleBefore="Our "
                 titleAccent="Management Accounting"
@@ -444,7 +424,7 @@ export default function UkManagementAccounts() {
                 <div className="relative mx-auto w-full max-w-6xl">
                     <div className="mb-6 flex flex-col items-center text-center">
                         <span className="mb-3 inline-flex items-center gap-1.5 rounded-full border border-[#FF6A00]/25 bg-[#FFF4EA] px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em] text-[#FF6A00]">
-                            <Lightbulb className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src="/images/homepagelogo/20.png" alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
                             Actionable Insights
                         </span>
                         <h2 className="max-w-3xl text-[22px] font-extrabold leading-tight text-[#0B1F3A] sm:text-[26px] lg:text-[28px]">
@@ -520,6 +500,7 @@ export default function UkManagementAccounts() {
             </section>
 
             <WhyChooseSplitSection
+                eyebrowIconSrc={SERVICE_ICON_PATHS.managementReporting}
                 titleBefore="Why Choose "
                 titleAccent="NextLedgers"
                 titleMiddle=" for "
@@ -539,7 +520,7 @@ export default function UkManagementAccounts() {
 
                     <div className="relative z-10">
                         <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#FFF4EA] px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em] text-[#FF6A00]">
-                            <Handshake className="h-3.5 w-3.5" strokeWidth={2.25} />
+                            <Image src={SERVICE_ICON_PATHS.professionalPartner} alt="" width={20} height={20} className="h-5 w-5 object-contain" />
                             Management Reporting Partner
                         </span>
 
@@ -559,7 +540,7 @@ export default function UkManagementAccounts() {
 
                         <div className="mx-auto mt-6 flex max-w-3xl items-start gap-4 rounded-2xl border border-[#F0E0D2] bg-white px-4 py-4 text-left sm:gap-5 sm:px-6 sm:py-5">
                             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FFF4EA] text-[#FF6A00] sm:h-12 sm:w-12">
-                                <UserCheck className="h-5 w-5" strokeWidth={2} />
+                                <Image src={SERVICE_ICON_PATHS.dedicatedAccountManager} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
                             </span>
                             <p className="pt-0.5 text-[12.5px] leading-relaxed text-[#6B7280] sm:text-[13.5px]">
                                 Whether you need monthly reporting, board packs, cash flow
@@ -571,22 +552,22 @@ export default function UkManagementAccounts() {
 
                         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
                             <CtaButton href="/contact" variant="primary" size="lg">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={SERVICE_ICON_PATHS.phone} alt="" width={20} height={20} className="h-5 w-5 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="/contact" variant="secondary" size="lg">
-                                <Send className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={SERVICE_ICON_PATHS.email} alt="" width={20} height={20} className="h-5 w-5 object-contain" />
                                 Request a Proposal
                             </CtaButton>
                         </div>
 
                         <div className="mx-auto mt-8 flex max-w-2xl flex-col items-center justify-center gap-4 border-t border-[#F0E0D2] pt-6 sm:flex-row sm:gap-8">
-                            {partnerTrust.map(({ icon: Icon, label }) => (
+                            {partnerTrust.map(({ iconSrc, label }) => (
                                 <div
                                     key={label}
                                     className="flex items-center gap-2 text-[#8B7355]"
                                 >
-                                    <Icon className="h-4 w-4" strokeWidth={2} />
+                                    <Image src={iconSrc} alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
                                     <span className="text-[12px] font-semibold sm:text-[12.5px]">
                                         {label}
                                     </span>

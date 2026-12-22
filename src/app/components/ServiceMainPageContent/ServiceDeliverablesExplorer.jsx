@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Check, ChevronRight, MousePointerClick, Pencil } from "lucide-react";
+import Image from "next/image";
+import { Check, ChevronRight, MousePointerClick } from "lucide-react";
 import { BRAND_ORANGE } from "@/app/lib/brandColors";
 
 const ORANGE = BRAND_ORANGE;
@@ -25,6 +26,7 @@ export default function ServiceDeliverablesExplorer({
     const [activeIndex, setActiveIndex] = useState(0);
     const active = services[activeIndex] || services[0];
     const ActiveIcon = active?.icon;
+    const activeIconSrc = active?.iconSrc;
 
     if (!services.length) return null;
 
@@ -39,7 +41,7 @@ export default function ServiceDeliverablesExplorer({
                         className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-sm"
                         style={{ background: ORANGE }}
                     >
-                        <Pencil className="h-3 w-3" strokeWidth={2.5} />
+                        <Image src="/images/homepagelogo/14.png" alt="" width={16} height={16} className="h-3 w-3 object-contain" />
                         {eyebrow}
                     </span>
 
@@ -81,6 +83,7 @@ export default function ServiceDeliverablesExplorer({
                     <div className="flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                         {services.map((service, index) => {
                             const Icon = service.icon;
+                            const iconSrc = service.iconSrc;
                             const isActive = index === activeIndex;
                             return (
                                 <button
@@ -94,7 +97,9 @@ export default function ServiceDeliverablesExplorer({
                                             : "border-[#F0E6DC] bg-white text-[#0B1F3A] hover:border-[#FF6A00] hover:bg-[#FFF4EA] hover:text-[#FF6A00]"
                                     }`}
                                 >
-                                    {Icon ? (
+                                    {iconSrc ? (
+                                        <Image src={iconSrc} alt="" width={16} height={16} className="h-3.5 w-3.5 object-contain" />
+                                    ) : Icon ? (
                                         <Icon className="h-3.5 w-3.5" strokeWidth={2.25} />
                                     ) : null}
                                     {service.shortTitle || service.title}
@@ -132,6 +137,7 @@ export default function ServiceDeliverablesExplorer({
                         <ul className="divide-y divide-[#F5EDE4]" role="tablist">
                             {services.map((service, index) => {
                                 const Icon = service.icon;
+                                const iconSrc = service.iconSrc;
                                 const isActive = index === activeIndex;
                                 return (
                                     <li key={service.title} role="presentation">
@@ -160,7 +166,9 @@ export default function ServiceDeliverablesExplorer({
                                                         : "bg-[#FFF4EA] text-[#FF6A00] group-hover:scale-105 group-hover:bg-[#FF6A00] group-hover:text-white"
                                                 }`}
                                             >
-                                                {Icon ? (
+                                                {iconSrc ? (
+                                                    <Image src={iconSrc} alt="" width={20} height={20} className="h-4 w-4 object-contain" />
+                                                ) : Icon ? (
                                                     <Icon
                                                         className="h-4 w-4"
                                                         strokeWidth={2.25}
@@ -207,7 +215,9 @@ export default function ServiceDeliverablesExplorer({
                         >
                             <div className="mb-5 flex items-center gap-3 border-b border-[#F5EDE4] pb-4">
                                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]">
-                                    {ActiveIcon ? (
+                                    {activeIconSrc ? (
+                                        <Image src={activeIconSrc} alt="" width={24} height={24} className="h-5 w-5 object-contain" />
+                                    ) : ActiveIcon ? (
                                         <ActiveIcon className="h-5 w-5" strokeWidth={2} />
                                     ) : null}
                                 </span>

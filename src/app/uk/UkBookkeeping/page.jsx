@@ -1,28 +1,6 @@
 "use client";
 
 import UKNavbar from "@/app/components/UKNavbar/UKNavbar";
-import {
-    Calendar,
-    Shield,
-    ShieldCheck,
-    Lock,
-    Clock,
-    Award,
-    UserCheck,
-    Users,
-    PuzzleIcon,
-    Headset,
-    Star,
-    BookOpen,
-    BadgeCheck,
-    ClipboardCheck,
-    LockKeyhole,
-    Network,
-    TrendingUp,
-    Handshake,
-    Phone,
-    Send,
-} from "lucide-react";
 import { HomeLogoImg } from "@/app/lib/homePageLogos";
 import { useState } from "react";
 import Image from "next/image";
@@ -40,6 +18,7 @@ import NexaLedAi from "@/app/components/ChatBot/NexaLedAi";
 import { BRAND_ORANGE } from "@/app/lib/brandColors";
 import { UK_BOOKKEEPING_INDUSTRIES } from "@/app/uk/ukIndustries";
 import { UK_BOOKKEEPING_SOFTWARE } from "@/app/uk/ukSoftwareExpertise";
+import { UK_BOOKKEEPING_ICON_PATHS as BOOKKEEPING_ICONS } from "@/app/uk/ukBookkeepingIconPaths";
 
 const ORANGE = BRAND_ORANGE;
 const NAVY = "#0B1F3A";
@@ -47,35 +26,80 @@ const GREY = "#6B7280";
 const PAGE_CREAM = "#FFF9F5";
 
 const trustBadges = [
-    { icon: ShieldCheck, label: "HMRC", sub: "Compliant" },
-    { icon: Shield, label: "ISO 27001", sub: "Certified" },
-    { icon: Lock, label: "GDPR", sub: "Compliant" },
-    { icon: Clock, label: "UK Time Zone", sub: "Overlap" },
-    { icon: Award, label: "9+ Years", sub: "Experience" },
-    { icon: UserCheck, label: "Dedicated", sub: "Account Manager" },
+    { label: "HMRC", sub: "Compliant" },
+    { label: "ISO 27001", sub: "Certified" },
+    { label: "GDPR", sub: "Compliant" },
+    { label: "UK Time Zone", sub: "Overlap" },
+    { label: "9+ Years", sub: "Experience" },
+    { label: "Dedicated", sub: "Account Manager" },
 ];
 
 const softwareExpertiseLogodata = UK_BOOKKEEPING_SOFTWARE;
 
 const whyChooseCards = [
-    { title: "ACCA-Led Bookkeeping Expertise", icon: UserCheck },
-    { title: "UK Accounting Standards Knowledge", icon: BookOpen },
-    { title: "Xero, QuickBooks & Sage Expertise", icon: BadgeCheck },
-    { title: "Accurate Reconciliation Processes", icon: ClipboardCheck },
-    { title: "Dedicated Bookkeeping Resources", icon: Headset },
-    { title: "Scalable Monthly Support", icon: TrendingUp },
+    { title: "ACCA-Led Bookkeeping Expertise", iconSrc: BOOKKEEPING_ICONS.professionalRecognition },
+    { title: "UK Accounting Standards Knowledge", iconSrc: BOOKKEEPING_ICONS.documentCertificate },
+    { title: "Xero, QuickBooks & Sage Expertise", iconSrc: BOOKKEEPING_ICONS.softwareIntegrations },
+    { title: "Accurate Reconciliation Processes", iconSrc: BOOKKEEPING_ICONS.reconciliation },
+    { title: "Dedicated Bookkeeping Resources", iconSrc: BOOKKEEPING_ICONS.accountManager },
+    { title: "Scalable Monthly Support", iconSrc: BOOKKEEPING_ICONS.growthSupport },
 ];
 
 const partnerTrust = [
-    { icon: ShieldCheck, label: "100% HMRC Compliant" },
-    { icon: Lock, label: "Secure & Confidential" },
-    { icon: Users, label: "Trusted by UK Accounting Firms" },
+    { iconSrc: BOOKKEEPING_ICONS.hmrc, label: "100% HMRC Compliant" },
+    { iconSrc: BOOKKEEPING_ICONS.gdpr, label: "Secure & Confidential" },
+    { iconSrc: BOOKKEEPING_ICONS.businessTeam, label: "Trusted by UK Accounting Firms" },
 ];
 
-function Stat({ icon, logo, value, label }) {
+const bookkeepingMatterTrustIconSrcs = [
+    BOOKKEEPING_ICONS.hmrc,
+    BOOKKEEPING_ICONS.gdpr,
+    BOOKKEEPING_ICONS.ukTimezone,
+    BOOKKEEPING_ICONS.businessTeam,
+];
+
+const bookkeepingMatterBenefitIconSrcs = [
+    BOOKKEEPING_ICONS.financialReport,
+    BOOKKEEPING_ICONS.cfoAdvisory,
+    BOOKKEEPING_ICONS.financialDocument,
+    BOOKKEEPING_ICONS.accountingReport,
+    BOOKKEEPING_ICONS.taxPreparation,
+    BOOKKEEPING_ICONS.complianceReview,
+    BOOKKEEPING_ICONS.marketReport,
+    BOOKKEEPING_ICONS.teamAndClients,
+    BOOKKEEPING_ICONS.financialInsight,
+];
+
+const bookkeepingComplianceWhyIconSrcs = [
+    BOOKKEEPING_ICONS.hmrc,
+    BOOKKEEPING_ICONS.recordsRefresh,
+    BOOKKEEPING_ICONS.targetAccuracy,
+    BOOKKEEPING_ICONS.accountingAndBookkeeping,
+    BOOKKEEPING_ICONS.regulatoryRisk,
+    BOOKKEEPING_ICONS.taxPreparation,
+];
+
+const bookkeepingVatServiceIconSrcs = [
+    BOOKKEEPING_ICONS.taxReturns,
+    BOOKKEEPING_ICONS.reconciliation,
+    BOOKKEEPING_ICONS.cfoAdvisory,
+    BOOKKEEPING_ICONS.transactionChecking,
+    BOOKKEEPING_ICONS.financialReport,
+    BOOKKEEPING_ICONS.targetAccuracy,
+    BOOKKEEPING_ICONS.financialDocument,
+    BOOKKEEPING_ICONS.hmrcSupport,
+];
+
+function Stat({ iconSrc, logo, value, label }) {
     return (
         <div className="flex flex-col items-center gap-1.5 text-center">
-            <div className={logo != null ? "flex h-9 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10" : "flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6A00]/10 text-[#FF6A00] sm:h-10 sm:w-10"}>{logo != null ? <HomeLogoImg n={logo} alt="" /> : icon}</div>
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10">
+                {iconSrc ? (
+                    <Image src={iconSrc} alt="" width={40} height={40} className="h-10 w-10 object-contain" />
+                ) : (
+                    <HomeLogoImg n={logo} alt="" />
+                )}
+            </div>
             <div className="text-[15px] font-extrabold leading-none text-[#0B1F3A] sm:text-[17px]">
                 {value}
             </div>
@@ -167,14 +191,14 @@ export default function UkBookkeeping() {
 
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
-                                <Calendar className="h-3.5 w-3.5 shrink-0" />
+                                <Image src={BOOKKEEPING_ICONS.phone} alt="" width={18} height={18} className="h-4 w-4 shrink-0 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <a
                                 href="tel:+918285285223"
                                 className="inline-flex items-center justify-center gap-1.5 rounded-md border border-slate-300 bg-white/80 px-4 py-2.5 text-[13px] font-semibold text-slate-700 shadow-sm transition-colors hover:border-slate-400 hover:bg-white sm:whitespace-nowrap sm:py-2"
                             >
-                                <Phone className="h-3.5 w-3.5 shrink-0" />
+                                <Image src={BOOKKEEPING_ICONS.phoneCall} alt="" width={18} height={18} className="h-4 w-4 shrink-0 object-contain" />
                                 Call Us
                             </a>
                         </div>
@@ -221,7 +245,7 @@ export default function UkBookkeeping() {
                             </p>
 
                             <CtaButton href="/contact" variant="primary" size="md">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={BOOKKEEPING_ICONS.phone} alt="" width={18} height={18} className="h-[18px] w-[18px] shrink-0 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                         </div>
@@ -250,7 +274,7 @@ export default function UkBookkeeping() {
                                     label="Software Integrations"
                                 />
                                 <Stat
-                                    logo={18}
+                                    iconSrc={BOOKKEEPING_ICONS.hmrc}
                                     value="Compliance Focused"
                                     label="HMRC Processes"
                                 />
@@ -266,13 +290,42 @@ export default function UkBookkeeping() {
             </section>
 
             {/* 3 — Why Accurate Bookkeeping Matters */}
-            <BookKeepingMatters splitHero className="!py-3" />
+            <BookKeepingMatters
+                splitHero
+                eyebrowIconSrc={BOOKKEEPING_ICONS.accountingAndBookkeeping}
+                trustItemIconSrcs={bookkeepingMatterTrustIconSrcs}
+                benefitIconSrcs={bookkeepingMatterBenefitIconSrcs}
+                bannerIconSrc={BOOKKEEPING_ICONS.professionalRecognition}
+                showBenefitArrow={false}
+                className="!py-3"
+            />
 
             {/* 4 — Bookkeeping & Reconciliation + Specialist VAT */}
-            <BookkeepingReconcilation className="!py-3" />
+            <BookkeepingReconcilation
+                eyebrowIconSrc={BOOKKEEPING_ICONS.documentCertificate}
+                serviceIconSrcs={[
+                    BOOKKEEPING_ICONS.accountingAndBookkeeping,
+                    BOOKKEEPING_ICONS.reconciliation,
+                ]}
+                specialistCtaIconSrc={BOOKKEEPING_ICONS.proposal}
+                specialistHighlightIconSrcs={[
+                    BOOKKEEPING_ICONS.hmrc,
+                    BOOKKEEPING_ICONS.filingCalendar,
+                    BOOKKEEPING_ICONS.professionalRecognition,
+                    BOOKKEEPING_ICONS.taxPreparation,
+                ]}
+                specialistBadgeIconSrc={BOOKKEEPING_ICONS.documentCertificate}
+                className="!py-3"
+            />
 
             {/* 5 — Why VAT Matters + VAT Services */}
-            <BookKeepingCompliance className="!py-3" />
+            <BookKeepingCompliance
+                whyEyebrowIconSrc={BOOKKEEPING_ICONS.hmrc}
+                whyCardIconSrcs={bookkeepingComplianceWhyIconSrcs}
+                servicesEyebrowIconSrc={BOOKKEEPING_ICONS.taxPreparation}
+                serviceCardIconSrcs={bookkeepingVatServiceIconSrcs}
+                className="!py-3"
+            />
 
             {/* 6 — Software Expertise */}
             <IconDisplayScreen
@@ -334,6 +387,7 @@ export default function UkBookkeeping() {
 
             {/* 8 — Why Choose NextLedgers */}
             <WhyChooseSplitSection
+                eyebrowIconSrc={BOOKKEEPING_ICONS.documentCertificate}
                 titleBefore="Why Choose "
                 titleAccent="NextLedgers"
                 titleMiddle=" for "
@@ -364,7 +418,7 @@ export default function UkBookkeeping() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em]"
                             style={{ background: "#FFF4EA", color: ORANGE }}
                         >
-                            <Handshake className="h-3.5 w-3.5" strokeWidth={2.25} />
+                            <Image src={BOOKKEEPING_ICONS.professionalPartner} alt="" width={20} height={20} className="h-5 w-5 object-contain" />
                             Bookkeeping &amp; VAT Partner
                         </span>
 
@@ -393,7 +447,7 @@ export default function UkBookkeeping() {
                                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full sm:h-12 sm:w-12"
                                 style={{ background: "#FFF4EA", color: ORANGE }}
                             >
-                                <UserCheck className="h-5 w-5" strokeWidth={2} />
+                                <Image src={BOOKKEEPING_ICONS.accountManager} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
                             </span>
                             <p
                                 className="pt-0.5 text-[12.5px] leading-relaxed sm:text-[13.5px]"
@@ -409,23 +463,23 @@ export default function UkBookkeeping() {
 
                         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
                             <CtaButton href="/contact" variant="primary" size="lg">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={BOOKKEEPING_ICONS.phone} alt="" width={20} height={20} className="h-5 w-5 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="/contact" variant="secondary" size="lg">
-                                <Send className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={BOOKKEEPING_ICONS.proposal} alt="" width={20} height={20} className="h-5 w-5 object-contain" />
                                 Request a Proposal
                             </CtaButton>
                         </div>
 
                         <div className="mx-auto mt-8 flex max-w-2xl flex-col items-center justify-center gap-4 border-t border-[#F0E0D2] pt-6 sm:flex-row sm:gap-8">
-                            {partnerTrust.map(({ icon: Icon, label }) => (
+                            {partnerTrust.map(({ iconSrc, label }) => (
                                 <div
                                     key={label}
                                     className="flex items-center gap-2"
                                     style={{ color: "#8B7355" }}
                                 >
-                                    <Icon className="h-4 w-4" strokeWidth={2} />
+                                    <Image src={iconSrc} alt="" width={20} height={20} className="h-5 w-5 shrink-0 object-contain" />
                                     <span className="text-[12px] font-semibold sm:text-[12.5px]">
                                         {label}
                                     </span>

@@ -1,37 +1,6 @@
 "use client";
 
 import UKNavbar from "@/app/components/UKNavbar/UKNavbar";
-import {
-    Calendar,
-    Play,
-    Shield,
-    ShieldCheck,
-    Lock,
-    Clock,
-    Award,
-    UserCheck,
-    Users,
-    PuzzleIcon,
-    Headset,
-    BookOpen,
-    BadgeCheck,
-    ClipboardCheck,
-    LockKeyhole,
-    Network,
-    TrendingUp,
-    Pencil,
-    FileText,
-    Sparkles,
-    FileCheck2,
-    Calculator,
-    Landmark,
-    Phone,
-    Send,
-    Handshake,
-    Scale,
-    FolderCheck,
-    Layers,
-} from "lucide-react";
 import { HomeLogoImg } from "@/app/lib/homePageLogos";
 import { useState } from "react";
 import Image from "next/image";
@@ -47,6 +16,7 @@ import NexaLedAi from "@/app/components/ChatBot/NexaLedAi";
 import { UK_YEAR_END_INDUSTRIES } from "@/app/uk/ukIndustries";
 import { UK_YEAR_END_SOFTWARE } from "@/app/uk/ukSoftwareExpertise";
 import { BRAND_ORANGE } from "@/app/lib/brandColors";
+import { SERVICE_ICON_PATHS } from "@/app/lib/serviceIconPaths";
 
 const ORANGE = BRAND_ORANGE;
 const NAVY = "#0B1F3A";
@@ -55,53 +25,53 @@ const PAGE_CREAM = "#FFF9F5";
 const PILL_BG = "#FFF4EA";
 
 const trustBadges = [
-    { icon: ShieldCheck, label: "HMRC", sub: "Compliant" },
-    { icon: Shield, label: "ISO 27001", sub: "Certified" },
-    { icon: Lock, label: "GDPR", sub: "Compliant" },
-    { icon: Clock, label: "UK Time Zone", sub: "Overlap" },
-    { icon: Award, label: "9+ Years", sub: "Experience" },
-    { icon: UserCheck, label: "Dedicated", sub: "Account Manager" },
+    { label: "HMRC", sub: "Compliant" },
+    { label: "ISO 27001", sub: "Certified" },
+    { label: "GDPR", sub: "Compliant" },
+    { label: "UK Time Zone", sub: "Overlap" },
+    { label: "9+ Years", sub: "Experience" },
+    { label: "Dedicated", sub: "Account Manager" },
 ];
 
 const whyYearEndMatters = [
     {
-        icon: FileCheck2,
+        iconSrc: SERVICE_ICON_PATHS.vatCompliance,
         title: "Meet Companies House and HMRC filing requirements",
         description:
             "Stay on top of statutory accounts and corporation tax filing deadlines.",
     },
     {
-        icon: FileText,
+        iconSrc: SERVICE_ICON_PATHS.statutoryAccounts,
         title: "Prepare accurate statutory financial statements",
         description:
             "Deliver compliant year-end accounts with clear, reliable disclosures.",
     },
     {
-        icon: FolderCheck,
+        iconSrc: SERVICE_ICON_PATHS.accountingCleanup,
         title: "Identify adjustments and reconcile financial records",
         description:
             "Review trial balances, journals, and year-end adjustments thoroughly.",
     },
     {
-        icon: Calculator,
+        iconSrc: SERVICE_ICON_PATHS.taxCompliance,
         title: "Calculate corporation tax liabilities correctly",
         description:
             "Prepare CT600s, tax adjustments, and submission-ready tax packs.",
     },
     {
-        icon: Landmark,
+        iconSrc: "/images/homepagelogo/23.png",
         title: "Maximise available tax reliefs and allowances",
         description:
             "Support capital allowances, loss utilisation, and tax planning reviews.",
     },
     {
-        icon: Layers,
+        iconSrc: "/images/homepagelogo/17.png",
         title: "Maintain reliable records for future planning and growth",
         description:
             "Keep structured working papers that support advisory and growth decisions.",
     },
     {
-        icon: ShieldCheck,
+        iconSrc: SERVICE_ICON_PATHS.statutoryCompliance,
         title: "Reduce compliance risks and avoid unnecessary penalties",
         description:
             "Strengthen quality controls so filings are accurate, complete, and on time.",
@@ -161,21 +131,21 @@ const yearEndAdjustments = [
 const softwareExpertiseLogodata = UK_YEAR_END_SOFTWARE;
 
 const whyChooseCards = [
-    { title: "UK Statutory Accounts Expertise", icon: BookOpen },
-    { title: "FRS 102 & FRS 105 Knowledge", icon: Scale },
-    { title: "Corporation Tax Compliance Support", icon: Calculator },
-    { title: "Companies House Filing Expertise", icon: Landmark },
-    { title: "Multi-Level Review Processes", icon: ClipboardCheck },
-    { title: "Accurate & Timely Deliverables", icon: BadgeCheck },
+    { title: "UK Statutory Accounts Expertise", iconSrc: SERVICE_ICON_PATHS.statutoryAccounts },
+    { title: "FRS 102 & FRS 105 Knowledge", iconSrc: SERVICE_ICON_PATHS.companyDocuments },
+    { title: "Corporation Tax Compliance Support", iconSrc: SERVICE_ICON_PATHS.taxCompliance },
+    { title: "Companies House Filing Expertise", iconSrc: SERVICE_ICON_PATHS.filingCalendar },
+    { title: "Multi-Level Review Processes", iconSrc: SERVICE_ICON_PATHS.assurance },
+    { title: "Accurate & Timely Deliverables", iconSrc: "/images/homepagelogo/21.png" },
 ];
 
 const partnerTrust = [
-    { icon: ShieldCheck, label: "100% HMRC Compliant" },
-    { icon: Lock, label: "Secure & Confidential" },
-    { icon: Users, label: "Trusted by UK Accounting Firms" },
+    { iconSrc: SERVICE_ICON_PATHS.vatCompliance, label: "100% HMRC Compliant" },
+    { iconSrc: SERVICE_ICON_PATHS.dataPrivacy, label: "Secure & Confidential" },
+    { iconSrc: SERVICE_ICON_PATHS.stakeholderConfidence, label: "Trusted by UK Accounting Firms" },
 ];
 
-function Stat({ icon, logo, value, label }) {
+function Stat({ icon, iconSrc, logo, value, label }) {
     return (
         <div className="flex flex-col items-center gap-1.5 text-center">
             <div
@@ -185,7 +155,7 @@ function Stat({ icon, logo, value, label }) {
                         : "flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6A00]/10 text-[#FF6A00] sm:h-10 sm:w-10"
                 }
             >
-                {logo != null ? <HomeLogoImg n={logo} alt="" /> : icon}
+                {logo != null ? <HomeLogoImg n={logo} alt="" /> : iconSrc ? <Image src={iconSrc} alt="" width={36} height={36} className="h-9 w-9 object-contain" /> : icon}
             </div>
             <div className="text-[15px] font-extrabold leading-none text-[#0B1F3A] sm:text-[17px]">
                 {value}
@@ -257,7 +227,7 @@ function CheckPill({ text }) {
     );
 }
 
-function ServiceCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }) {
+function ServiceCard({ iconSrc, titleBefore, titleAccent, titleAfter, items }) {
     return (
         <div
             className="rounded-[16px] border border-[#F3E6D8] bg-white p-5 sm:p-6 lg:p-7"
@@ -268,7 +238,7 @@ function ServiceCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }
                     className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
                     style={{ background: PILL_BG, color: ORANGE }}
                 >
-                    <Icon className="h-7 w-7" strokeWidth={1.8} />
+                    <Image src={iconSrc} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
                 </span>
                 <h3
                     className="text-[14px] font-bold leading-snug sm:text-[15px]"
@@ -288,7 +258,7 @@ function ServiceCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }
     );
 }
 
-function MatterCard({ icon: Icon, title, description }) {
+function MatterCard({ iconSrc, title, description }) {
     return (
         <div
             className="flex items-start gap-3 rounded-[12px] border bg-white px-3.5 py-3.5 transition-shadow duration-200 hover:shadow-[0_6px_16px_rgba(0,0,0,0.06)]"
@@ -301,7 +271,7 @@ function MatterCard({ icon: Icon, title, description }) {
                 className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
                 style={{ background: PILL_BG, color: ORANGE }}
             >
-                <Icon className="h-7 w-7" strokeWidth={1.75} />
+                <Image src={iconSrc} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
             </span>
             <div className="min-w-0 flex-1 text-left">
                 <h4 className="text-[13px] font-bold leading-snug" style={{ color: NAVY }}>
@@ -396,11 +366,11 @@ export default function YearEndAccount() {
 
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
-                                <Calendar className="h-3.5 w-3.5 shrink-0" />
+                                <Image src={SERVICE_ICON_PATHS.filingCalendar} alt="" width={16} height={16} className="h-3.5 w-3.5 shrink-0 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="#how-we-work" variant="ghost" size="sm">
-                                <Play className="h-3 w-3 shrink-0 fill-slate-700" />
+                                <Image src={SERVICE_ICON_PATHS.howWeWork} alt="" width={14} height={14} className="h-3 w-3 shrink-0 object-contain" />
                                 How We Work
                             </CtaButton>
                         </div>
@@ -450,7 +420,7 @@ export default function YearEndAccount() {
                             </p>
 
                             <CtaButton href="/contact" variant="primary" size="md">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={SERVICE_ICON_PATHS.phone} alt="" width={18} height={18} className="h-4 w-4 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                         </div>
@@ -479,7 +449,7 @@ export default function YearEndAccount() {
                                     label="Software Integrations"
                                 />
                                 <Stat
-                                    logo={18}
+                                    iconSrc={SERVICE_ICON_PATHS.vatCompliance}
                                     value="Compliance Focused"
                                     label="HMRC Processes"
                                 />
@@ -510,7 +480,7 @@ export default function YearEndAccount() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-sm"
                             style={{ background: ORANGE }}
                         >
-                            <Sparkles className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src={SERVICE_ICON_PATHS.statutoryCompliance} alt="" width={16} height={16} className="h-3 w-3 object-contain" />
                             Statutory Compliance
                         </span>
 
@@ -581,7 +551,7 @@ export default function YearEndAccount() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-sm"
                             style={{ background: ORANGE }}
                         >
-                            <Pencil className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src={SERVICE_ICON_PATHS.accountingCleanup} alt="" width={16} height={16} className="h-3 w-3 object-contain" />
                             Full Services Deliverables
                         </span>
 
@@ -607,14 +577,14 @@ export default function YearEndAccount() {
 
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:gap-7">
                         <ServiceCard
-                            icon={FileText}
+                            iconSrc={SERVICE_ICON_PATHS.statutoryAccounts}
                             titleBefore="Our Year-End "
                             titleAccent="Accounts"
                             titleAfter=" Services Include"
                             items={yearEndServices}
                         />
                         <ServiceCard
-                            icon={Calculator}
+                            iconSrc={SERVICE_ICON_PATHS.taxCompliance}
                             titleBefore="Our "
                             titleAccent="Corporation Tax"
                             titleAfter=" Services Include"
@@ -632,7 +602,7 @@ export default function YearEndAccount() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em]"
                             style={{ background: PILL_BG, color: ORANGE }}
                         >
-                            <Scale className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src={SERVICE_ICON_PATHS.assurance} alt="" width={16} height={16} className="h-3 w-3 object-contain" />
                             Specialist Coverage
                         </span>
                         <h2
@@ -692,7 +662,7 @@ export default function YearEndAccount() {
                     >
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:gap-4">
                                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]">
-                                    <Landmark className="h-7 w-7" strokeWidth={1.8} />
+                                    <Image src={SERVICE_ICON_PATHS.taxCompliance} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
                             </span>
                             <div>
                                 <h3
@@ -779,6 +749,7 @@ export default function YearEndAccount() {
                 titleAfter="?"
                 subtitle="Dedicated year-end and corporation tax specialists who work as an extension of your practice."
                 items={whyChooseCards}
+                eyebrowIconSrc={SERVICE_ICON_PATHS.corporateGovernance}
                 imageSrc="/images/DSC09669.JPG"
                 imageAlt="NextLedgers year-end and corporation tax specialists"
             />
@@ -804,7 +775,7 @@ export default function YearEndAccount() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em]"
                             style={{ background: "#FFF4EA", color: ORANGE }}
                         >
-                            <Handshake className="h-3.5 w-3.5" strokeWidth={2.25} />
+                            <Image src="/images/homepagelogo/24.png" alt="" width={18} height={18} className="h-3.5 w-3.5 object-contain" />
                             Year-End Compliance Partner
                         </span>
 
@@ -832,7 +803,7 @@ export default function YearEndAccount() {
                                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full sm:h-12 sm:w-12"
                                 style={{ background: "#FFF4EA", color: ORANGE }}
                             >
-                                <UserCheck className="h-5 w-5" strokeWidth={2} />
+                                <Image src={SERVICE_ICON_PATHS.dedicatedAccountManager} alt="" width={24} height={24} className="h-5 w-5 object-contain" />
                             </span>
                             <p
                                 className="pt-0.5 text-[12.5px] leading-relaxed sm:text-[13.5px]"
@@ -848,23 +819,23 @@ export default function YearEndAccount() {
 
                         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
                             <CtaButton href="/contact" variant="primary" size="lg">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={SERVICE_ICON_PATHS.phone} alt="" width={18} height={18} className="h-4 w-4 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="/contact" variant="secondary" size="lg">
-                                <Send className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src="/images/homepagelogo/25.png" alt="" width={18} height={18} className="h-4 w-4 object-contain" />
                                 Request a Proposal
                             </CtaButton>
                         </div>
 
                         <div className="mx-auto mt-8 flex max-w-2xl flex-col items-center justify-center gap-4 border-t border-[#F0E0D2] pt-6 sm:flex-row sm:gap-8">
-                            {partnerTrust.map(({ icon: Icon, label }) => (
+                            {partnerTrust.map(({ iconSrc, label }) => (
                                 <div
                                     key={label}
                                     className="flex items-center gap-2"
                                     style={{ color: "#8B7355" }}
                                 >
-                                    <Icon className="h-4 w-4" strokeWidth={2} />
+                                    <Image src={iconSrc} alt="" width={18} height={18} className="h-4 w-4 object-contain" />
                                     <span className="text-[12px] font-semibold sm:text-[12.5px]">
                                         {label}
                                     </span>

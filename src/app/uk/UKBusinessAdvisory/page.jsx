@@ -1,38 +1,6 @@
 "use client";
 
 import UKNavbar from "@/app/components/UKNavbar/UKNavbar";
-import {
-    Calendar,
-    Play,
-    Shield,
-    ShieldCheck,
-    Lock,
-    Clock,
-    Award,
-    UserCheck,
-    Users,
-    PuzzleIcon,
-    Headset,
-    BookOpen,
-    BadgeCheck,
-    ClipboardCheck,
-    LockKeyhole,
-    Network,
-    TrendingUp,
-    Handshake,
-    Phone,
-    LineChart,
-    Wallet,
-    Target,
-    Lightbulb,
-    PiggyBank,
-    Building2,
-    Pencil,
-    FileText,
-    Landmark,
-    Sparkles,
-    Send,
-} from "lucide-react";
 import { HomeLogoImg } from "@/app/lib/homePageLogos";
 import { useState } from "react";
 import Image from "next/image";
@@ -48,6 +16,7 @@ import NexaLedAi from "@/app/components/ChatBot/NexaLedAi";
 import { BRAND_ORANGE } from "@/app/lib/brandColors";
 import { UK_BUSINESS_ADVISORY_INDUSTRIES } from "@/app/uk/ukIndustries";
 import { UK_ADVISORY_SOFTWARE } from "@/app/uk/ukSoftwareExpertise";
+import { SERVICE_ICON_PATHS } from "@/app/lib/serviceIconPaths";
 
 const ORANGE = BRAND_ORANGE;
 const NAVY = "#0B1F3A";
@@ -56,57 +25,57 @@ const PAGE_CREAM = "#FFF9F5";
 const PILL_BG = "#FFF4EA";
 
 const trustBadges = [
-    { icon: ShieldCheck, label: "HMRC", sub: "Compliant" },
-    { icon: Shield, label: "ISO 27001", sub: "Certified" },
-    { icon: Lock, label: "GDPR", sub: "Compliant" },
-    { icon: Clock, label: "UK Time Zone", sub: "Overlap" },
-    { icon: Award, label: "9+ Years", sub: "Experience" },
-    { icon: UserCheck, label: "Dedicated", sub: "Account Manager" },
+    { label: "HMRC", sub: "Compliant" },
+    { label: "ISO 27001", sub: "Certified" },
+    { label: "GDPR", sub: "Compliant" },
+    { label: "UK Time Zone", sub: "Overlap" },
+    { label: "9+ Years", sub: "Experience" },
+    { label: "Dedicated", sub: "Account Manager" },
 ];
 
 const whyAdvisoryMatters = [
     {
-        icon: LineChart,
+        iconSrc: SERVICE_ICON_PATHS.managementReporting,
         title: "Monitor financial performance",
         description: "Track results regularly so owners stay informed throughout the year.",
     },
     {
-        icon: TrendingUp,
+        iconSrc: "/images/homepagelogo/22.png",
         title: "Improve profitability",
         description: "Identify margin opportunities and cost pressures before they escalate.",
     },
     {
-        icon: Wallet,
+        iconSrc: SERVICE_ICON_PATHS.virtualCfo,
         title: "Strengthen cash flow management",
         description: "Improve visibility of working capital, inflows, and payment timing.",
     },
     {
-        icon: Target,
+        iconSrc: "/images/homepagelogo/7.png",
         title: "Support strategic decision-making",
         description: "Turn financial data into clear recommendations for growth and investment.",
     },
     {
-        icon: PiggyBank,
+        iconSrc: "/images/homepagelogo/17.png",
         title: "Improve budgeting and forecasting",
         description: "Build reliable budgets, forecasts, and forward-looking plans.",
     },
     {
-        icon: Landmark,
+        iconSrc: SERVICE_ICON_PATHS.taxCompliance,
         title: "Optimise tax efficiency",
         description: "Support proactive tax planning while remaining HMRC compliant.",
     },
     {
-        icon: Lightbulb,
+        iconSrc: "/images/homepagelogo/20.png",
         title: "Identify business growth opportunities",
         description: "Surface commercial insights that help clients expand with confidence.",
     },
     {
-        icon: ShieldCheck,
+        iconSrc: SERVICE_ICON_PATHS.statutoryCompliance,
         title: "Strengthen financial controls",
         description: "Improve reporting discipline, oversight, and stakeholder confidence.",
     },
     {
-        icon: Users,
+        iconSrc: "/images/homepagelogo/4.png",
         title: "Increase stakeholder confidence",
         description: "Deliver clear packs for boards, lenders, investors, and owners.",
     },
@@ -211,24 +180,24 @@ const helpFirmsScale = [
 const softwareExpertiseLogodata = UK_ADVISORY_SOFTWARE;
 
 const whyChooseCards = [
-    { title: "ACCA-Led Advisory Expertise", icon: UserCheck },
-    { title: "Strategic Financial Planning", icon: Target },
-    { title: "Cash Flow & Profitability Analysis", icon: LineChart },
-    { title: "Budgeting & Forecasting Support", icon: Wallet },
-    { title: "Management Reporting & Insights", icon: BookOpen },
-    { title: "Scalable Virtual CFO Support", icon: TrendingUp },
+    { title: "ACCA-Led Advisory Expertise", iconSrc: SERVICE_ICON_PATHS.corporateGovernance },
+    { title: "Strategic Financial Planning", iconSrc: "/images/homepagelogo/7.png" },
+    { title: "Cash Flow & Profitability Analysis", iconSrc: SERVICE_ICON_PATHS.virtualCfo },
+    { title: "Budgeting & Forecasting Support", iconSrc: "/images/homepagelogo/17.png" },
+    { title: "Management Reporting & Insights", iconSrc: SERVICE_ICON_PATHS.managementReporting },
+    { title: "Scalable Virtual CFO Support", iconSrc: "/images/homepagelogo/22.png" },
 ];
 
 const partnerTrust = [
-    { icon: ShieldCheck, label: "100% HMRC Compliant" },
-    { icon: Lock, label: "Secure & Confidential" },
-    { icon: Users, label: "Trusted by UK Accounting Firms" },
+    { iconSrc: SERVICE_ICON_PATHS.vatCompliance, label: "100% HMRC Compliant" },
+    { iconSrc: SERVICE_ICON_PATHS.dataPrivacy, label: "Secure & Confidential" },
+    { iconSrc: SERVICE_ICON_PATHS.stakeholderConfidence, label: "Trusted by UK Accounting Firms" },
 ];
 
-function Stat({ icon, logo, value, label }) {
+function Stat({ icon, iconSrc, logo, value, label }) {
     return (
         <div className="flex flex-col items-center gap-1.5 text-center">
-            <div className={logo != null ? "flex h-9 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10" : "flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6A00]/10 text-[#FF6A00] sm:h-10 sm:w-10"}>{logo != null ? <HomeLogoImg n={logo} alt="" /> : icon}</div>
+            <div className={logo != null ? "flex h-9 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10" : "flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6A00]/10 text-[#FF6A00] sm:h-10 sm:w-10"}>{logo != null ? <HomeLogoImg n={logo} alt="" /> : iconSrc ? <Image src={iconSrc} alt="" width={36} height={36} className="h-9 w-9 object-contain" /> : icon}</div>
             <div className="text-[15px] font-extrabold leading-none text-[#0B1F3A] sm:text-[17px]">
                 {value}
             </div>
@@ -299,7 +268,7 @@ function CheckPill({ text }) {
     );
 }
 
-function ServiceCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }) {
+function ServiceCard({ iconSrc, titleBefore, titleAccent, titleAfter, items }) {
     return (
         <div
             className="flex h-full flex-col rounded-[16px] border border-[#F3E6D8] bg-white p-5 sm:p-6 lg:p-7"
@@ -310,7 +279,7 @@ function ServiceCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }
                     className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
                     style={{ background: PILL_BG, color: ORANGE }}
                 >
-                    <Icon className="h-7 w-7" strokeWidth={1.8} />
+                    <Image src={iconSrc} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
                 </span>
                 <h3
                     className="text-[14px] font-bold leading-snug sm:text-[15px]"
@@ -330,7 +299,7 @@ function ServiceCard({ icon: Icon, titleBefore, titleAccent, titleAfter, items }
     );
 }
 
-function MatterCard({ icon: Icon, title, description }) {
+function MatterCard({ iconSrc, title, description }) {
     return (
         <div
             className="flex items-start gap-3 rounded-[12px] border bg-white px-3.5 py-3.5 transition-shadow duration-200 hover:shadow-[0_6px_16px_rgba(0,0,0,0.06)]"
@@ -343,7 +312,7 @@ function MatterCard({ icon: Icon, title, description }) {
                 className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
                 style={{ background: PILL_BG, color: ORANGE }}
             >
-                <Icon className="h-7 w-7" strokeWidth={1.75} />
+                <Image src={iconSrc} alt="" width={36} height={36} className="h-9 w-9 object-contain" />
             </span>
             <div className="min-w-0 flex-1 text-left">
                 <h4 className="text-[13px] font-bold leading-snug" style={{ color: NAVY }}>
@@ -412,11 +381,11 @@ export default function UKBusinessAdvisory() {
 
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
-                                <Calendar className="h-3.5 w-3.5 shrink-0" />
+                                <Image src={SERVICE_ICON_PATHS.filingCalendar} alt="" width={16} height={16} className="h-3.5 w-3.5 shrink-0 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="#how-we-work" variant="ghost" size="sm">
-                                <Play className="h-3 w-3 shrink-0 fill-slate-700" />
+                                <Image src={SERVICE_ICON_PATHS.howWeWork} alt="" width={14} height={14} className="h-3 w-3 shrink-0 object-contain" />
                                 How We Work
                             </CtaButton>
                         </div>
@@ -467,7 +436,7 @@ export default function UKBusinessAdvisory() {
                             </p>
 
                             <CtaButton href="/contact" variant="primary" size="md">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={SERVICE_ICON_PATHS.phone} alt="" width={18} height={18} className="h-4 w-4 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                         </div>
@@ -496,7 +465,7 @@ export default function UKBusinessAdvisory() {
                                     label="Software Integrations"
                                 />
                                 <Stat
-                                    logo={18}
+                                    iconSrc={SERVICE_ICON_PATHS.vatCompliance}
                                     value="Compliance Focused"
                                     label="HMRC Processes"
                                 />
@@ -525,7 +494,7 @@ export default function UKBusinessAdvisory() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-sm"
                             style={{ background: ORANGE }}
                         >
-                            <Sparkles className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src="/images/homepagelogo/20.png" alt="" width={16} height={16} className="h-3 w-3 object-contain" />
                             Strategic Financial Leadership
                         </span>
 
@@ -598,7 +567,7 @@ export default function UKBusinessAdvisory() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-sm"
                             style={{ background: ORANGE }}
                         >
-                            <Pencil className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src={SERVICE_ICON_PATHS.accountingCleanup} alt="" width={16} height={16} className="h-3 w-3 object-contain" />
                             Full Services Deliverables
                         </span>
 
@@ -624,7 +593,7 @@ export default function UKBusinessAdvisory() {
 
                     <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-2 lg:gap-8 xl:gap-10">
                         <ServiceCard
-                            icon={FileText}
+                            iconSrc={SERVICE_ICON_PATHS.managementReporting}
                             titleBefore="Our Business "
                             titleAccent="Advisory"
                             titleAfter=" Services Include"
@@ -653,7 +622,7 @@ export default function UKBusinessAdvisory() {
                         </div>
                         <div className="order-1 lg:order-2">
                             <ServiceCard
-                                icon={LineChart}
+                                iconSrc={SERVICE_ICON_PATHS.virtualCfo}
                                 titleBefore="Our Virtual "
                                 titleAccent="CFO"
                                 titleAfter=" Services Include"
@@ -672,7 +641,7 @@ export default function UKBusinessAdvisory() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em]"
                             style={{ background: PILL_BG, color: ORANGE }}
                         >
-                            <Landmark className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src={SERVICE_ICON_PATHS.taxCompliance} alt="" width={16} height={16} className="h-3 w-3 object-contain" />
                             Tax Planning &amp; Advisory
                         </span>
                         <h2
@@ -695,7 +664,7 @@ export default function UKBusinessAdvisory() {
                     </div>
 
                     <ServiceCard
-                        icon={Landmark}
+                        iconSrc={SERVICE_ICON_PATHS.taxCompliance}
                         titleBefore="Our team can "
                         titleAccent="assist with"
                         titleAfter=":"
@@ -716,7 +685,7 @@ export default function UKBusinessAdvisory() {
                                 className="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-sm"
                                 style={{ background: ORANGE }}
                             >
-                                <Building2 className="h-3 w-3" strokeWidth={2.5} />
+                                <Image src={SERVICE_ICON_PATHS.companyFormation} alt="" width={16} height={16} className="h-3 w-3 object-contain" />
                                 Companies House Compliance
                             </span>
                             <h2
@@ -753,7 +722,7 @@ export default function UKBusinessAdvisory() {
 
                     <div className="mt-5 sm:mt-6">
                         <ServiceCard
-                            icon={Building2}
+                            iconSrc={SERVICE_ICON_PATHS.companyFormation}
                             titleBefore="Our "
                             titleAccent="services"
                             titleAfter=" include:"
@@ -795,14 +764,14 @@ export default function UKBusinessAdvisory() {
 
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:gap-7">
                         <ServiceCard
-                            icon={PiggyBank}
+                            iconSrc="/images/homepagelogo/17.png"
                             titleBefore="Budgeting, Forecasting & "
                             titleAccent="Financial Planning"
                             titleAfter=""
                             items={budgetingServices}
                         />
                         <ServiceCard
-                            icon={Target}
+                            iconSrc="/images/homepagelogo/7.png"
                             titleBefore="Business Performance & "
                             titleAccent="Advisory Support"
                             titleAfter=""
@@ -827,7 +796,7 @@ export default function UKBusinessAdvisory() {
                                 color: ORANGE,
                             }}
                         >
-                            <Award className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src="/images/homepagelogo/22.png" alt="" width={16} height={16} className="h-3 w-3 object-contain" />
                             Practice Growth
                         </span>
 
@@ -850,14 +819,14 @@ export default function UKBusinessAdvisory() {
 
                     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:gap-7">
                         <ServiceCard
-                            icon={Award}
+                            iconSrc="/images/homepagelogo/19.png"
                             titleBefore="Expand & "
                             titleAccent="Deliver"
                             titleAfter=""
                             items={helpFirmsCapacity}
                         />
                         <ServiceCard
-                            icon={Users}
+                            iconSrc="/images/homepagelogo/4.png"
                             titleBefore="Scale & "
                             titleAccent="Strengthen"
                             titleAfter=""
@@ -932,6 +901,7 @@ export default function UKBusinessAdvisory() {
                 titleAfter="?"
                 subtitle="Dedicated advisory specialists who work as an extension of your practice, delivering strategic insight with accuracy and care."
                 items={whyChooseCards}
+                eyebrowIconSrc={SERVICE_ICON_PATHS.virtualCfo}
                 imageSrc="/images/DSC09669.JPG"
                 imageAlt="NextLedgers business advisory specialists"
             />
@@ -957,7 +927,7 @@ export default function UKBusinessAdvisory() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em]"
                             style={{ background: "#FFF4EA", color: ORANGE }}
                         >
-                            <Handshake className="h-3.5 w-3.5" strokeWidth={2.25} />
+                            <Image src="/images/homepagelogo/24.png" alt="" width={18} height={18} className="h-3.5 w-3.5 object-contain" />
                             Business Advisory Partner
                         </span>
 
@@ -989,7 +959,7 @@ export default function UKBusinessAdvisory() {
                                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full sm:h-12 sm:w-12"
                                 style={{ background: "#FFF4EA", color: ORANGE }}
                             >
-                                <UserCheck className="h-5 w-5" strokeWidth={2} />
+                                <Image src={SERVICE_ICON_PATHS.dedicatedAccountManager} alt="" width={24} height={24} className="h-5 w-5 object-contain" />
                             </span>
                             <p
                                 className="pt-0.5 text-[12.5px] leading-relaxed sm:text-[13.5px]"
@@ -1006,19 +976,19 @@ export default function UKBusinessAdvisory() {
 
                         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
                             <CtaButton href="/contact" variant="primary" size="lg">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={SERVICE_ICON_PATHS.phone} alt="" width={18} height={18} className="h-4 w-4 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                         </div>
 
                         <div className="mx-auto mt-8 flex max-w-2xl flex-col items-center justify-center gap-4 border-t border-[#F0E0D2] pt-6 sm:flex-row sm:gap-8">
-                            {partnerTrust.map(({ icon: Icon, label }) => (
+                            {partnerTrust.map(({ iconSrc, label }) => (
                                 <div
                                     key={label}
                                     className="flex items-center gap-2"
                                     style={{ color: "#8B7355" }}
                                 >
-                                    <Icon className="h-4 w-4" strokeWidth={2} />
+                                    <Image src={iconSrc} alt="" width={18} height={18} className="h-4 w-4 object-contain" />
                                     <span className="text-[12px] font-semibold sm:text-[12.5px]">
                                         {label}
                                     </span>

@@ -1,46 +1,8 @@
 "use client";
 
 import USANavbar from "@/app/components/USANavbar/USANavbar";
-import {
-    Calendar,
-    Play,
-    ShieldCheck,
-    Lock,
-    Award,
-    Users,
-    PuzzleIcon,
-    Headset,
-    Phone,
-    Send,
-    AlertTriangle,
-    BadgeCheck,
-    FileCheck,
-    Scale,
-    ClipboardCheck,
-    Calculator,
-    Landmark,
-    Target,
-    Handshake,
-    Network,
-    LockKeyhole,
-    Layers,
-    Briefcase,
-    Building2,
-    HardHat,
-    ShoppingBag,
-    Monitor,
-    HeartPulse,
-    Home,
-    Package,
-    Rocket,
-    MapPin,
-    Percent,
-    FolderOpen,
-    TrendingUp,
-    FileText,
-    Mail,
-    Globe,
-} from "lucide-react";
+import { USA_SERVICE_ICON_PATHS } from "@/app/usa/usaServiceIconPaths";
+
 import { HomeLogoImg } from "@/app/lib/homePageLogos";
 import { useState } from "react";
 import Image from "next/image";
@@ -65,43 +27,43 @@ const PILL_BG = "#FFF4EA";
 
 const whyCorporateTaxMatters = [
     {
-        icon: ShieldCheck,
+        iconSrc: USA_SERVICE_ICON_PATHS.ShieldCheck,
         title: "Meet IRS and state tax filing requirements",
         description:
             "Stay aligned with federal and state deadlines, forms, and filing obligations across your client portfolio.",
     },
     {
-        icon: FileCheck,
+        iconSrc: USA_SERVICE_ICON_PATHS.FileCheck,
         title: "Prepare accurate corporate tax returns",
         description:
             "Deliver technically sound returns that reflect complete financial data and proper tax treatment.",
     },
     {
-        icon: Calculator,
+        iconSrc: USA_SERVICE_ICON_PATHS.Calculator,
         title: "Calculate taxable income correctly",
         description:
             "Apply appropriate adjustments, schedules, and classifications to determine reliable taxable income.",
     },
     {
-        icon: Percent,
+        iconSrc: USA_SERVICE_ICON_PATHS.Percent,
         title: "Maximise eligible deductions and tax credits",
         description:
             "Identify and support legitimate deductions and credits that reduce overall tax liability.",
     },
     {
-        icon: AlertTriangle,
+        iconSrc: USA_SERVICE_ICON_PATHS.AlertTriangle,
         title: "Reduce compliance risks and potential penalties",
         description:
             "Minimise exposure to late filings, underpayments, and errors that trigger IRS or state penalties.",
     },
     {
-        icon: FolderOpen,
+        iconSrc: USA_SERVICE_ICON_PATHS.FolderOpen,
         title: "Maintain organised records for audits and future planning",
         description:
             "Keep tax working papers, schedules, and supporting documentation structured and audit-ready.",
     },
     {
-        icon: TrendingUp,
+        iconSrc: USA_SERVICE_ICON_PATHS.TrendingUp,
         title: "Improve tax planning and cash flow forecasting",
         description:
             "Support estimated tax planning and proactive advice with accurate compliance outputs.",
@@ -112,7 +74,7 @@ const serviceLines = [
     {
         title: "Federal & Entity Tax Returns",
         shortTitle: "Federal",
-        icon: Landmark,
+        iconSrc: USA_SERVICE_ICON_PATHS.Landmark,
         items: [
             "Federal Corporate Tax Return Preparation",
             "C Corporation Tax Returns",
@@ -127,7 +89,7 @@ const serviceLines = [
     {
         title: "State & Multi-State Compliance",
         shortTitle: "State",
-        icon: MapPin,
+        iconSrc: USA_SERVICE_ICON_PATHS.MapPin,
         items: [
             "State Corporate Tax Return Preparation",
             "Multi-State Tax Compliance",
@@ -140,7 +102,7 @@ const serviceLines = [
     {
         title: "Notices & Support",
         shortTitle: "Notices",
-        icon: Mail,
+        iconSrc: USA_SERVICE_ICON_PATHS.Mail,
         items: [
             "IRS & State Tax Notice Assistance",
             "Tax Adjustment Schedules",
@@ -192,7 +154,7 @@ const taxCorrespondence = [
 const softwareExpertiseLogodata = [
     {
         heading: "ACCOUNTING PLATFORMS",
-        icon: "briefcase",
+        iconSrc: USA_SERVICE_ICON_PATHS.Briefcase,
         logos: [
             "quickbooks online",
             "quickbooks",
@@ -203,7 +165,7 @@ const softwareExpertiseLogodata = [
     },
     {
         heading: "SUPPORTING TOOLS",
-        icon: "document",
+        iconSrc: USA_SERVICE_ICON_PATHS.FileText,
         logos: [
             "microsoft excel",
             "dext",
@@ -214,28 +176,28 @@ const softwareExpertiseLogodata = [
     },
     {
         heading: "TAX SOFTWARE",
-        icon: "file",
+        iconSrc: USA_SERVICE_ICON_PATHS.Calculator,
         logos: { CCH: "/images/logooUK/wolters.png" },
     },
 ];
 
 const whyChooseCards = [
-    { title: "CPA-Led Delivery Team", icon: Award },
-    { title: "Experienced US Corporate Tax Specialists", icon: FileText },
-    { title: "Federal & State Tax Compliance Expertise", icon: Scale },
-    { title: "White-Label Service Delivery", icon: BadgeCheck },
-    { title: "Dedicated Tax Professionals", icon: Users },
-    { title: "Multi-State Tax Experience", icon: Globe },
-    { title: "Structured Review & Quality Control Processes", icon: ClipboardCheck },
-    { title: "Multi-Software Expertise", icon: Layers },
-    { title: "Flexible Engagement Models", icon: Network },
-    { title: "Secure & Confidential Data Handling", icon: LockKeyhole },
+    { title: "CPA-Led Delivery Team", iconSrc: USA_SERVICE_ICON_PATHS.Award },
+    { title: "Experienced US Corporate Tax Specialists", iconSrc: USA_SERVICE_ICON_PATHS.FileText },
+    { title: "Federal & State Tax Compliance Expertise", iconSrc: USA_SERVICE_ICON_PATHS.Scale },
+    { title: "White-Label Service Delivery", iconSrc: USA_SERVICE_ICON_PATHS.BadgeCheck },
+    { title: "Dedicated Tax Professionals", iconSrc: USA_SERVICE_ICON_PATHS.Users },
+    { title: "Multi-State Tax Experience", iconSrc: USA_SERVICE_ICON_PATHS.Globe },
+    { title: "Structured Review & Quality Control Processes", iconSrc: USA_SERVICE_ICON_PATHS.ClipboardCheck },
+    { title: "Multi-Software Expertise", iconSrc: USA_SERVICE_ICON_PATHS.Layers },
+    { title: "Flexible Engagement Models", iconSrc: USA_SERVICE_ICON_PATHS.Network },
+    { title: "Secure & Confidential Data Handling", iconSrc: USA_SERVICE_ICON_PATHS.LockKeyhole },
 ];
 
 const partnerTrust = [
-    { icon: ShieldCheck, label: "IRS Aligned" },
-    { icon: Lock, label: "Secure & Confidential" },
-    { icon: Users, label: "Trusted by US CPA Firms" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.ShieldCheck, label: "IRS Aligned" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Lock, label: "Secure & Confidential" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Users, label: "Trusted by US CPA Firms" },
 ];
 
 function Reveal({ children, className = "", delay = 0 }) {
@@ -286,7 +248,7 @@ function SchemePill({ text }) {
     );
 }
 
-function Stat({ icon, logo, value, label }) {
+function Stat({ icon, iconSrc, logo, value, label }) {
     return (
         <div className="flex flex-col items-center gap-1.5 text-center">
             <div
@@ -296,7 +258,7 @@ function Stat({ icon, logo, value, label }) {
                         : "flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6A00]/10 text-[#FF6A00] sm:h-10 sm:w-10"
                 }
             >
-                {logo != null ? <HomeLogoImg n={logo} alt="" /> : icon}
+                {logo != null ? <HomeLogoImg n={logo} alt="" /> : iconSrc ? <Image src={iconSrc} alt="" width={36} height={36} className="h-9 w-9 object-contain" /> : icon}
             </div>
             <div className="text-[15px] font-extrabold leading-none text-[#0B1F3A] sm:text-[17px]">
                 {value}
@@ -385,11 +347,11 @@ export default function UsaCorporateTax() {
 
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
-                                <Calendar className="h-3.5 w-3.5 shrink-0" />
+                                <Image src={USA_SERVICE_ICON_PATHS.Calendar} alt="" width={24} height={24} className="h-3.5 w-3.5 shrink-0 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="#how-we-work" variant="ghost" size="sm">
-                                <Play className="h-3 w-3 shrink-0 fill-slate-700" />
+                                <Image src={USA_SERVICE_ICON_PATHS.Play} alt="" width={24} height={24} className="h-3 w-3 shrink-0 fill-slate-700 object-contain" />
                                 How We Work
                             </CtaButton>
                         </div>
@@ -429,10 +391,7 @@ export default function UsaCorporateTax() {
                                 <div className="rounded-[14px] border border-[#F0E0D2] bg-[#FFF9F5] p-4 sm:p-4.5">
                                     <div className="mb-2 flex items-center gap-2.5">
                                         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]">
-                                            <AlertTriangle
-                                                className="h-7 w-7"
-                                                strokeWidth={2.25}
-                                            />
+                                            <Image src={USA_SERVICE_ICON_PATHS.AlertTriangle} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                                         </span>
                                         <h3 className="text-[13.5px] font-bold text-[#0B1F3A] sm:text-[14px]">
                                             The Challenge
@@ -449,10 +408,7 @@ export default function UsaCorporateTax() {
                                 <div className="rounded-[14px] border border-[#F0E0D2] bg-white p-4 shadow-[0_4px_16px_rgba(15,23,42,0.04)] sm:p-4.5">
                                     <div className="mb-2 flex items-center gap-2.5">
                                         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]">
-                                            <Handshake
-                                                className="h-7 w-7"
-                                                strokeWidth={2.25}
-                                            />
+                                            <Image src={USA_SERVICE_ICON_PATHS.Handshake} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                                         </span>
                                         <h3 className="text-[13.5px] font-bold text-[#0B1F3A] sm:text-[14px]">
                                             How NextLedgers Helps
@@ -483,17 +439,14 @@ export default function UsaCorporateTax() {
                                         key={item}
                                         className="inline-flex items-center gap-1.5 rounded-full border border-[#F0E0D2] bg-[#FFF9F5] px-3 py-1.5 text-[11.5px] font-semibold text-[#0B1F3A]"
                                     >
-                                        <BadgeCheck
-                                            className="h-3.5 w-3.5 text-[#FF6A00]"
-                                            strokeWidth={2.25}
-                                        />
+                                        <Image src={USA_SERVICE_ICON_PATHS.BadgeCheck} alt="" width={24} height={24} className="h-3.5 w-3.5 text-[#FF6A00] object-contain" />
                                         {item}
                                     </span>
                                 ))}
                             </div>
 
                             <CtaButton href="/contact" variant="primary" size="md">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={USA_SERVICE_ICON_PATHS.Phone} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                         </div>
@@ -522,7 +475,7 @@ export default function UsaCorporateTax() {
                                     label="Software Integrations"
                                 />
                                 <Stat
-                                    logo={18}
+                                    iconSrc={USA_SERVICE_ICON_PATHS.Landmark}
                                     value="Compliance Focused"
                                     label="IRS Processes"
                                 />
@@ -585,7 +538,7 @@ export default function UsaCorporateTax() {
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
                         {whyCorporateTaxMatters.slice(0, 4).map(
-                            ({ title, description, icon: Icon }, index) => (
+                            ({ title, description, iconSrc }, index) => (
                                 <Reveal
                                     key={title}
                                     delay={Math.min(index * 0.05, 0.25)}
@@ -594,10 +547,7 @@ export default function UsaCorporateTax() {
                                         <span
                                             className="mb-3.5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]"
                                         >
-                                            <Icon
-                                                className="h-7 w-7"
-                                                strokeWidth={2}
-                                            />
+                                            <Image src={iconSrc} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                                         </span>
                                         <h3
                                             className="text-[13.5px] font-bold leading-snug sm:text-[14px]"
@@ -619,7 +569,7 @@ export default function UsaCorporateTax() {
 
                     <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-5 lg:grid-cols-3 lg:gap-5">
                         {whyCorporateTaxMatters.slice(4).map(
-                            ({ title, description, icon: Icon }, index) => (
+                            ({ title, description, iconSrc }, index) => (
                                 <Reveal
                                     key={title}
                                     delay={Math.min(0.08 + index * 0.05, 0.28)}
@@ -628,10 +578,7 @@ export default function UsaCorporateTax() {
                                         <span
                                             className="mb-3.5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]"
                                         >
-                                            <Icon
-                                                className="h-7 w-7"
-                                                strokeWidth={2}
-                                            />
+                                            <Image src={iconSrc} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                                         </span>
                                         <h3
                                             className="text-[13.5px] font-bold leading-snug sm:text-[14px]"
@@ -685,7 +632,7 @@ export default function UsaCorporateTax() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em]"
                             style={{ background: PILL_BG, color: ORANGE }}
                         >
-                            <Scale className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src={USA_SERVICE_ICON_PATHS.Scale} alt="" width={24} height={24} className="h-3 w-3 object-contain" />
                             Specialist Coverage
                         </span>
                         <h2
@@ -774,10 +721,7 @@ export default function UsaCorporateTax() {
                                 <span
                                     className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]"
                                 >
-                                    <Target
-                                        className="h-7 w-7"
-                                        strokeWidth={2}
-                                    />
+                                    <Image src={USA_SERVICE_ICON_PATHS.Target} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                                 </span>
                                 <div className="min-w-0 flex-1">
                                     <h3
@@ -816,10 +760,7 @@ export default function UsaCorporateTax() {
                                 <span
                                     className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]"
                                 >
-                                    <Mail
-                                        className="h-7 w-7"
-                                        strokeWidth={2}
-                                    />
+                                    <Image src={USA_SERVICE_ICON_PATHS.Mail} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                                 </span>
                                 <div className="min-w-0 flex-1">
                                     <h3
@@ -956,7 +897,7 @@ export default function UsaCorporateTax() {
                                 color: ORANGE,
                             }}
                         >
-                            <Handshake className="h-3 w-3" strokeWidth={2.5} />
+                            <Image src={USA_SERVICE_ICON_PATHS.Handshake} alt="" width={24} height={24} className="h-3 w-3 object-contain" />
                             Partnership
                         </span>
 
@@ -987,10 +928,7 @@ export default function UsaCorporateTax() {
                                     key={item}
                                     className="inline-flex items-center gap-1.5 rounded-full border border-[#F0E0D2] bg-white px-3.5 py-1.5 text-[11.5px] font-semibold text-[#0B1F3A]"
                                 >
-                                    <BadgeCheck
-                                        className="h-3.5 w-3.5 text-[#FF6A00]"
-                                        strokeWidth={2.25}
-                                    />
+                                    <Image src={USA_SERVICE_ICON_PATHS.BadgeCheck} alt="" width={24} height={24} className="h-3.5 w-3.5 text-[#FF6A00] object-contain" />
                                     {item}
                                 </span>
                             ))}
@@ -998,27 +936,23 @@ export default function UsaCorporateTax() {
 
                         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
                             <CtaButton href="/contact" variant="primary" size="lg">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={USA_SERVICE_ICON_PATHS.Phone} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="/contact" variant="secondary" size="lg">
-                                <Send className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={USA_SERVICE_ICON_PATHS.Send} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                 Request a Proposal
                             </CtaButton>
                         </div>
 
                         <div className="mx-auto mt-8 flex max-w-lg flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-[#F0E0D2] pt-6">
-                            {partnerTrust.map(({ icon: Icon, label }) => (
+                            {partnerTrust.map(({ iconSrc, label }) => (
                                 <div
                                     key={label}
                                     className="flex items-center gap-2 text-[12px] font-semibold"
                                     style={{ color: NAVY }}
                                 >
-                                    <Icon
-                                        className="h-4 w-4"
-                                        style={{ color: ORANGE }}
-                                        strokeWidth={2}
-                                    />
+                                    <Image src={iconSrc} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                     {label}
                                 </div>
                             ))}

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import {
     ShieldCheck,
     ListChecks,
@@ -250,7 +251,7 @@ function DotGrid({ className }) {
     );
 }
 
-function WhyCard({ icon: Icon, title, description }) {
+function WhyCard({ icon: Icon, iconSrc, title, description }) {
     return (
         <div
             className="flex items-center gap-3 rounded-[12px] border bg-white px-3.5 py-3.5 transition-shadow duration-200 hover:shadow-[0_6px_16px_rgba(0,0,0,0.06)]"
@@ -263,7 +264,11 @@ function WhyCard({ icon: Icon, title, description }) {
                 className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full"
                 style={{ background: ORANGE_SOFT, color: ORANGE }}
             >
-                <Icon className="h-9 w-9" strokeWidth={1.75} />
+                {iconSrc ? (
+                    <Image src={iconSrc} alt="" width={48} height={48} className="h-12 w-12 object-contain" />
+                ) : Icon ? (
+                    <Icon className="h-9 w-9" strokeWidth={1.75} />
+                ) : null}
             </span>
 
             <div className="min-w-0 flex-1 text-left">
@@ -288,7 +293,7 @@ function WhyCard({ icon: Icon, title, description }) {
     );
 }
 
-function ServiceCard({ icon: Icon, title, description }) {
+function ServiceCard({ icon: Icon, iconSrc, title, description }) {
     return (
         <div
             className="flex flex-col items-center rounded-[12px] border bg-white px-2.5 py-4 text-center transition-shadow duration-200 hover:shadow-[0_6px_16px_rgba(0,0,0,0.06)]"
@@ -301,7 +306,11 @@ function ServiceCard({ icon: Icon, title, description }) {
                 className="mb-2 flex h-14 w-14 items-center justify-center rounded-full"
                 style={{ background: ORANGE_SOFT, color: ORANGE }}
             >
-                <Icon className="h-9 w-9" strokeWidth={1.75} />
+                {iconSrc ? (
+                    <Image src={iconSrc} alt="" width={48} height={48} className="h-12 w-12 object-contain" />
+                ) : Icon ? (
+                    <Icon className="h-9 w-9" strokeWidth={1.75} />
+                ) : null}
             </span>
 
             <h4
@@ -335,6 +344,8 @@ export default function BookKeepingCompliance({
     whySubtitle = "VAT errors can result in penalties, incorrect tax payments, and unnecessary HMRC enquiries.",
     whyIntroLabel = "Effective VAT management helps businesses:",
     whyCards: whyCardsProp,
+    whyEyebrowIconSrc,
+    whyCardIconSrcs = [],
     showServices = true,
     servicesEyebrow = "VAT Scope",
     servicesTitleBefore = "Our ",
@@ -342,6 +353,8 @@ export default function BookKeepingCompliance({
     servicesTitleAfter = " Include",
     servicesSubtitle = "Dedicated VAT operations that keep your clients compliant and audit-ready.",
     serviceCards: serviceCardsProp,
+    servicesEyebrowIconSrc,
+    serviceCardIconSrcs = [],
     className = "",
 }) {
     const whyCards = whyCardsProp || DEFAULT_WHY_CARDS;
@@ -391,7 +404,11 @@ export default function BookKeepingCompliance({
                         className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-sm"
                         style={{ background: ORANGE }}
                     >
-                        <ShieldCheck className="h-3 w-3" strokeWidth={2.5} />
+                        {whyEyebrowIconSrc ? (
+                            <Image src={whyEyebrowIconSrc} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+                        ) : (
+                            <ShieldCheck className="h-3 w-3" strokeWidth={2.5} />
+                        )}
                         {whyEyebrow}
                     </span>
 
@@ -443,16 +460,17 @@ export default function BookKeepingCompliance({
                     {(whyCards.length % 3 === 2
                         ? whyCards.slice(0, whyCards.length - 2)
                         : whyCards
-                    ).map((card) => (
-                        <WhyCard key={card.title} {...card} />
+                    ).map((card, index) => (
+                        <WhyCard key={card.title} iconSrc={card.iconSrc || whyCardIconSrcs[index]} {...card} />
                     ))}
                 </div>
 
                 {whyCards.length % 3 === 2 ? (
                     <div className="mx-auto mt-3 grid max-w-full grid-cols-1 gap-3 sm:max-w-[680px] sm:grid-cols-2 lg:mt-3.5 lg:gap-3.5">
-                        {whyCards.slice(-2).map((card) => (
-                            <WhyCard key={card.title} {...card} />
-                        ))}
+                        {whyCards.slice(-2).map((card, index) => {
+                            const cardIndex = whyCards.length - 2 + index;
+                            return <WhyCard key={card.title} iconSrc={card.iconSrc || whyCardIconSrcs[cardIndex]} {...card} />;
+                        })}
                     </div>
                 ) : null}
 
@@ -463,7 +481,11 @@ export default function BookKeepingCompliance({
                                 className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em] text-white shadow-sm"
                                 style={{ background: ORANGE }}
                             >
-                                <BarChart3 className="h-3 w-3" strokeWidth={2.5} />
+                                {servicesEyebrowIconSrc ? (
+                                    <Image src={servicesEyebrowIconSrc} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+                                ) : (
+                                    <BarChart3 className="h-3 w-3" strokeWidth={2.5} />
+                                )}
                                 {servicesEyebrow}
                             </span>
 
@@ -485,8 +507,8 @@ export default function BookKeepingCompliance({
                         </div>
 
                         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-3.5">
-                            {serviceCards.map((card) => (
-                                <ServiceCard key={card.title} {...card} />
+                            {serviceCards.map((card, index) => (
+                                <ServiceCard key={card.title} iconSrc={card.iconSrc || serviceCardIconSrcs[index]} {...card} />
                             ))}
                         </div>
                     </>

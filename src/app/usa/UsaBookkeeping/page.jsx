@@ -1,46 +1,8 @@
 "use client";
 
 import USANavbar from "@/app/components/USANavbar/USANavbar";
-import {
-    Calendar,
-    Play,
-    ShieldCheck,
-    Lock,
-    Clock,
-    Users,
-    PuzzleIcon,
-    Headset,
-    BookOpen,
-    BadgeCheck,
-    ClipboardCheck,
-    LockKeyhole,
-    Network,
-    TrendingUp,
-    Handshake,
-    Phone,
-    Send,
-    FileSearch,
-    Coins,
-    Eye,
-    AlertTriangle,
-    Zap,
-    FileCheck,
-    Scale,
-    Lightbulb,
-    Shield,
-    Rocket,
-    ClipboardList,
-    RefreshCw,
-    FileInput,
-    FileOutput,
-    BarChart3,
-    CalendarCheck,
-    History,
-    UserCheck,
-    Award,
-    Layers,
-    FileSpreadsheet,
-} from "lucide-react";
+import { USA_SERVICE_ICON_PATHS } from "@/app/usa/usaServiceIconPaths";
+
 import { HomeLogoImg } from "@/app/lib/homePageLogos";
 import { useState } from "react";
 import Image from "next/image";
@@ -68,7 +30,7 @@ const PAGE_CREAM = "#FFF9F5";
 const softwareExpertiseLogodata = [
     {
         heading: "CORE ACCOUNTING PLATFORMS",
-        icon: "user",
+        iconSrc: USA_SERVICE_ICON_PATHS.Briefcase,
         logos: [
             "quickbooks online",
             "quickbooks",
@@ -81,41 +43,41 @@ const softwareExpertiseLogodata = [
     },
     {
         heading: "PAYROLL PLATFORMS",
-        icon: "briefcase",
+        iconSrc: USA_SERVICE_ICON_PATHS.Payroll,
         logos: ["gusto", "quickbooks payroll"],
     },
     {
         heading: "BUSINESS & ECOMMERCE",
-        icon: "tag",
+        iconSrc: USA_SERVICE_ICON_PATHS.ShoppingBag,
         logos: ["shopify", "amazon", "stripe", "paypal"],
     },
 ];
 
 const bookkeepingBenefits = [
-    { icon: FileSearch, title: "Maintain accurate financial records" },
-    { icon: Coins, title: "Improve financial reporting accuracy" },
-    { icon: Eye, title: "Strengthen cash flow visibility" },
-    { icon: AlertTriangle, title: "Reduce bookkeeping errors" },
-    { icon: Zap, title: "Accelerate month-end close processes" },
-    { icon: FileCheck, title: "Prepare tax-ready financial records" },
-    { icon: Scale, title: "Improve compliance and audit readiness" },
-    { icon: Lightbulb, title: "Support informed business decisions" },
-    { icon: Shield, title: "Build stronger financial controls" },
-    { icon: Rocket, title: "Create a solid foundation for business growth" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.FileSearch, title: "Maintain accurate financial records" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Coins, title: "Improve financial reporting accuracy" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Eye, title: "Strengthen cash flow visibility" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.AlertTriangle, title: "Reduce bookkeeping errors" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Zap, title: "Accelerate month-end close processes" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.FileCheck, title: "Prepare tax-ready financial records" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Scale, title: "Improve compliance and audit readiness" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Lightbulb, title: "Support informed business decisions" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Shield, title: "Build stronger financial controls" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Rocket, title: "Create a solid foundation for business growth" },
 ];
 
 const bookkeepingTrustItems = [
-    { icon: ShieldCheck, label: "IRS Compliant" },
-    { icon: Lock, label: "Secure & Confidential" },
-    { icon: Clock, label: "US Time Zone Overlap" },
-    { icon: Users, label: "Experienced Team" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.ShieldCheck, label: "IRS Compliant" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Lock, label: "Secure & Confidential" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Clock, label: "US Time Zone Overlap" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Users, label: "Experienced Team" },
 ];
 
 const serviceLines = [
     {
         title: "Daily, Weekly & Monthly Bookkeeping",
         shortTitle: "Daily Bookkeeping",
-        icon: ClipboardList,
+        iconSrc: USA_SERVICE_ICON_PATHS.ClipboardList,
         items: [
             "Daily transaction recording",
             "Revenue and expense categorisation",
@@ -130,7 +92,7 @@ const serviceLines = [
     {
         title: "Bank & Credit Card Reconciliations",
         shortTitle: "Reconciliations",
-        icon: RefreshCw,
+        iconSrc: USA_SERVICE_ICON_PATHS.RefreshCw,
         items: [
             "Bank reconciliations",
             "Credit card reconciliations",
@@ -145,7 +107,7 @@ const serviceLines = [
     {
         title: "Accounts Payable (AP) Support",
         shortTitle: "Accounts Payable",
-        icon: FileInput,
+        iconSrc: USA_SERVICE_ICON_PATHS.FileInput,
         items: [
             "Supplier invoice processing",
             "Bill entry and coding",
@@ -160,7 +122,7 @@ const serviceLines = [
     {
         title: "Accounts Receivable (AR) Support",
         shortTitle: "Accounts Receivable",
-        icon: FileOutput,
+        iconSrc: USA_SERVICE_ICON_PATHS.FileOutput,
         items: [
             "Customer invoice processing",
             "Accounts Receivable tracking",
@@ -175,7 +137,7 @@ const serviceLines = [
     {
         title: "Financial Reporting & Management Accounts",
         shortTitle: "Financial Reporting",
-        icon: BarChart3,
+        iconSrc: USA_SERVICE_ICON_PATHS.BarChart3,
         items: [
             "Profit & Loss Statements",
             "Balance Sheets",
@@ -190,7 +152,7 @@ const serviceLines = [
     {
         title: "Month-End & Year-End Close Support",
         shortTitle: "Month / Year-End",
-        icon: CalendarCheck,
+        iconSrc: USA_SERVICE_ICON_PATHS.CalendarCheck,
         items: [
             "Month-end adjustments",
             "Accruals and prepayments",
@@ -205,7 +167,7 @@ const serviceLines = [
     {
         title: "Catch-Up Bookkeeping & Cleanup",
         shortTitle: "Catch-Up & Cleanup",
-        icon: History,
+        iconSrc: USA_SERVICE_ICON_PATHS.History,
         items: [
             "Historical bookkeeping reconstruction",
             "Account reconciliation corrections",
@@ -220,39 +182,39 @@ const serviceLines = [
 ];
 
 const specialistHighlights = [
-    { icon: BookOpen, label: "Bookkeeping Outsourcing" },
-    { icon: CalendarCheck, label: "Month-End Accounting" },
-    { icon: FileSpreadsheet, label: "AR & AP Support" },
-    { icon: BarChart3, label: "Financial Reporting" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.BookOpen, label: "Bookkeeping Outsourcing" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.CalendarCheck, label: "Month-End Accounting" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.FileSpreadsheet, label: "AR & AP Support" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.BarChart3, label: "Financial Reporting" },
 ];
 
 const specialistAreaCards = [
     {
-        icon: BookOpen,
+        iconSrc: USA_SERVICE_ICON_PATHS.BookOpen,
         title: "Bookkeeping Outsourcing",
         description:
             "Providing dedicated bookkeeping resources that integrate seamlessly with your firm's existing workflows and client service model.",
     },
     {
-        icon: CalendarCheck,
+        iconSrc: USA_SERVICE_ICON_PATHS.CalendarCheck,
         title: "Month-End Accounting",
         description:
             "Supporting timely month-end close procedures, reconciliations, journals, and financial reporting to improve reporting accuracy.",
     },
     {
-        icon: FileSpreadsheet,
+        iconSrc: USA_SERVICE_ICON_PATHS.FileSpreadsheet,
         title: "Accounts Receivable & Payable",
         description:
             "Managing customer invoicing, supplier processing, reconciliations, ageing reports, and cash flow support to strengthen financial controls.",
     },
     {
-        icon: BarChart3,
+        iconSrc: USA_SERVICE_ICON_PATHS.BarChart3,
         title: "Financial Reporting",
         description:
             "Preparing management accounts, Balance Sheets, Profit & Loss statements, cash flow reports, and KPI dashboards for business decision-making.",
     },
     {
-        icon: History,
+        iconSrc: USA_SERVICE_ICON_PATHS.History,
         title: "Bookkeeping Cleanup & Recovery",
         description:
             "Correcting historical bookkeeping errors, rebuilding accounting records, and restoring reliable financial information for clients with incomplete books.",
@@ -262,49 +224,49 @@ const specialistAreaCards = [
 const whyChooseCards = [
     {
         title: "Dedicated Bookkeeping Professionals",
-        icon: UserCheck,
+        iconSrc: USA_SERVICE_ICON_PATHS.UserCheck,
     },
     {
         title: "Extensive Experience Supporting US CPA Firms",
-        icon: Award,
+        iconSrc: USA_SERVICE_ICON_PATHS.Award,
     },
     {
         title: "White-Label Service Delivery",
-        icon: BadgeCheck,
+        iconSrc: USA_SERVICE_ICON_PATHS.BadgeCheck,
     },
     {
         title: "Multi-Platform Accounting Expertise",
-        icon: Layers,
+        iconSrc: USA_SERVICE_ICON_PATHS.Layers,
     },
     {
         title: "Structured Month-End Close Processes",
-        icon: ClipboardCheck,
+        iconSrc: USA_SERVICE_ICON_PATHS.ClipboardCheck,
     },
     {
         title: "Accurate & Timely Financial Reporting",
-        icon: FileCheck,
+        iconSrc: USA_SERVICE_ICON_PATHS.FileCheck,
     },
     {
         title: "Flexible Engagement Models",
-        icon: Network,
+        iconSrc: USA_SERVICE_ICON_PATHS.Network,
     },
     {
         title: "Secure Data Handling",
-        icon: LockKeyhole,
+        iconSrc: USA_SERVICE_ICON_PATHS.LockKeyhole,
     },
     {
         title: "Scalable Accounting Teams",
-        icon: TrendingUp,
+        iconSrc: USA_SERVICE_ICON_PATHS.TrendingUp,
     },
 ];
 
 const partnerTrust = [
-    { icon: ShieldCheck, label: "100% IRS Aligned" },
-    { icon: Lock, label: "Secure & Confidential" },
-    { icon: Users, label: "Trusted by US CPA Firms" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.ShieldCheck, label: "100% IRS Aligned" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Lock, label: "Secure & Confidential" },
+    { iconSrc: USA_SERVICE_ICON_PATHS.Users, label: "Trusted by US CPA Firms" },
 ];
 
-function Stat({ icon, logo, value, label }) {
+function Stat({ icon, iconSrc, logo, value, label }) {
     return (
         <div className="flex flex-col items-center gap-1.5 text-center">
             <div
@@ -314,7 +276,7 @@ function Stat({ icon, logo, value, label }) {
                         : "flex h-9 w-9 items-center justify-center rounded-full bg-[#FF6A00]/10 text-[#FF6A00] sm:h-10 sm:w-10"
                 }
             >
-                {logo != null ? <HomeLogoImg n={logo} alt="" /> : icon}
+                {logo != null ? <HomeLogoImg n={logo} alt="" /> : iconSrc ? <Image src={iconSrc} alt="" width={36} height={36} className="h-9 w-9 object-contain" /> : icon}
             </div>
             <div className="text-[15px] font-extrabold leading-none text-[#0B1F3A] sm:text-[17px]">
                 {value}
@@ -406,11 +368,11 @@ export default function UsaBookkeeping() {
 
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
-                                <Calendar className="h-3.5 w-3.5 shrink-0" />
+                                <Image src={USA_SERVICE_ICON_PATHS.Calendar} alt="" width={24} height={24} className="h-3.5 w-3.5 shrink-0 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="#how-we-work" variant="ghost" size="sm">
-                                <Play className="h-3 w-3 shrink-0 fill-slate-700" />
+                                <Image src={USA_SERVICE_ICON_PATHS.Play} alt="" width={24} height={24} className="h-3 w-3 shrink-0 fill-slate-700 object-contain" />
                                 How We Work
                             </CtaButton>
                         </div>
@@ -451,10 +413,7 @@ export default function UsaBookkeeping() {
                                 <div className="rounded-[14px] border border-[#F0E6DC] bg-[#FFF9F5] p-4 sm:p-4.5">
                                     <div className="mb-2 flex items-center gap-2.5">
                                         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]">
-                                            <AlertTriangle
-                                                className="h-7 w-7"
-                                                strokeWidth={1.8}
-                                            />
+                                            <Image src={USA_SERVICE_ICON_PATHS.AlertTriangle} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                                         </span>
                                         <h3 className="text-[13.5px] font-bold text-[#0B1F3A] sm:text-[14px]">
                                             The Challenge
@@ -471,10 +430,7 @@ export default function UsaBookkeeping() {
                                 <div className="rounded-[14px] border border-[#F0E6DC] bg-white p-4 shadow-[0_4px_16px_rgba(15,23,42,0.04)] sm:p-4.5">
                                     <div className="mb-2 flex items-center gap-2.5">
                                         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#FFF4EA] text-[#FF6A00]">
-                                            <Handshake
-                                                className="h-7 w-7"
-                                                strokeWidth={1.8}
-                                            />
+                                            <Image src={USA_SERVICE_ICON_PATHS.Handshake} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                                         </span>
                                         <h3 className="text-[13.5px] font-bold text-[#0B1F3A] sm:text-[14px]">
                                             How NextLedgers Helps
@@ -504,17 +460,14 @@ export default function UsaBookkeeping() {
                                         key={item}
                                         className="inline-flex items-center gap-1.5 rounded-full border border-[#F0E6DC] bg-[#FFF9F5] px-3 py-1.5 text-[11.5px] font-semibold text-[#0B1F3A]"
                                     >
-                                        <BadgeCheck
-                                            className="h-3.5 w-3.5 text-[#FF6A00]"
-                                            strokeWidth={2.25}
-                                        />
+                                        <Image src={USA_SERVICE_ICON_PATHS.BadgeCheck} alt="" width={24} height={24} className="h-3.5 w-3.5 text-[#FF6A00] object-contain" />
                                         {item}
                                     </span>
                                 ))}
                             </div>
 
                             <CtaButton href="/contact" variant="primary" size="md">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={USA_SERVICE_ICON_PATHS.Phone} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                         </div>
@@ -543,7 +496,7 @@ export default function UsaBookkeeping() {
                                     label="Software Integrations"
                                 />
                                 <Stat
-                                    logo={18}
+                                    iconSrc={USA_SERVICE_ICON_PATHS.Landmark}
                                     value="Compliance Focused"
                                     label="IRS Processes"
                                 />
@@ -563,6 +516,7 @@ export default function UsaBookkeeping() {
                 titleBefore="Why "
                 titleAccent="Bookkeeping & Outsourced Accounting"
                 titleAfter=" Matter"
+                eyebrowIconSrc={USA_SERVICE_ICON_PATHS.BookOpen}
                 intro="Professional bookkeeping goes far beyond recording transactions. Accurate accounting records provide the financial information businesses rely on for tax compliance, cash flow management, financial reporting, budgeting, and strategic decision-making."
                 helpLabelBefore="Effective "
                 helpLabelAccent="bookkeeping processes"
@@ -571,6 +525,7 @@ export default function UsaBookkeeping() {
                 benefits={bookkeepingBenefits}
                 bannerTitleBefore="Outsourced capacity. "
                 bannerTitleAccent="Advisory focus."
+                bannerIconSrc={USA_SERVICE_ICON_PATHS.Handshake}
                 bannerBody="For CPA firms, outsourced bookkeeping increases service capacity, improves operational efficiency, and enables senior staff to focus on advisory and client relationship management."
                 className="!py-5"
             />
@@ -600,6 +555,8 @@ export default function UsaBookkeeping() {
                 specialistImageSrc="/images/bgimage.JPG"
                 specialistImageAlt="Specialist bookkeeping support for US CPA firms"
                 specialistHighlights={specialistHighlights}
+                specialistCtaIconSrc={USA_SERVICE_ICON_PATHS.Send}
+                specialistBadgeIconSrc={USA_SERVICE_ICON_PATHS.BadgeCheck}
                 sealText="ACCURATE • TIMELY • RELIABLE • ACCURATE •"
                 className="!py-5"
             />
@@ -607,6 +564,7 @@ export default function UsaBookkeeping() {
             {/* 5 — Specialist Areas detail cards */}
             <BookKeepingCompliance
                 whyEyebrow="Specialist Areas"
+                whyEyebrowIconSrc={USA_SERVICE_ICON_PATHS.BookOpen}
                 whyTitleBefore=""
                 whyTitleAccent="Specialist Areas"
                 whyTitleAfter=" We Support"
@@ -706,7 +664,7 @@ export default function UsaBookkeeping() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em]"
                             style={{ background: "#FFF4EA", color: ORANGE }}
                         >
-                            <Handshake className="h-3.5 w-3.5" strokeWidth={2.25} />
+                            <Image src={USA_SERVICE_ICON_PATHS.Handshake} alt="" width={24} height={24} className="h-3.5 w-3.5 object-contain" />
                             Bookkeeping &amp; Accounting Partner
                         </span>
 
@@ -739,7 +697,7 @@ export default function UsaBookkeeping() {
                                 className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
                                 style={{ background: "#FFF4EA", color: ORANGE }}
                             >
-                                <UserCheck className="h-7 w-7" strokeWidth={1.8} />
+                                <Image src={USA_SERVICE_ICON_PATHS.UserCheck} alt="" width={24} height={24} className="h-7 w-7 object-contain" />
                             </span>
                             <p
                                 className="pt-0.5 text-[12.5px] leading-relaxed sm:text-[13.5px]"
@@ -757,23 +715,23 @@ export default function UsaBookkeeping() {
 
                         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
                             <CtaButton href="/contact" variant="primary" size="lg">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={USA_SERVICE_ICON_PATHS.Phone} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="/contact" variant="secondary" size="lg">
-                                <Send className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={USA_SERVICE_ICON_PATHS.Send} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                 Request a Proposal
                             </CtaButton>
                         </div>
 
                         <div className="mx-auto mt-8 flex max-w-2xl flex-col items-center justify-center gap-4 border-t border-[#F0E0D2] pt-6 sm:flex-row sm:gap-8">
-                            {partnerTrust.map(({ icon: Icon, label }) => (
+                            {partnerTrust.map(({ iconSrc, label }) => (
                                 <div
                                     key={label}
                                     className="flex items-center gap-2"
                                     style={{ color: "#8B7355" }}
                                 >
-                                    <Icon className="h-4 w-4" strokeWidth={2} />
+                                    <Image src={iconSrc} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
                                     <span className="text-[12px] font-semibold sm:text-[12.5px]">
                                         {label}
                                     </span>
