@@ -386,7 +386,7 @@ export default function AccountingBookkeepingPage() {
                             <div className="absolute bottom-0 left-4 right-4 grid grid-cols-4 gap-2 rounded-xl bg-white px-3 py-4 shadow-lg sm:px-5 sm:py-5">
                                 <Stat
                                     logo={4}
-                                    value="500+"
+                                    value="650+"
                                     label="Businesses Supported"
                                 />
                                 <Stat
