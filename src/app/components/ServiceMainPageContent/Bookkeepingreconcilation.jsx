@@ -264,7 +264,7 @@ export default function BookkeepingReconcilation({
                                 className="mt-6"
                             >
                                 {specialistCtaIconSrc ? (
-                                    <Image src={specialistCtaIconSrc} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+                                    <Image src="/images/homepagelogo/23.png" alt="" width={22} height={22} className="h-[22px] w-[22px] object-contain" />
                                 ) : (
                                     <Send className="h-3.5 w-3.5" strokeWidth={2.25} />
                                 )}

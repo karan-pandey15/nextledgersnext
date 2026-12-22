@@ -288,7 +288,7 @@ export default function UkManagementAccounts() {
 
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
-                                <Image src={SERVICE_ICON_PATHS.phone} alt="" width={18} height={18} className="h-4 w-4 shrink-0 object-contain" />
+                                <Image src="/images/homepagelogo/1.png" alt="" width={22} height={22} className="h-[19px] w-[19px] shrink-0 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <a
@@ -338,7 +338,7 @@ export default function UkManagementAccounts() {
                             </p>
 
                             <CtaButton href="/contact" variant="primary" size="md">
-                                <Image src={SERVICE_ICON_PATHS.phone} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+                                <Image src="/images/homepagelogo/1.png" alt="" width={22} height={22} className="h-[22px] w-[22px] object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                         </div>
@@ -552,11 +552,11 @@ export default function UkManagementAccounts() {
 
                         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
                             <CtaButton href="/contact" variant="primary" size="lg">
-                                <Image src={SERVICE_ICON_PATHS.phone} alt="" width={20} height={20} className="h-5 w-5 object-contain" />
+                                <Image src="/images/homepagelogo/1.png" alt="" width={24} height={24} className="h-[24px] w-[24px] object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="/contact" variant="secondary" size="lg">
-                                <Image src={SERVICE_ICON_PATHS.email} alt="" width={20} height={20} className="h-5 w-5 object-contain" />
+                                <Image src="/images/homepagelogo/23.png" alt="" width={24} height={24} className="h-[24px] w-[24px] object-contain" />
                                 Request a Proposal
                             </CtaButton>
                         </div>

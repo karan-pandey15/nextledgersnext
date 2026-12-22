@@ -353,7 +353,7 @@ export default function UsaYearEndAccounts() {
 
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
-                                <Image src={USA_SERVICE_ICON_PATHS.Calendar} alt="" width={24} height={24} className="h-3.5 w-3.5 shrink-0 object-contain" />
+                                <Image src="/images/homepagelogo/1.png" alt="" width={29} height={29} className="h-[17px] w-[17px] shrink-0 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="#how-we-work" variant="ghost" size="sm">
@@ -456,7 +456,7 @@ export default function UsaYearEndAccounts() {
                             </div>
 
                             <CtaButton href="/contact" variant="primary" size="md">
-                                <Image src={USA_SERVICE_ICON_PATHS.Phone} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
+                                <Image src="/images/homepagelogo/1.png" alt="" width={29} height={29} className="h-[19px] w-[19px] object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                         </div>
@@ -878,11 +878,11 @@ export default function UsaYearEndAccounts() {
 
                         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
                             <CtaButton href="/contact" variant="primary" size="lg">
-                                <Image src={USA_SERVICE_ICON_PATHS.Phone} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
+                                <Image src="/images/homepagelogo/1.png" alt="" width={29} height={29} className="h-[19px] w-[19px] object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="/contact" variant="secondary" size="lg">
-                                <Image src={USA_SERVICE_ICON_PATHS.Send} alt="" width={24} height={24} className="h-4 w-4 object-contain" />
+                                <Image src="/images/homepagelogo/23.png" alt="" width={29} height={29} className="h-[19px] w-[19px] object-contain" />
                                 Request a Proposal
                             </CtaButton>
                         </div>

@@ -293,7 +293,7 @@ export default function PayrollHrPage() {
 
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
-                                <Image src={CORE_SERVICE_ICON_PATHS.calendar} alt="" width={16} height={16} className="h-3.5 w-3.5 shrink-0 object-contain" />
+                                <Image src="/images/homepagelogo/1.png" alt="" width={19} height={19} className="h-[17px] w-[17px] shrink-0 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton
@@ -301,7 +301,7 @@ export default function PayrollHrPage() {
                                 variant="secondary"
                                 size="sm"
                             >
-                                <Image src={CORE_SERVICE_ICON_PATHS.email} alt="" width={16} height={16} className="h-3.5 w-3.5 shrink-0 object-contain" />
+                                <Image src="/images/homepagelogo/23.png" alt="" width={19} height={19} className="h-[17px] w-[17px] shrink-0 object-contain" />
                                 Request a Custom Proposal
                             </CtaButton>
                         </div>
@@ -351,7 +351,7 @@ export default function PayrollHrPage() {
                             </p>
 
                             <CtaButton href="/contact" variant="primary" size="md">
-                                <Image src={CORE_SERVICE_ICON_PATHS.calendar} alt="" width={18} height={18} className="h-4 w-4 object-contain" />
+                                <Image src="/images/homepagelogo/1.png" alt="" width={22} height={22} className="h-[19px] w-[19px] object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                         </div>
@@ -555,11 +555,11 @@ export default function PayrollHrPage() {
 
                         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
                             <CtaButton href="/contact" variant="primary" size="lg">
-                                <Image src={CORE_SERVICE_ICON_PATHS.calendar} alt="" width={18} height={18} className="h-4 w-4 object-contain" />
+                                <Image src="/images/homepagelogo/1.png" alt="" width={22} height={22} className="h-[19px] w-[19px] object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="/contact" variant="secondary" size="lg">
-                                <Image src={CORE_SERVICE_ICON_PATHS.email} alt="" width={18} height={18} className="h-4 w-4 object-contain" />
+                                <Image src="/images/homepagelogo/23.png" alt="" width={22} height={22} className="h-[19px] w-[19px] object-contain" />
                                 Request a Custom Proposal
                             </CtaButton>
                         </div>

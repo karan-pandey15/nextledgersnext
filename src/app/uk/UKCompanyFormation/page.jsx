@@ -365,11 +365,11 @@ export default function UKCompanyFormation() {
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
                                 <Image
-                                    src={FORMATION_ICONS.discoveryCall}
+                                    src="/images/homepagelogo/1.png"
                                     alt=""
-                                    width={16}
-                                    height={16}
-                                    className="h-4 w-4 shrink-0 object-contain"
+                                    width={19}
+                                    height={19}
+                                    className="h-[19px] w-[19px] shrink-0 object-contain"
                                 />
                                 Book a Discovery Call
                             </CtaButton>
@@ -432,11 +432,11 @@ export default function UKCompanyFormation() {
 
                             <CtaButton href="/contact" variant="primary" size="md">
                                 <Image
-                                    src={FORMATION_ICONS.introCall}
+                                    src="/images/homepagelogo/1.png"
                                     alt=""
-                                    width={18}
-                                    height={18}
-                                    className="h-[18px] w-[18px] shrink-0 object-contain"
+                                    width={22}
+                                    height={22}
+                                    className="h-[22px] w-[22px] shrink-0 object-contain"
                                 />
                                 Book a Discovery Call
                             </CtaButton>

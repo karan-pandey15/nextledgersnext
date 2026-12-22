@@ -402,7 +402,7 @@ export default function NZServiceTemplate({ data, useImageIcons = false }) {
             <div className="my-3 h-[3px] w-10 rounded-full bg-[#FF6A00]" />
             <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
               <CtaButton href="/contact" variant="primary" size="sm">
-                {useImageIcons ? <Image src={NEW_ZEALAND_PAGE_ICON_PATHS.calendar} alt="" width={16} height={16} className="h-3.5 w-3.5 shrink-0 object-contain" /> : <Calendar className="h-3.5 w-3.5 shrink-0" />}
+                {useImageIcons ? <Image src="/images/homepagelogo/1.png" alt="" width={19} height={19} className="h-[17px] w-[17px] shrink-0 object-contain" /> : <Calendar className="h-3.5 w-3.5 shrink-0" />}
                 Book a Discovery Call
               </CtaButton>
               <CtaButton href="#how-we-work" variant="ghost" size="sm">
@@ -438,7 +438,7 @@ export default function NZServiceTemplate({ data, useImageIcons = false }) {
                 </p>
               ))}
               <CtaButton href="/contact" variant="primary" size="md">
-                {useImageIcons ? <Image src={NEW_ZEALAND_PAGE_ICON_PATHS.calendar} alt="" width={18} height={18} className="h-4 w-4 object-contain" /> : <Phone className="h-4 w-4" strokeWidth={2.25} />}
+                {useImageIcons ? <Image src="/images/homepagelogo/1.png" alt="" width={22} height={22} className="h-[19px] w-[19px] object-contain" /> : <Phone className="h-4 w-4" strokeWidth={2.25} />}
                 Book a Discovery Call
               </CtaButton>
             </div>
@@ -803,11 +803,11 @@ export default function NZServiceTemplate({ data, useImageIcons = false }) {
 
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
               <CtaButton href="/contact" variant="primary" size="lg">
-                {useImageIcons ? <Image src={NEW_ZEALAND_PAGE_ICON_PATHS.calendar} alt="" width={18} height={18} className="h-4 w-4 object-contain" /> : <Phone className="h-4 w-4" strokeWidth={2.25} />}
+                {useImageIcons ? <Image src="/images/homepagelogo/1.png" alt="" width={22} height={22} className="h-[19px] w-[19px] object-contain" /> : <Phone className="h-4 w-4" strokeWidth={2.25} />}
                 Book a Discovery Call
               </CtaButton>
               <CtaButton href="/contact" variant="secondary" size="lg">
-                {useImageIcons ? <Image src={NEW_ZEALAND_PAGE_ICON_PATHS.email} alt="" width={18} height={18} className="h-4 w-4 object-contain" /> : <Send className="h-4 w-4" strokeWidth={2.25} />}
+                {useImageIcons ? <Image src="/images/homepagelogo/23.png" alt="" width={22} height={22} className="h-[19px] w-[19px] object-contain" /> : <Send className="h-4 w-4" strokeWidth={2.25} />}
                 Request a Proposal
               </CtaButton>
             </div>

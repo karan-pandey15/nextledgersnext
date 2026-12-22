@@ -71,7 +71,7 @@ export default function ServicePartnerCTA({
                     <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
                         <CtaButton href="/contact" variant="primary" size="lg">
                             {phoneIconSrc ? (
-                                <Image src={phoneIconSrc} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+                                <Image src="/images/homepagelogo/1.png" alt="" width={22} height={22} className="h-[22px] w-[22px] object-contain" />
                             ) : (
                                 <Phone className="h-4 w-4" strokeWidth={2.25} />
                             )}
@@ -79,7 +79,7 @@ export default function ServicePartnerCTA({
                         </CtaButton>
                         <CtaButton href="/contact" variant="secondary" size="lg">
                             {proposalIconSrc ? (
-                                <Image src={proposalIconSrc} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+                                <Image src="/images/homepagelogo/23.png" alt="" width={22} height={22} className="h-[22px] w-[22px] object-contain" />
                             ) : (
                                 <Send className="h-4 w-4" strokeWidth={2.25} />
                             )}

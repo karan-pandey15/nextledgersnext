@@ -296,7 +296,7 @@ export default function UKPayrollPage() {
 
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
-                            <Image src={SERVICE_ICON_PATHS.phone} alt="" width={18} height={18} className="h-4 w-4 shrink-0 object-contain" />
+                            <Image src="/images/homepagelogo/1.png" alt="" width={22} height={22} className="h-[19px] w-[19px] shrink-0 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="#how-we-help" variant="ghost" size="sm">
@@ -342,7 +342,7 @@ export default function UKPayrollPage() {
                             </p>
 
                             <CtaButton href="/contact" variant="primary" size="md">
-                                <Image src={SERVICE_ICON_PATHS.phone} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+                                <Image src="/images/homepagelogo/1.png" alt="" width={22} height={22} className="h-[22px] w-[22px] object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                         </div>
