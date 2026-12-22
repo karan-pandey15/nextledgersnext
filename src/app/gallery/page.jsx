@@ -4,6 +4,10 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import styles from "./Gallery.module.css";
+import SiteNavbar from "../components/SiteNavbar/SiteNavbar";
+import Footer from "../components/footer/Footer";
+import ArtificialIntelligence from "../components/ArtificialIntelligence/ArtificialIntelligence";
+import NexaLedAi from "../components/ChatBot/NexaLedAi";
 
 const events = [
   {
@@ -71,6 +75,7 @@ const categories = [
 ];
 
 export default function Gallery() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState("All Events");
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [activeImage, setActiveImage] = useState(0);
@@ -120,6 +125,8 @@ export default function Gallery() {
 
   return (
     <main className={styles.galleryPage}>
+      <SiteNavbar isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
+
 
       {/* HERO SECTION */}
       <section className={styles.hero}>
@@ -363,6 +370,10 @@ export default function Gallery() {
           </div>
         </div>
       )}
+
+      <Footer variant="global" />
+      <ArtificialIntelligence />
+      <NexaLedAi />
     </main>
   );
 }

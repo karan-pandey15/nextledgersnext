@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   Briefcase,
   Building2,
@@ -9,55 +10,35 @@ import {
   DollarSign,
   Gauge,
   GraduationCap,
-  RefreshCw,
-  ShieldCheck,
   SlidersHorizontal,
-  UserCheck,
 } from "lucide-react";
 import { BRAND_ORANGE } from "@/app/lib/brandColors";
+import { CORE_SERVICE_ICON_PATHS } from "@/app/lib/coreServiceIconPaths";
 
 const ORANGE = BRAND_ORANGE;
 const NAVY = "#0F274A";
 const GREY = "#6B7280";
 
-/** Bars only — no trend arrow */
-function IconScaleBars({ className, strokeWidth: _strokeWidth, style }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className={className}
-      style={style}
-      fill="none"
-      aria-hidden
-    >
-      <rect x="2.5" y="14" width="3.5" height="7" rx="1" fill="#FFD2B0" />
-      <rect x="7.5" y="10.5" width="3.5" height="10.5" rx="1" fill="#FFB07A" />
-      <rect x="12.5" y="7" width="3.5" height="14" rx="1" fill="#FF8A3D" />
-      <rect x="17.5" y="3.5" width="3.5" height="17.5" rx="1" fill={ORANGE} />
-    </svg>
-  );
-}
-
 const HIGHLIGHTS = [
   {
     title: "Save Up to 70%",
     desc: "Reduce operational costs without compromising quality.",
-    icon: RefreshCw,
+    iconSrc: CORE_SERVICE_ICON_PATHS.cfo,
   },
   {
     title: "Scale Instantly",
     desc: "Add or remove resources as your business needs.",
-    icon: IconScaleBars,
+    iconSrc: CORE_SERVICE_ICON_PATHS.growth,
   },
   {
     title: "Dedicated Experts",
     desc: "Full-time professionals exclusively working for your business.",
-    icon: UserCheck,
+    iconSrc: CORE_SERVICE_ICON_PATHS.accountManager,
   },
   {
     title: "No Hidden Costs",
     desc: "Transparent pricing with no recruitment or overhead fees.",
-    icon: ShieldCheck,
+    iconSrc: CORE_SERVICE_ICON_PATHS.costTransparency,
   },
 ];
 
@@ -142,15 +123,17 @@ export default function ByotVsHiring() {
 
           {/* 2 × 2 feature cards */}
           <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-7 sm:grid-cols-2 sm:gap-4">
-            {HIGHLIGHTS.map(({ title, desc, icon: Icon }) => (
+            {HIGHLIGHTS.map(({ title, desc, iconSrc }) => (
               <div
                 key={title}
                 className="flex flex-col rounded-[14px] border border-[#F0E6DC] bg-[#FFFBF8] px-4 py-4 sm:rounded-[16px] sm:px-5 sm:py-5"
               >
-                <Icon
-                  className="mb-2.5 h-6 w-6 sm:h-7 sm:w-7"
-                  style={{ color: ORANGE }}
-                  strokeWidth={1.75}
+                <Image
+                  src={iconSrc}
+                  alt=""
+                  width={36}
+                  height={36}
+                  className="mb-2.5 h-8 w-8 object-contain"
                 />
                 <h3
                   className="text-[14px] font-bold leading-snug sm:text-[15px]"

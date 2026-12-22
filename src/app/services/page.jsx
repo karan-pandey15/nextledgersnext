@@ -2,16 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  BarChart3,
-  Briefcase,
-  Building2,
-  Calculator,
-  ClipboardList,
-  Percent,
-  Receipt,
-} from "lucide-react";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import SiteNavbar from "@/app/components/SiteNavbar/SiteNavbar";
 import Footer from "@/app/components/footer/Footer";
 import ArtificialIntelligence from "@/app/components/ArtificialIntelligence/ArtificialIntelligence";
@@ -19,19 +11,20 @@ import NexaLedAi from "@/app/components/ChatBot/NexaLedAi";
 import CtaButton from "@/app/components/ui/CtaButton";
 import { ALL_GLOBAL_SERVICES } from "@/app/lib/globalServices";
 import { BRAND_ORANGE } from "@/app/lib/brandColors";
+import { SERVICE_ICON_PATHS } from "@/app/lib/serviceIconPaths";
 
 const ORANGE = BRAND_ORANGE;
 const NAVY = "#0F274A";
 const GREY = "#6B7280";
 
 const ICON_MAP = {
-  calculator: Calculator,
-  chart: BarChart3,
-  percent: Percent,
-  receipt: Receipt,
-  clipboard: ClipboardList,
-  building: Building2,
-  briefcase: Briefcase,
+  calculator: SERVICE_ICON_PATHS.bookkeeping,
+  chart: SERVICE_ICON_PATHS.managementReporting,
+  percent: SERVICE_ICON_PATHS.taxCompliance,
+  receipt: SERVICE_ICON_PATHS.payroll,
+  clipboard: "/images/icon/Comprehensive%20Solutioins/Mkt%20Rep.png",
+  building: SERVICE_ICON_PATHS.virtualCfo,
+  briefcase: SERVICE_ICON_PATHS.companyFormation,
 };
 
 export default function ExploreAllServicesPage() {
@@ -92,7 +85,7 @@ export default function ExploreAllServicesPage() {
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {ALL_GLOBAL_SERVICES.map((service) => {
-              const Icon = ICON_MAP[service.icon] || Briefcase;
+              const iconSrc = ICON_MAP[service.icon] || SERVICE_ICON_PATHS.companyFormation;
 
               return (
                 <Link
@@ -101,10 +94,12 @@ export default function ExploreAllServicesPage() {
                   className="group flex h-full min-h-[230px] flex-col rounded-[16px] border border-[#F0E6DC] bg-white px-5 pb-4 pt-6 shadow-[0_2px_14px_rgba(15,39,74,0.06)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FF6A00]/30 hover:shadow-[0_10px_28px_rgba(255,106,0,0.12)]"
                 >
                   <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#FFF4EA]">
-                    <Icon
-                      className="h-7 w-7"
-                      style={{ color: ORANGE }}
-                      strokeWidth={1.75}
+                    <Image
+                      src={iconSrc}
+                      alt=""
+                      width={48}
+                      height={48}
+                      className="h-12 w-12 object-contain"
                     />
                   </div>
 

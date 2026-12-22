@@ -44,6 +44,7 @@ import Footer from "@/app/components/footer/Footer";
 import ArtificialIntelligence from "@/app/components/ArtificialIntelligence/ArtificialIntelligence";
 import NexaLedAi from "@/app/components/ChatBot/NexaLedAi";
 import { BRAND_ORANGE } from "@/app/lib/brandColors";
+import { CORE_SERVICE_ICON_PATHS, coreServiceIconForText } from "@/app/lib/coreServiceIconPaths";
 
 const ORANGE = BRAND_ORANGE;
 const NAVY = "#0B1F3A";
@@ -284,7 +285,7 @@ export default function BusinessSetupConsultingPage() {
 
                         <div className="flex w-full max-w-xs flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                             <CtaButton href="/contact" variant="primary" size="sm">
-                                <Calendar className="h-3.5 w-3.5 shrink-0" />
+                                <Image src={CORE_SERVICE_ICON_PATHS.calendar} alt="" width={16} height={16} className="h-3.5 w-3.5 shrink-0 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton
@@ -292,12 +293,12 @@ export default function BusinessSetupConsultingPage() {
                                 variant="secondary"
                                 size="sm"
                             >
-                                <Send className="h-3.5 w-3.5 shrink-0" />
+                                <Image src={CORE_SERVICE_ICON_PATHS.email} alt="" width={16} height={16} className="h-3.5 w-3.5 shrink-0 object-contain" />
                                 Request a Custom Proposal
                             </CtaButton>
                         </div>
                     </div>
-                    <TrustBadgesBar badges={trustBadges} />
+                    <TrustBadgesBar badges={trustBadges.map((badge) => ({ ...badge, iconSrc: coreServiceIconForText(badge.label + " " + badge.sub) }))} />
                 </div>
             </section>
 
@@ -343,7 +344,7 @@ export default function BusinessSetupConsultingPage() {
                             </p>
 
                             <CtaButton href="/contact" variant="primary" size="md">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={CORE_SERVICE_ICON_PATHS.calendar} alt="" width={18} height={18} className="h-4 w-4 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                         </div>
@@ -394,12 +395,14 @@ export default function BusinessSetupConsultingPage() {
                 titleAccent="Business Setup & Consulting"
                 titleAfter=" Services Include"
                 subtitle="Practical guidance and end-to-end support to help you start, structure, and scale with confidence."
-                services={serviceLines}
+                services={serviceLines.map((line) => ({ ...line, iconSrc: coreServiceIconForText(line.title) }))}
             />
 
             {/* 4 — Strong foundation */}
             <BookKeepingMatters
                 eyebrow="Long-Term Success"
+                eyebrowIconSrc={coreServiceIconForText("business setup")}
+                bannerIconSrc={coreServiceIconForText("business setup")}
                 titleBefore="Helping Businesses Build a "
                 titleAccent="Strong Foundation"
                 titleAfter=" for Long-Term Success"
@@ -407,10 +410,10 @@ export default function BusinessSetupConsultingPage() {
                 helpLabelBefore="We provide practical solutions that "
                 helpLabelAccent="streamline growth"
                 helpLabelAfter=":"
-                trustItems={foundationTrustItems}
+                trustItems={foundationTrustItems.map((item) => ({ ...item, iconSrc: coreServiceIconForText(item.label) }))}
                 trustFooterBefore="Built for Growing Businesses. "
                 trustFooterAccent="Trusted by Entrepreneurs."
-                benefits={foundationBenefits}
+                benefits={foundationBenefits.map((item) => ({ ...item, iconSrc: coreServiceIconForText(item.title + " " + item.description) }))}
                 bannerTitleBefore="Reduce complexity. "
                 bannerTitleAccent="Improve decision-making."
                 bannerBody="By combining industry expertise with modern technology and proven business practices, we help organisations build scalable operations prepared for future success."
@@ -419,7 +422,7 @@ export default function BusinessSetupConsultingPage() {
                         {/* 5 — Why Choose */}
             <WhyChooseSplitSection
                 subtitle="Experienced consultants, end-to-end setup support, and practical guidance that helps businesses grow with confidence."
-                items={whyChooseCards}
+                items={whyChooseCards.map((item) => ({ ...item, iconSrc: coreServiceIconForText(item.title) }))}
             />
 
 {/* 6 — Industries */}
@@ -476,7 +479,7 @@ export default function BusinessSetupConsultingPage() {
             <IconDisplayScreen
                 title="Software & Technology Expertise"
                 subtitle="Our consultants work with leading accounting, business management, and cloud collaboration platforms."
-                logodata={softwareExpertiseLogodata}
+                logodata={softwareExpertiseLogodata.map((category) => ({ ...category, iconSrc: coreServiceIconForText(category.heading) }))}
                 categoryIconClassName="h-9 w-9"
                 categoryIconColorClass="text-[#FF6A00]"
                 carousel
@@ -503,7 +506,7 @@ export default function BusinessSetupConsultingPage() {
                             className="mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-[5px] text-[10px] font-bold uppercase tracking-[0.12em]"
                             style={{ background: "#FFF4EA", color: ORANGE }}
                         >
-                            <Handshake className="h-3.5 w-3.5" strokeWidth={2.25} />
+                            <Image src={CORE_SERVICE_ICON_PATHS.partner} alt="" width={18} height={18} className="h-3.5 w-3.5 object-contain" />
                             Business Setup Partner
                         </span>
 
@@ -532,7 +535,7 @@ export default function BusinessSetupConsultingPage() {
                                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full sm:h-12 sm:w-12"
                                 style={{ background: "#FFF4EA", color: ORANGE }}
                             >
-                                <UserCheck className="h-5 w-5" strokeWidth={2} />
+                                <Image src={CORE_SERVICE_ICON_PATHS.people} alt="" width={24} height={24} className="h-5 w-5 object-contain" />
                             </span>
                             <p
                                 className="pt-0.5 text-[12.5px] leading-relaxed sm:text-[13.5px]"
@@ -550,11 +553,11 @@ export default function BusinessSetupConsultingPage() {
 
                         <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
                             <CtaButton href="/contact" variant="primary" size="lg">
-                                <Phone className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={CORE_SERVICE_ICON_PATHS.calendar} alt="" width={18} height={18} className="h-4 w-4 object-contain" />
                                 Book a Discovery Call
                             </CtaButton>
                             <CtaButton href="/contact" variant="secondary" size="lg">
-                                <Send className="h-4 w-4" strokeWidth={2.25} />
+                                <Image src={CORE_SERVICE_ICON_PATHS.email} alt="" width={18} height={18} className="h-4 w-4 object-contain" />
                                 Request a Custom Proposal
                             </CtaButton>
                         </div>
@@ -563,19 +566,19 @@ export default function BusinessSetupConsultingPage() {
                             href="/contact"
                             className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#0B1F3A] transition-colors hover:text-[#FF6A00]"
                         >
-                            <Headset className="h-4 w-4" strokeWidth={2.25} />
+                            <Image src={CORE_SERVICE_ICON_PATHS.accountManager} alt="" width={18} height={18} className="h-4 w-4 object-contain" />
                             Speak With Our Outsourcing Team
                             <span aria-hidden="true">→</span>
                         </a>
 
                         <div className="mx-auto mt-8 flex max-w-2xl flex-col items-center justify-center gap-4 border-t border-[#F0E0D2] pt-6 sm:flex-row sm:gap-8">
-                            {partnerTrust.map(({ icon: Icon, label }) => (
+                            {partnerTrust.map(({ label }) => (
                                 <div
                                     key={label}
                                     className="flex items-center gap-2"
                                     style={{ color: "#8B7355" }}
                                 >
-                                    <Icon className="h-4 w-4" strokeWidth={2} />
+                                    <Image src={coreServiceIconForText(label)} alt="" width={16} height={16} className="h-4 w-4 object-contain" />
                                     <span className="text-[12px] font-semibold sm:text-[12.5px]">
                                         {label}
                                     </span>
