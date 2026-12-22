@@ -307,7 +307,7 @@ function formatLogoLabel(name) {
 
 function CategoryIcon({ icon, iconSrc, className = "h-4 w-4" }) {
     if (iconSrc) {
-        return <Image src={iconSrc} alt="" width={20} height={20} className={`${className} object-contain`} />;
+        return <Image src={iconSrc} alt="" width={30} height={30} className={`${className} object-contain`} />;
     }
 
     if (React.isValidElement(icon)) return icon;
@@ -471,7 +471,7 @@ function CategoryRow({
     logos,
     logoMap,
     isLast,
-    categoryIconClassName = "h-4 w-4",
+    categoryIconClassName = "h-6 w-6",
     categoryIconColorClass = "text-slate-500",
     showTextForMissing = false,
 }) {
@@ -480,12 +480,12 @@ function CategoryRow({
 
     return (
         <div
-            className={`flex flex-col gap-4 py-4 sm:flex-row sm:items-start sm:gap-8 sm:py-5 ${
+            className={`flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:gap-6 sm:py-6 ${
                 !isLast ? "border-b border-slate-200" : ""
             }`}
         >
             {/* Left: category label */}
-            <div className="flex w-full shrink-0 items-center gap-2.5 sm:w-[160px] sm:pt-1.5 md:w-[180px]">
+            <div className="flex w-full shrink-0 items-center gap-3 sm:w-[190px] md:w-[200px]">
                 <span
                     className={`flex shrink-0 items-center justify-center ${categoryIconColorClass}`}
                 >
@@ -549,7 +549,7 @@ export default function IconDisplayScreen({
     logoMap = LOGO_MAP,
     className = "",
     /** e.g. "h-8 w-8" (2× default h-4 w-4) */
-    categoryIconClassName = "h-4 w-4",
+    categoryIconClassName = "h-6 w-6",
     /** e.g. "text-[#FF6A00]" */
     categoryIconColorClass = "text-slate-500",
     /** Infinite carousel: flatten all logos, show ~6 at a time */

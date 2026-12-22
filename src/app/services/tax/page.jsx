@@ -478,7 +478,7 @@ export default function TaxCompliancePage() {
                 title="Software & Technology Expertise"
                 subtitle="Our tax professionals work with leading accounting, tax, and compliance platforms."
                 logodata={softwareExpertiseLogodata.map((category) => ({ ...category, iconSrc: coreServiceIconForText(category.heading) }))}
-                categoryIconClassName="h-9 w-9"
+                categoryIconClassName="h-[54px] w-[54px]"
                 categoryIconColorClass="text-[#FF6A00]"
                 carousel
             />

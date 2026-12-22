@@ -480,7 +480,7 @@ export default function BusinessSetupConsultingPage() {
                 title="Software & Technology Expertise"
                 subtitle="Our consultants work with leading accounting, business management, and cloud collaboration platforms."
                 logodata={softwareExpertiseLogodata.map((category) => ({ ...category, iconSrc: coreServiceIconForText(category.heading) }))}
-                categoryIconClassName="h-9 w-9"
+                categoryIconClassName="h-[54px] w-[54px]"
                 categoryIconColorClass="text-[#FF6A00]"
                 carousel
             />

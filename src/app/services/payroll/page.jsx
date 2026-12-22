@@ -486,7 +486,7 @@ export default function PayrollHrPage() {
                 title="Software & Technology Expertise"
                 subtitle="Our payroll and HR professionals work with leading payroll, accounting, and HR management platforms."
                 logodata={softwareExpertiseLogodata.map((category) => ({ ...category, iconSrc: coreServiceIconForText(category.heading) }))}
-                categoryIconClassName="h-9 w-9"
+                categoryIconClassName="h-[54px] w-[54px]"
                 categoryIconColorClass="text-[#FF6A00]"
                 carousel
             />
