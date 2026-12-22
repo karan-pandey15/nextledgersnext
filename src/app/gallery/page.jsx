@@ -180,8 +180,10 @@ export default function Gallery() {
 
   return (
     <main className={styles.galleryPage}>
-      <SiteNavbar isSidebarOpen={isSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
-
+      <SiteNavbar
+        isSidebarOpen={isSidebarOpen}
+        setIsSidebarOpen={setIsSidebarOpen}
+      />
 
       {/* HERO SECTION */}
       <section className={styles.hero}>
@@ -310,7 +312,6 @@ export default function Gallery() {
                 <div className={styles.eventImageContent}>
                   <span>{event.date}</span>
                   <h3>{event.title}</h3>
-                  <p>{event.images.length} Photos</p>
                 </div>
               </div>
 
@@ -332,10 +333,13 @@ export default function Gallery() {
         <span>OUR CULTURE, OUR PEOPLE, OUR STORY</span>
 
         <h2>
-          Every moment is a
+          Great teams are built
           <br />
-          <i>memory worth keeping.</i>
+          <i>through moments they share.</i>
         </h2>
+        <p>
+          Every celebration, milestone and team adventure becomes part of our story.
+        </p>
       </section>
 
       {/* EVENT IMAGE POPUP */}
