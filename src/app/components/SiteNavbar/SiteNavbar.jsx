@@ -23,7 +23,7 @@ export default function SiteNavbar({
 
   if (!ready) {
     return (
-      <div className="sticky top-0 z-40 h-[72px] w-full border-b border-gray-100 bg-white" />
+      <div className="sticky top-0 z-40 h-[75.6px] w-full border-b border-gray-100 bg-white" />
     );
   }
 

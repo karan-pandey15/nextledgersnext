@@ -158,7 +158,7 @@ export default function Header({ isSidebarOpen = false, setIsSidebarOpen }) {
       `}</style>
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="flex justify-between items-center h-[72px]">
+        <div className="flex justify-between items-center h-[75.6px]">
           <div className="flex-shrink-0 flex items-center">
             <Link href={homeHref} className="flex items-center group">
               <img
