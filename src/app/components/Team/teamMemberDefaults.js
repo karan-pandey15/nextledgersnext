@@ -6,7 +6,7 @@
  */
 
 export const DEFAULT_HIGHLIGHTS = [
-  { value: "115+", label: "Projects Delivered", icon: "briefcase" },
+  { value: "9150+", label: "Projects Delivered", icon: "briefcase" },
   { value: "Financial", label: "Reporting", icon: "building" },
   { value: "6+", label: "Countries Served", icon: "globe" },
   { value: "100%", label: "Quality & Compliance", icon: "shield" },
