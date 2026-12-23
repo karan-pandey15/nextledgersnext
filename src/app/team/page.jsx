@@ -242,12 +242,12 @@ const TEAM_ICON_BASE = "/images/icon/Our%20Team";
 
 const STATS = [
   {
-    value: "250+",
+    value: "32,500+",
     label: "Projects Delivered",
     icon: `${TEAM_ICON_BASE}/${encodeURIComponent("250+ Project.png")}`,
   },
   {
-    value: "15+",
+    value: "21+",
     label: "Industry Experts",
     icon: `${TEAM_ICON_BASE}/${encodeURIComponent("15+.png")}`,
   },
