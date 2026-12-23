@@ -110,7 +110,7 @@ const GLOBAL_LEADERSHIP = [
     name: "Shivam Baranwal",
     /** Shown only in the detail modal, not on the main team card */
     modalName: "Shivam Baranwal ACCA",
-    credentials: "ACCA Member | B.Com with ACCA Qualified",
+    credentials: "ACCA Qualified",
     role: "Accounting & Tax Partner",
     companyRole: "Accounting & Tax Partner",
     designationLines: ["Accounting & Tax Partner", "UK, Middle East & APAC"],
