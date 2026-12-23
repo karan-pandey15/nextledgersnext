@@ -57,8 +57,8 @@ export default function HomeHeroSection() {
             {TRUST_ITEMS.map(({ icon: IconComponent, lines }, index) => (
               <React.Fragment key={lines.join("-")}>
                 <div className="flex items-center gap-2.5 text-[14px] sm:text-[15px]">
-                  <div className="h-11 w-11 shrink-0 sm:h-12 sm:w-12 lg:h-[52px] lg:w-[52px] flex items-center justify-center bg-[#FF6A00]/20 backdrop-blur-sm rounded-full border border-[#FF6A00]/30">
-                    <IconComponent className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-[#FF6A00]" />
+                  <div className="h-11 w-11 shrink-0 sm:h-12 sm:w-12 lg:h-[52px] lg:w-[52px] flex items-center justify-center">
+                    <IconComponent className="w-6 h-6 sm:w-7 sm:h-7 lg:w-8 lg:h-8 text-[#FF6A00]" strokeWidth={2.6} />
                   </div>
                   <div className="flex flex-col leading-[1.15]">
                     <span className="text-white font-semibold">{lines[0]}</span>
