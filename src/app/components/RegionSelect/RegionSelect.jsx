@@ -5,7 +5,6 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { HomeLogoImg } from "@/app/lib/homePageLogos";
 import {
   POPUP_REGIONS,
   REGION_ROUTES,
@@ -498,11 +497,18 @@ export default function RegionSelect({
             />
 
             <span
-              className={`inline-flex items-center justify-center shrink-0 ${
-                isDark ? "text-white/80" : "text-[#6B7280]"
+              className={`inline-flex h-4 w-4 shrink-0 items-center justify-center overflow-hidden rounded-full ring-1 ${
+                isDark ? "bg-white ring-white/30" : "bg-white ring-[#E5E7EB]"
               }`}
+              aria-hidden="true"
             >
-              <HomeLogoImg n={26} alt="" className="h-3.5 w-3.5 object-contain" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/images.jfif"
+                alt=""
+                className="block h-full w-full scale-[1.03] rounded-full object-cover object-center"
+                draggable={false}
+              />
             </span>
 
             <span

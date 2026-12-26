@@ -129,11 +129,50 @@ const categories = [
   "Team Activities",
 ];
 
+// All 16:9 landscape images already used in the gallery events above
+const heroSlides = [
+  {
+    src: galleryImage("Christmas", "IMG_6860.JPG.jpeg"),
+    label: "Christmas Celebration",
+    position: "center 45%",
+  },
+  {
+    src: galleryImage("New Year TRip", "IMG_7450.jpg"),
+    label: "New Year Trip",
+    position: "center 50%",
+  },
+  {
+    src: galleryImage("New Office", "03. Mar 17.jpg.jpeg"),
+    label: "New Office",
+    position: "center 45%",
+  },
+  {
+    src: galleryImage("New Year TRip", "IMG_7263.jpg"),
+    label: "Team Getaway",
+    position: "center 50%",
+  },
+  {
+    src: galleryImage("Christmas", "Christmas-2025-col-6.jpg.jpeg"),
+    label: "Festive Memories",
+    position: "center 40%",
+  },
+];
+
 export default function Gallery() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [activeCategory, setActiveCategory] = useState("All Events");
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [activeImage, setActiveImage] = useState(0);
+  const [activeHeroSlide, setActiveHeroSlide] = useState(0);
+
+  // Smoothly cycle hero background images
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setActiveHeroSlide((current) => (current + 1) % heroSlides.length);
+    }, 4500);
+
+    return () => clearTimeout(timer);
+  }, [activeHeroSlide]);
 
   const filteredEvents =
     activeCategory === "All Events"
@@ -187,6 +226,27 @@ export default function Gallery() {
 
       {/* HERO SECTION */}
       <section className={styles.hero}>
+        <div className={styles.heroSlides} aria-hidden="true">
+          {heroSlides.map((slide, index) => (
+            <div
+              key={slide.src}
+              className={`${styles.heroSlide} ${
+                index === activeHeroSlide ? styles.heroSlideActive : ""
+              }`}
+            >
+              <Image
+                src={slide.src}
+                alt=""
+                fill
+                priority={index === 0}
+                sizes="100vw"
+                className={styles.heroSlideImage}
+                style={{ objectPosition: slide.position }}
+              />
+            </div>
+          ))}
+        </div>
+
         <div className={styles.heroOverlay}></div>
 
         <div className={styles.container}>
@@ -214,6 +274,27 @@ export default function Gallery() {
 
         <div className={styles.heroBottom}>
           <span>COMPANY LIFE</span>
+
+          <div
+            className={styles.heroDots}
+            role="tablist"
+            aria-label="Hero gallery slides"
+          >
+            {heroSlides.map((slide, index) => (
+              <button
+                key={slide.src}
+                type="button"
+                role="tab"
+                aria-selected={index === activeHeroSlide}
+                aria-label={`Show ${slide.label} image`}
+                onClick={() => setActiveHeroSlide(index)}
+                className={`${styles.heroDot} ${
+                  index === activeHeroSlide ? styles.heroDotActive : ""
+                }`}
+              />
+            ))}
+          </div>
+
           <span>OUR MEMORIES · OUR STORY</span>
         </div>
       </section>
